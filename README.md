@@ -24,7 +24,7 @@ npm run build
 
 1. **Uzupełnij `lib/site.ts`**: wszystkie pola `[w nawiasach]`, ceny, telefon, linki do wizytówki Google.
 2. Uzupełnij treści w `lib/content.ts` (opinie z Google, FAQ, nagrania uczniów) i placeholdery w `app/poradnik/…`, `components/kids/KidsSections.tsx`, `components/home/About.tsx`, `app/polityka-prywatnosci/page.tsx`.
-3. Wstaw zdjęcia: każde `PhotoPlaceholder` mówi, jakie ujęcie tam pasuje. Zamień je na `next/image` z plikami w `public/`.
+3. Zdjęcia: na razie stockowe (sekcja „Zdjęcia” niżej) — podmień pliki w `public/images/` na własne, zachowując nazwy.
 4. **Cal.com**: wydarzenie `romanczukpiotr/gitara-lekcja` ma dziś 60 min, a strona obiecuje 30-minutową lekcję próbną. Utwórz osobne wydarzenie „Lekcja próbna” (30 min) i wpisz jego link w `site.calLink`. Ustaw język polski i zegar 24h w profilu Cal.com.
 5. Zmienne środowiskowe (Vercel → Settings → Environment Variables, wzór w `.env.example`).
 6. Ustaw `isLaunched: true`. Dopiero wtedy `robots.txt` i meta `robots` wpuszczają Google.
@@ -46,3 +46,16 @@ npm run build
 ## Wdrożenie
 
 Vercel (jak `landing-portfolio`), domena `gitara.romanczuk.online`: CNAME w Cloudflare (DNS only) → Vercel. Szczegóły domeny w vaulcie: `projects/romanczuk-online.md`.
+
+## Zdjęcia (stock, tymczasowe)
+
+Wszystkie z StockSnap.io, licencja **CC0** (bez obowiązku podawania autora), pobrane w rozdzielczości 960 px przez Openverse. Docelowo zamień je na własne zdjęcia — szczególnie w hero i „O mnie”.
+
+| Plik w `public/images/` | Gdzie | Źródło |
+| --- | --- | --- |
+| `gitara-hero.jpg` | hero strony głównej, obraz Open Graph | https://stocksnap.io/photo/guitar-pick-ON7TBU9AIE |
+| `gitara-dlonie-sunburst.jpg` | sekcja „O mnie” | https://stocksnap.io/photo/guitar-pick-HLNPHCQBS3 |
+| `gitara-elektryczna-czerwona.jpg` | hero podstrony dla młodzieży | https://stocksnap.io/photo/guitar-pick-AB2IHUB9ZC |
+| `wzmacniacz.jpg` | sekcja „Gdzie” | https://stocksnap.io/photo/still-items-F8G06YTTUJ |
+
+Pełne wersje (ok. 5000 px) można pobrać ręcznie z tych stron, jeśli 960 px okaże się za mało na ekranach retina.

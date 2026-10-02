@@ -20,7 +20,12 @@ export const metadata: Metadata = {
     template: `%s | ${site.teacherName}`,
   },
   description: `Indywidualne lekcje gitary dla młodzieży i dorosłych ${site.districtLocative} (${site.address.street}, metro Szwedzka). ${site.prices.single} zł za ${site.prices.lessonMinutes} minut, notatki po każdej lekcji.`,
-  openGraph: { type: "website", locale: "pl_PL", siteName: `Lekcje gitary — ${site.teacherName}` },
+  openGraph: {
+    type: "website",
+    locale: "pl_PL",
+    siteName: `Lekcje gitary — ${site.teacherName}`,
+    images: [{ url: "/images/gitara-hero.jpg", width: 960, height: 640 }],
+  },
   // Do czasu uzupełnienia danych strona nie trafia do Google.
   robots: site.isLaunched ? { index: true, follow: true } : { index: false, follow: false },
 };

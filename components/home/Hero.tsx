@@ -2,7 +2,7 @@ import Link from "next/link";
 import { riffs } from "@/lib/content";
 import { BOOKING_HREF, site } from "@/lib/site";
 import { btn, label } from "@/lib/ui";
-import { PhotoPlaceholder } from "@/components/ui/PhotoPlaceholder";
+import { Photo } from "@/components/ui/Photo";
 import { TabStrip } from "@/components/ui/TabStrip";
 
 const { googleRating, prices } = site;
@@ -62,11 +62,13 @@ export function Hero() {
               </span>
             ))}
           </div>
-          <PhotoPlaceholder
-            tone="dark"
-            className="flex-1"
-            label="Zdjęcie nauczyciela z gitarą"
-            caption={<>ZDJĘCIE: nauczyciel z gitarą,<br />mocne boczne światło, ciemne tło</>}
+          <Photo
+            src="/images/gitara-hero.jpg"
+            alt="Dłonie na gitarze półpudłowej w ciemnym, bocznym świetle"
+            sizes="(min-width: 900px) 500px, 100vw"
+            position="30% 50%"
+            isPriority
+            className="min-h-[240px] flex-1"
           />
         </div>
       </div>

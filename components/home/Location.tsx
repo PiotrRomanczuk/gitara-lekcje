@@ -1,6 +1,6 @@
 import { site } from "@/lib/site";
 import { h2 } from "@/lib/ui";
-import { PhotoPlaceholder } from "@/components/ui/PhotoPlaceholder";
+import { Photo } from "@/components/ui/Photo";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { MapEmbed } from "./MapEmbed";
 
@@ -28,10 +28,12 @@ export function Location() {
               </div>
             ))}
           </dl>
-          <PhotoPlaceholder
-            className="min-h-[200px] flex-1 !justify-start p-4"
-            label="Zdjęcie sali"
-            caption="ZDJĘCIE: sala, wzmacniacz, gitary na stojakach"
+          <Photo
+            src="/images/wzmacniacz.jpg"
+            alt="Lampowy wzmacniacz gitarowy"
+            sizes="(min-width: 900px) 600px, 100vw"
+            position="50% 40%"
+            className="min-h-[200px] flex-1 border-2 border-ink"
           />
         </div>
       </div>
