@@ -1,0 +1,73 @@
+import Link from "next/link";
+import { riffs } from "@/lib/content";
+import { BOOKING_HREF, site } from "@/lib/site";
+import { btn, label } from "@/lib/ui";
+import { PhotoPlaceholder } from "@/components/ui/PhotoPlaceholder";
+import { TabStrip } from "@/components/ui/TabStrip";
+
+const { stats } = site;
+const facts = [
+  { value: `★ ${stats.rating}`, caption: `z Google (${stats.reviewCount} opinii)` },
+  { value: `${stats.yearsTeaching} lat`, caption: "uczenia" },
+  { value: stats.students, caption: "uczniów" },
+];
+
+export function Hero() {
+  return (
+    <section className="container-page pt-[clamp(24px,4vw,48px)]">
+      <div className="flex flex-wrap items-stretch gap-[clamp(24px,4vw,56px)]">
+        <div className="flex min-w-0 flex-[1_1_560px] flex-col gap-[clamp(16px,2vw,24px)]">
+          <div className={`flex items-center gap-3 ${label}`}>
+            <span className="bg-accent px-2 py-1 text-white">01</span>
+            <span>Lekcje stacjonarne · dzieci i dorośli</span>
+          </div>
+          <h1 className="m-0 font-display text-display-1 font-black text-balance uppercase">
+            Lekcje gry na gitarze — <span className="text-accent">{site.district}, {site.city}</span>
+          </h1>
+          <p className="m-0 max-w-[600px] text-[clamp(16px,1.5vw,20px)] leading-[1.55] text-pretty text-ink-muted">
+            Indywidualne lekcje dla dzieci i dorosłych. Od pierwszego akordu do ulubionych piosenek — z planem, nie
+            chaosem z YouTube.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <Link href={BOOKING_HREF} className={`${btn.primary} max-w-[420px] flex-auto`}>
+              Umów darmową lekcję próbną
+            </Link>
+            <Link href="#cennik" className={btn.secondary}>
+              Zobacz cennik
+            </Link>
+          </div>
+          <dl className="m-0 mt-1 grid grid-cols-[repeat(3,minmax(0,max-content))] border-t-2 border-ink">
+            {facts.map((fact, i) => (
+              <div
+                key={fact.caption}
+                className={`flex flex-col pt-3 pr-[clamp(10px,2vw,28px)] ${i > 0 ? "border-l border-ink pl-[clamp(10px,2vw,28px)]" : ""}`}
+              >
+                <dt className="order-2 text-[clamp(12px,1vw,14px)] text-ink-muted">{fact.caption}</dt>
+                <dd className="m-0 font-display text-[clamp(24px,2.6vw,36px)] font-black">{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <div className="flex min-h-[clamp(320px,44vw,600px)] max-w-[560px] flex-[1_1_380px] flex-col gap-4 bg-ink p-[clamp(14px,2.4vw,32px)]">
+          <div
+            aria-hidden="true"
+            className="grid grid-cols-[1.3fr_1.15fr_1fr_.9fr] border-l-[3px] border-ink-soft font-mono text-[13px] font-medium text-ink-soft"
+          >
+            {["I", "II", "III", "IV"].map((fret) => (
+              <span key={fret} className="border-r-2 border-[#8e8a7a] px-2.5 py-0.5">
+                {fret}
+              </span>
+            ))}
+          </div>
+          <PhotoPlaceholder
+            tone="dark"
+            className="flex-1"
+            label="Zdjęcie nauczyciela z gitarą"
+            caption={<>ZDJĘCIE: nauczyciel z gitarą,<br />mocne boczne światło, ciemne tło</>}
+          />
+        </div>
+      </div>
+      <TabStrip lines={riffs.hero} className="mt-[clamp(28px,4vw,48px)]" />
+    </section>
+  );
+}

@@ -1,0 +1,46 @@
+import { About } from "@/components/home/About";
+import { Booking } from "@/components/home/Booking";
+import { ForWhom } from "@/components/home/ForWhom";
+import { Hero } from "@/components/home/Hero";
+import { HowItWorks } from "@/components/home/HowItWorks";
+import { Location } from "@/components/home/Location";
+import { Pricing } from "@/components/home/Pricing";
+import { Reviews } from "@/components/home/Reviews";
+import { Header } from "@/components/layout/Header";
+import { FaqList } from "@/components/ui/FaqList";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { SectionLabel } from "@/components/ui/SectionLabel";
+import { TabStrip } from "@/components/ui/TabStrip";
+import { homeFaq, riffs } from "@/lib/content";
+import { faqSchema, localBusinessSchema } from "@/lib/schema";
+import { h2 } from "@/lib/ui";
+
+export default function HomePage() {
+  return (
+    <>
+      <JsonLd data={localBusinessSchema()} />
+      <JsonLd data={faqSchema(homeFaq)} />
+      <Header />
+      <main>
+        <Hero />
+        <ForWhom />
+        <HowItWorks />
+        <Pricing />
+        <div className="container-page section-gap">
+          <TabStrip lines={riffs.pricing} />
+        </div>
+        <About />
+        <Reviews />
+        <Location />
+        <section id="faq" data-reveal className="container-page section-gap flex flex-wrap gap-[clamp(24px,4vw,72px)]">
+          <div className="flex flex-[1_1_300px] flex-col gap-4">
+            <SectionLabel num="08">FAQ</SectionLabel>
+            <h2 className={h2}>Częste pytania</h2>
+          </div>
+          <FaqList items={homeFaq} openFirst />
+        </section>
+        <Booking />
+      </main>
+    </>
+  );
+}

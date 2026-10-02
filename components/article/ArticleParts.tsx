@@ -1,0 +1,64 @@
+import Link from "next/link";
+import { BOOKING_HREF, site } from "@/lib/site";
+import { btn, label } from "@/lib/ui";
+
+export type TocEntry = { id: string; title: string };
+
+const numerals = ["I", "II", "III", "IV", "V", "VI"];
+
+export const articleH2 =
+  "mt-12 mb-4 scroll-mt-24 font-display text-[clamp(32px,3.4vw,44px)] leading-none font-black uppercase";
+
+export function ArticleToc({ entries }: { entries: TocEntry[] }) {
+  return (
+    <nav
+      aria-label="Spis treści"
+      className="flex min-w-60 flex-col desk:flex-[0_1_300px] gap-1 border-2 border-ink bg-paper-raised p-5 desk:sticky desk:top-[100px]"
+    >
+      <span className={`${label} mb-2 text-xs`}>Spis treści</span>
+      {entries.map((entry, i) => (
+        <a
+          key={entry.id}
+          href={`#${entry.id}`}
+          className={`grid min-h-11 grid-cols-[32px_1fr] items-center text-[15px] font-medium no-underline ${i < entries.length - 1 ? "border-b border-line" : ""}`}
+        >
+          <span className="font-mono text-[13px] font-medium text-accent">{numerals[i]}</span>
+          {entry.title}
+        </a>
+      ))}
+    </nav>
+  );
+}
+
+/** Wyróżniona rezerwacja w treści artykułu. */
+export function InlineBookingCta() {
+  return (
+    <aside aria-label="Rezerwacja" className="my-10 flex flex-col gap-3.5 bg-ink p-[clamp(20px,3vw,32px)] text-paper shadow-featured">
+      <span className={`${label} text-xs text-ink-soft`}>Lekcje w {site.district}</span>
+      <p className="m-0 font-display text-[clamp(28px,3vw,38px)] leading-none font-black uppercase">
+        Pierwsza lekcja u mnie kosztuje 0 zł
+      </p>
+      <p className="m-0 text-base leading-relaxed text-ink-soft">
+        Kolejne: {site.prices.single} zł / {site.prices.lessonMinutes} min albo {site.prices.monthly} zł za pakiet 4
+        lekcji.
+      </p>
+      <Link href={BOOKING_HREF} className={`${btn.primary} min-h-[52px] self-start px-6 text-base`}>
+        Umów darmową lekcję próbną
+      </Link>
+    </aside>
+  );
+}
+
+export function ArticleEndCta() {
+  return (
+    <section aria-label="Rezerwacja" className="flex flex-col gap-4 border-t-2 border-ink pt-8">
+      <h2 className="m-0 font-display text-[clamp(40px,5vw,64px)] leading-[0.92] font-black uppercase">
+        Zagrajmy pierwszą piosenkę
+      </h2>
+      <p className="m-0 text-[17px] text-ink-muted">Darmowa lekcja próbna, 30 minut, {site.district}.</p>
+      <Link href={BOOKING_HREF} className={`${btn.primary} self-start`}>
+        Umów darmową lekcję próbną
+      </Link>
+    </section>
+  );
+}

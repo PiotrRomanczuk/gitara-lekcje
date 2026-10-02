@@ -1,0 +1,40 @@
+import { site } from "@/lib/site";
+import { h2 } from "@/lib/ui";
+import { PhotoPlaceholder } from "@/components/ui/PhotoPlaceholder";
+import { SectionLabel } from "@/components/ui/SectionLabel";
+import { MapEmbed } from "./MapEmbed";
+
+const details = [
+  { term: "Adres", value: `${site.address.street}, ${site.district}, ${site.city}` },
+  { term: "Dojazd", value: site.address.transit },
+  { term: "Parking", value: site.address.parking },
+];
+
+export function Location() {
+  return (
+    <section data-reveal className="container-page section-gap flex flex-col gap-[clamp(24px,3vw,40px)]">
+      <div className="flex flex-col gap-4">
+        <SectionLabel num="07">Gdzie</SectionLabel>
+        <h2 className={h2}>Sala w {site.district}</h2>
+      </div>
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,340px),1fr))] gap-6">
+        <MapEmbed />
+        <div className="flex flex-col gap-5">
+          <dl className="m-0 flex flex-col border-t-2 border-ink">
+            {details.map((row) => (
+              <div key={row.term} className="grid grid-cols-[110px_1fr] gap-4 border-b border-line py-3.5">
+                <dt className="pt-0.5 font-mono text-[13px] font-medium uppercase">{row.term}</dt>
+                <dd className="m-0 text-base leading-normal">{row.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <PhotoPlaceholder
+            className="min-h-[200px] flex-1 !justify-start p-4"
+            label="Zdjęcie sali"
+            caption="ZDJĘCIE: sala, wzmacniacz, gitary na stojakach"
+          />
+        </div>
+      </div>
+    </section>
+  );
+}
