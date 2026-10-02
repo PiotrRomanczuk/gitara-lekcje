@@ -25,14 +25,14 @@ export function Reviews() {
       </div>
       <div data-reveal-stagger className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-6">
         {reviews.map((review) => (
-          <figure key={review.date + review.name} className="motion-lift m-0 flex flex-col gap-3.5 border-2 border-ink bg-paper-raised p-6">
+          <figure key={review.name} className="motion-lift m-0 flex flex-col gap-3.5 border-2 border-ink bg-paper-raised p-6">
             <span aria-label="5 na 5 gwiazdek" className="text-xl tracking-[2px] text-accent">★★★★★</span>
             <blockquote className="m-0 text-[17px] leading-relaxed">„{review.text}”</blockquote>
             <figcaption className="mt-auto flex flex-col gap-0.5">
               <strong>{review.name}</strong>
-              <span className="font-mono text-xs font-medium text-ink-muted uppercase">
-                {[review.role, review.source, review.date].filter(Boolean).join(" · ")}
-              </span>
+              {review.role && (
+                <span className="font-mono text-xs font-medium text-ink-muted uppercase">{review.role}</span>
+              )}
             </figcaption>
           </figure>
         ))}

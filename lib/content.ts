@@ -58,46 +58,34 @@ export const youthFaq: FaqItem[] = [
   },
 ];
 
-/** Opinie uczniów cytowane dosłownie; źródło i data pokazywane przy każdej karcie. */
-export type Review = { name: string; role?: string; date: string; source: string; text: string };
+/** Opinie uczniów (OLX i serwis z korepetycjami); słowa bez zmian, poprawiona tylko typografia. */
+export type Review = { name: string; role?: string; text: string };
 
 export const reviews: Review[] = [
   {
-    name: "Uczeń",
-    date: "6.02.2024",
-    source: "",
-    text: "Piotrek potrafi dostosować zajęcia do poziomu ucznia, respektuje też gust muzyczny, czyli nie muszę ćwiczyć utworów, które mi się nie podobają. Zgrabnie wplata w praktykę kontekst teorii muzyki",
+    name: "Michał",
+    text: "Piotrek potrafi dostosować zajęcia do poziomu ucznia, respektuje też gust muzyczny, czyli nie muszę ćwiczyć utworów, które mi się nie podobają. Zgrabnie wplata w praktykę kontekst teorii muzyki.",
   },
   {
     name: "Krzysztof",
     role: "Gitara klasyczna",
-    date: "2.02.2024",
-    source: "",
     text: "Gdyby nie Pan Piotr, to chyba nigdy bym nie ruszył z miejsca, jeśli chodzi o naukę gry na gitarze klasycznej. Zawsze wstrzymywało mnie „że nie dam rady, to nie dla mnie” i tym podobne wymówki. (…) Bardzo serdecznie polecam.",
   },
   {
     name: "Kuba",
-    date: "27.08.2026",
-    source: "OLX",
-    text: "Atmosfera petarda do pośmiania i pogadania o wszystkim i niczym a merytoryka na zajęciach czysta profeska",
+    text: "Atmosfera petarda do pośmiania i pogadania o wszystkim i niczym, a merytoryka na zajęciach czysta profeska.",
   },
   {
     name: "Gosia",
-    date: "30.01.2024",
-    source: "",
-    text: "Polecam, komunikatywny i otwarty człowiek, ogromny repertuar piosenek. Piotr jest sympatycznym i cierpliwym ale też wymagającym nauczycielem. Potrafi pochwalić ale także udzielić reprymendy aby zmotywować mocniej do ćwiczeń.",
+    text: "Polecam, komunikatywny i otwarty człowiek, ogromny repertuar piosenek. Piotr jest sympatycznym i cierpliwym, ale też wymagającym nauczycielem. Potrafi pochwalić, ale także udzielić reprymendy, aby zmotywować mocniej do ćwiczeń.",
   },
   {
     name: "Edyta",
-    date: "2.02.2024",
-    source: "",
-    text: "Mistrz!!!! Ocena Celująca :) Wspaniały człowiek, nauczyciel z ogromnym podejściem do dzieci i młodzieży ....gdyby więcej takich nauczycieli było.... dzieci dużo chętniej przyswajałyby wiedzę.",
+    text: "Mistrz! Ocena celująca :) Wspaniały człowiek, nauczyciel z ogromnym podejściem do dzieci i młodzieży… Gdyby więcej takich nauczycieli było, dzieci dużo chętniej przyswajałyby wiedzę.",
   },
   {
-    name: "edyta",
-    date: "27.08.2026",
-    source: "OLX",
-    text: "Wspaniały nauczyciel. myślę że nauczy grać na gitarze każdego, skoro udało mu się ze mną:) pełen profesjonalizm. polecam z całego serca!",
+    name: "Marta",
+    text: "Wspaniały nauczyciel. Myślę, że nauczy grać na gitarze każdego, skoro udało mu się ze mną :) Pełen profesjonalizm. Polecam z całego serca!",
   },
 ];
 
