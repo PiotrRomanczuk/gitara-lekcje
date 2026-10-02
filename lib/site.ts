@@ -1,41 +1,49 @@
 /**
- * Jedno miejsce na wszystkie dane strony. Pola w [nawiasach] to treść do uzupełnienia —
- * po ich wypełnieniu ustaw `isLaunched: true`, żeby Google zaczął indeksować stronę.
+ * Jedno miejsce na wszystkie dane strony (źródło: ogłoszenie OLX 746825766 + decyzje z 2026-10-02).
+ * Puste pola ("") ukrywają odpowiadające im elementy strony. Po dodaniu opinii i zdjęć
+ * ustaw `isLaunched: true`, żeby Google zaczął indeksować stronę.
  */
 export const site = {
   isLaunched: false,
   url: "https://gitara.romanczuk.online",
-  teacherName: "[Imię Nazwisko]",
-  firstName: "[Imię]",
-  district: "[dzielnica]",
-  city: "[miasto]",
-  cityLocative: "[mieście]",
-  phoneDisplay: "+48 [000 000 000]",
-  phoneHref: "tel:+48000000000",
+  teacherName: "Piotr Romańczuk",
+  firstName: "Piotr",
+  district: "Praga-Północ",
+  districtLocative: "na Pradze-Północ",
+  city: "Warszawa",
+  cityLocative: "Warszawie",
+  phoneDisplay: "" as string,
+  phoneHref: "" as string,
   address: {
-    street: "[Ulica, numer]",
-    postalCode: "[00-000]",
-    transit: "[Linie tramwaju/autobusu, przystanek, ile minut pieszo]",
-    parking: "[Informacja o parkingu]",
+    street: "ul. Szwedzka",
+    postalCode: "" as string,
+    transit: "Metro M2, stacja Szwedzka",
+    parking: "" as string,
   },
+  /** Wydarzenie Cal.com (60 min, stacjonarnie) — rezerwacje trafiają do Strummy przez webhook. */
   calLink: "romanczukpiotr/gitara-lekcja",
   isScheduleFull: false,
-  stats: { rating: "[ocena]", reviewCount: "[liczba]", yearsTeaching: "[X]", students: "[liczba]" },
-  minAge: "[X]",
-  cancelHours: "[X]",
-  payment: "[gotówka / BLIK / przelew]",
-  prices: { single: "[CENA]", monthly: "[CENA]", lessonMinutes: "[45/60]" },
+  /** Ocena z wizytówki Google — puste do czasu założenia wizytówki i zebrania opinii. */
+  googleRating: { rating: "" as string, reviewCount: "" as string },
+  minAge: "13",
+  cancelHours: "12",
+  payment: "gotówka, BLIK lub przelew",
+  prices: { single: "90", monthly: "360", lessonMinutes: "60" },
+  credentials: {
+    education: "Szkoła muzyczna I stopnia",
+    stage: "Doświadczenie sceniczne — współpraca z wieloma uznanymi artystami w Polsce",
+  },
   links: {
-    googleProfile: "#",
-    googleReviews: "#",
-    instagram: "#",
-    youtube: "#",
+    googleProfile: "" as string,
+    googleReviews: "" as string,
+    instagram: "" as string,
+    youtube: "" as string,
     homepage: "https://romanczuk.online",
   },
-  /** Adres „Udostępnij → Umieść mapę” z Google Maps; pusty = placeholder. */
-  mapsEmbedUrl: "",
+  /** Mapa bez klucza API (zapytanie o ulicę); po założeniu wizytówki podmień na „Umieść mapę”. */
+  mapsEmbedUrl: "https://www.google.com/maps?q=ul.+Szwedzka,+Praga-P%C3%B3%C5%82noc,+Warszawa&output=embed",
   /** Link YouTube (np. https://www.youtube-nocookie.com/embed/ID); pusty = placeholder. */
-  introVideoUrl: "",
+  introVideoUrl: "" as string,
 } as const;
 
 export const nav = [
@@ -47,3 +55,5 @@ export const nav = [
 ] as const;
 
 export const BOOKING_HREF = "/#rezerwacja";
+export const YOUTH_PATH = "/lekcje-gitary-dla-mlodziezy";
+export const ARTICLE_PATH = "/poradnik/ile-kosztuja-lekcje-gitary";

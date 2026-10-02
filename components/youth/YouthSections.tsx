@@ -1,36 +1,36 @@
 import { card, h2 } from "@/lib/ui";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 
-const safety = [
-  { title: "Możesz zostać na lekcji", text: "Rodzic może siedzieć w sali albo w poczekalni. Drzwi sali [są przeszklone / pozostają uchylone]." },
-  { title: "Zaświadczenie o niekaralności", text: "[Aktualne zaświadczenie z KRK i wpis w rejestrze — pokażę na życzenie.]" },
-  { title: "Notatka po każdej lekcji", text: "W aplikacji Strummy widzisz, co było na lekcji i co dziecko ma ćwiczyć w tym tygodniu." },
+const forParents = [
+  { title: "Notatka po każdej lekcji", text: "W aplikacji Strummy widzisz, co było na lekcji i co nastolatek ma ćwiczyć w tym tygodniu." },
+  { title: "Bez stresu i presji", text: "Cierpliwe, wspierające podejście i kreatywne metody — nauka ma być przyjemnością, a nie kolejnym sprawdzianem." },
+  { title: "Plan pod ucznia", text: "Program dopasowuję do celów i gustu: od pierwszych akordów po teorię, tabulatury i nagrania." },
 ];
 
 const motivation = [
-  "Pierwsza piosenka, którą dziecko wybiera samo — gramy ją od pierwszych tygodni.",
-  "Krótkie zadania na 10 minut dziennie zamiast godzinnego ćwiczenia raz w tygodniu.",
-  "Lista zagranych piosenek w aplikacji — dziecko widzi, ile już umie.",
-  "[Mini-koncert dla rodziny / nagranie na koniec semestru.]",
+  "Utwory, których nastolatek naprawdę słucha — gramy je od pierwszych tygodni.",
+  "Krótkie zadania na 10–15 minut dziennie zamiast godzinnego ćwiczenia raz w tygodniu.",
+  "Lista zagranych piosenek w aplikacji — widać, ile już umie.",
+  "Akustyczna albo elektryczna: różne techniki i style, dobrane do muzyki, którą lubi.",
 ];
 
 const firstLesson = [
-  { time: "0–5 min", title: "Poznajemy się", text: "Pytam, jakiej muzyki dziecko słucha i dlaczego chce grać." },
-  { time: "5–20 min", title: "Pierwsze dźwięki", text: "Trzymanie gitary, pierwszy chwyt i prosty rytm. Dziecko wychodzi, umiejąc coś zagrać." },
-  { time: "20–30 min", title: "Rozmowa z rodzicem", text: "Mówię, od czego zaczniemy, jaka gitara pasuje do wzrostu dziecka i jak często się spotykać." },
+  { time: "0–10 min", title: "Poznajemy się", text: "Pytam, jakiej muzyki nastolatek słucha i co chciałby zagrać." },
+  { time: "10–50 min", title: "Ocena i pierwsze dźwięki", text: "Sprawdzam poziom i predyspozycje muzyczne, a potem od razu gramy: chwyty, rytm, pierwszy fragment utworu." },
+  { time: "50–60 min", title: "Plan na kolejne tygodnie", text: "Mówię, od czego zaczniemy, co ćwiczyć w domu i jaki instrument się sprawdzi." },
 ];
 
 const frets = ["próg I", "próg II", "próg III"];
 
-export function Safety() {
+export function ForParents() {
   return (
     <section className="container-page section-gap flex flex-col gap-8">
       <div className="flex flex-col gap-4">
-        <SectionLabel num="02">Bezpieczeństwo</SectionLabel>
-        <h2 className={h2}>Wiesz, gdzie i z kim jest dziecko</h2>
+        <SectionLabel num="02">Dla rodziców</SectionLabel>
+        <h2 className={h2}>Wiesz, jak idą postępy</h2>
       </div>
       <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,280px),1fr))] gap-6">
-        {safety.map((item, i) => (
+        {forParents.map((item, i) => (
           <article key={item.title} className={`${card} gap-3`}>
             <span className="font-mono text-[13px] font-medium text-ink-muted">{frets[i]}</span>
             <h3 className="m-0 font-display text-[32px] leading-none font-black uppercase">{item.title}</h3>
@@ -68,7 +68,7 @@ export function FirstLesson() {
     <section className="container-page section-gap flex flex-col gap-8">
       <div className="flex flex-col gap-4">
         <SectionLabel num="04">Pierwsza lekcja</SectionLabel>
-        <h2 className={h2}>30 minut, za darmo</h2>
+        <h2 className={h2}>60 minut, od razu z gitarą</h2>
       </div>
       <ol className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] border-t-2 border-ink p-0">
         {firstLesson.map((step) => (

@@ -17,7 +17,7 @@ export function Header({ variant = "full" }: Props) {
         </Link>
         {variant === "article" ? (
           <Link href={BOOKING_HREF} className={`${btn.ink} text-sm tracking-[0.06em]`}>
-            Lekcja próbna
+            Umów lekcję
           </Link>
         ) : (
           <>
@@ -31,7 +31,7 @@ export function Header({ variant = "full" }: Props) {
                 </Link>
               ))}
               <Link href={BOOKING_HREF} className={`${btn.ink} normal-case tracking-normal`}>
-                Umów lekcję próbną
+                Umów pierwszą lekcję
               </Link>
             </nav>
             <MobileMenu />

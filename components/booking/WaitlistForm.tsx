@@ -74,7 +74,13 @@ export function WaitlistForm() {
       {errors.rodo && <span className={`${errorText} -mt-2.5`}>{errors.rodo}</span>}
       {state.status === "failed" && (
         <p role="alert" className={`${errorText} m-0`}>
-          Nie udało się zapisać. Zadzwoń: <a href={site.phoneHref} className="underline">{site.phoneDisplay}</a>.
+          Nie udało się zapisać. Spróbuj ponownie za chwilę
+          {site.phoneHref && (
+            <>
+              {" "}albo zadzwoń: <a href={site.phoneHref} className="underline">{site.phoneDisplay}</a>
+            </>
+          )}
+          .
         </p>
       )}
       <button type="submit" disabled={isPending} className={`${btn.primary} cursor-pointer border-0 disabled:opacity-60`}>

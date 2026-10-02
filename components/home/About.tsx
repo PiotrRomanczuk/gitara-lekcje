@@ -5,10 +5,10 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 import { PlayIcon, VideoFacade } from "@/components/ui/VideoFacade";
 
 const facts = [
-  `${site.stats.yearsTeaching} lat uczenia, ${site.stats.students} uczniów w każdym wieku`,
-  "[Wykształcenie muzyczne / szkoła]",
-  "[Zespoły, koncerty, nagrania]",
-  "Autor aplikacji Strummy do nauki gitary",
+  "Wieloletnie doświadczenie w nauczaniu gry na gitarze — młodzież i dorośli",
+  site.credentials.education,
+  site.credentials.stage,
+  "Autor aplikacji Strummy do prowadzenia uczniów",
 ];
 const numerals = ["I", "II", "III", "IV"];
 
@@ -24,8 +24,9 @@ export function About() {
         <SectionLabel num="05">O mnie</SectionLabel>
         <h2 className={h2}>Cześć, jestem {site.firstName}</h2>
         <p className="m-0 max-w-[620px] text-lg leading-[1.65] text-pretty text-ink-muted">
-          Gram na gitarze od [X] lat, a od {site.stats.yearsTeaching} lat uczę w {site.district}. Na lekcjach chcę,
-          żebyś jak najszybciej zagrał coś, co lubisz. Technikę budujemy przy okazji, krok po kroku.
+          Uczę gry na gitarze {site.districtLocative}, przy ul. Szwedzkiej. Na lekcjach chcę, żebyś jak najszybciej
+          zagrał coś, co lubisz — w twórczej, bezstresowej atmosferze. Technikę, teorię i tabulatury budujemy przy
+          okazji, krok po kroku, pod Twoje cele.
         </p>
         <ul className="m-0 flex max-w-[620px] list-none flex-col border-t-2 border-ink p-0">
           {facts.map((fact, i) => (

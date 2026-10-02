@@ -34,16 +34,16 @@ export function ArticleToc({ entries }: { entries: TocEntry[] }) {
 export function InlineBookingCta() {
   return (
     <aside aria-label="Rezerwacja" className="my-10 flex flex-col gap-3.5 bg-ink p-[clamp(20px,3vw,32px)] text-paper shadow-featured">
-      <span className={`${label} text-xs text-ink-soft`}>Lekcje w {site.district}</span>
+      <span className={`${label} text-xs text-ink-soft`}>Lekcje {site.districtLocative}</span>
       <p className="m-0 font-display text-[clamp(28px,3vw,38px)] leading-none font-black uppercase">
-        Pierwsza lekcja u mnie kosztuje 0 zł
+        U mnie: {site.prices.single} zł za pełną godzinę
       </p>
       <p className="m-0 text-base leading-relaxed text-ink-soft">
-        Kolejne: {site.prices.single} zł / {site.prices.lessonMinutes} min albo {site.prices.monthly} zł za pakiet 4
-        lekcji.
+        Godzina zegarowa ({site.prices.lessonMinutes} min), {site.address.street}. Pakiet 4 lekcji ze stałym terminem:{" "}
+        {site.prices.monthly} zł miesięcznie.
       </p>
       <Link href={BOOKING_HREF} className={`${btn.primary} min-h-[52px] self-start px-6 text-base`}>
-        Umów darmową lekcję próbną
+        Umów pierwszą lekcję
       </Link>
     </aside>
   );
@@ -55,9 +55,11 @@ export function ArticleEndCta() {
       <h2 className="m-0 font-display text-[clamp(40px,5vw,64px)] leading-[0.92] font-black uppercase">
         Zagrajmy pierwszą piosenkę
       </h2>
-      <p className="m-0 text-[17px] text-ink-muted">Darmowa lekcja próbna, 30 minut, {site.district}.</p>
+      <p className="m-0 text-[17px] text-ink-muted">
+        Pierwsza lekcja: {site.prices.lessonMinutes} minut, {site.prices.single} zł, {site.address.street} ({site.district}).
+      </p>
       <Link href={BOOKING_HREF} className={`${btn.primary} self-start`}>
-        Umów darmową lekcję próbną
+        Umów pierwszą lekcję
       </Link>
     </section>
   );

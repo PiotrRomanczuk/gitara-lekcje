@@ -7,26 +7,20 @@ const { prices } = site;
 
 const plans = [
   {
-    name: "Lekcja próbna",
-    price: "0 zł",
-    unit: "/ 30 min",
-    text: "Poznajemy się, sprawdzam poziom i ustalamy cel. Bez zobowiązań.",
-    cta: "Umów próbną",
-  },
-  {
     name: "Pakiet miesięczny · 4 lekcje",
+    badge: "Stały termin",
     price: `${prices.monthly} zł`,
     unit: "/ miesiąc",
-    text: "Stały termin co tydzień. Wychodzi taniej niż pojedyncze lekcje.",
-    cta: "Zacznij od próbnej",
+    text: "Ten sam dzień i godzina co tydzień — Twój termin jest zarezerwowany. Płatność z góry na początku miesiąca.",
+    cta: "Umów pierwszą lekcję",
     isFeatured: true,
   },
   {
     name: "Pojedyncza lekcja",
     price: `${prices.single} zł`,
     unit: `/ ${prices.lessonMinutes} min`,
-    text: "Dla osób z nieregularnym grafikiem. Płacisz za każdą lekcję osobno.",
-    cta: "Umów próbną",
+    text: "Pełna godzina zegarowa. Dla osób z nieregularnym grafikiem — płacisz za każdą lekcję osobno.",
+    cta: "Umów lekcję",
   },
 ];
 
@@ -37,7 +31,7 @@ export function Pricing() {
         <SectionLabel num="04">Cennik</SectionLabel>
         <h2 className={h2}>Ceny bez ukrytych kosztów</h2>
       </div>
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] items-stretch gap-6">
+      <div className="grid max-w-[900px] grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] items-stretch gap-6">
         {plans.map((plan) => (
           <article
             key={plan.name}
@@ -45,7 +39,7 @@ export function Pricing() {
           >
             {plan.isFeatured && (
               <span className="absolute -top-4 left-6 bg-accent px-2.5 py-1.5 font-mono text-xs font-medium tracking-[0.08em] text-white uppercase">
-                Najczęściej wybierany
+                {plan.badge}
               </span>
             )}
             <h3 className="m-0 text-lg font-semibold tracking-[0.04em] uppercase">{plan.name}</h3>
@@ -70,7 +64,7 @@ export function Pricing() {
           <strong className="text-ink">Odwołanie:</strong> bezpłatnie do {site.cancelHours} h przed lekcją.
         </span>
         <span>
-          <strong className="text-ink">Płatność:</strong> {site.payment}; pakiet z góry na początku miesiąca.
+          <strong className="text-ink">Płatność:</strong> {site.payment}.
         </span>
       </div>
     </section>

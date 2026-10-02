@@ -3,7 +3,7 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 import { StrummyPhone } from "./StrummyPhone";
 
 const steps = [
-  { title: "Lekcja próbna i rozmowa o celu", text: "30 minut za darmo. Sprawdzam, od czego zacząć, i pytam, co chcesz grać." },
+  { title: "Pierwsza lekcja: ocena i cel", text: "Sprawdzam poziom i predyspozycje muzyczne, pytam, co chcesz grać, i od razu gramy." },
   { title: "Plan dopasowany do ulubionych piosenek", text: "Ćwiczenia techniczne dobieram do utworów, które chcesz zagrać." },
   {
     title: "Notatki i materiały w aplikacji Strummy",

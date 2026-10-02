@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     default: `Lekcje gry na gitarze — ${site.district}, ${site.city}`,
     template: `%s | ${site.teacherName}`,
   },
-  description: `Indywidualne lekcje gitary dla dzieci i dorosłych w ${site.district}. Darmowa lekcja próbna, cena widoczna od razu, notatki po każdej lekcji.`,
+  description: `Indywidualne lekcje gitary dla młodzieży i dorosłych ${site.districtLocative} (${site.address.street}, metro Szwedzka). ${site.prices.single} zł za ${site.prices.lessonMinutes} minut, notatki po każdej lekcji.`,
   openGraph: { type: "website", locale: "pl_PL", siteName: `Lekcje gitary — ${site.teacherName}` },
   // Do czasu uzupełnienia danych strona nie trafia do Google.
   robots: site.isLaunched ? { index: true, follow: true } : { index: false, follow: false },

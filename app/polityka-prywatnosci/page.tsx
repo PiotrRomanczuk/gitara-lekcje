@@ -20,12 +20,12 @@ export default function PrivacyPage() {
         </h1>
         <h2 className={h2}>Administrator danych</h2>
         <p>
-          Administratorem danych jest {site.teacherName}, [adres], kontakt: {site.phoneDisplay}, [e-mail].
+          Administratorem danych jest {site.teacherName}, {site.address.street}, {site.city}, kontakt: [e-mail].
         </p>
         <h2 className={h2}>Jakie dane i po co</h2>
         <ul className="flex list-disc flex-col gap-2 pl-[22px]">
           <li>
-            <strong>Rezerwacja lekcji próbnej</strong> (kalendarz Cal.com): imię, e-mail, odpowiedzi z formularza — w
+            <strong>Rezerwacja lekcji</strong> (kalendarz Cal.com): imię, e-mail, odpowiedzi z formularza — w
             celu umówienia i przeprowadzenia lekcji (art. 6 ust. 1 lit. b RODO).
           </li>
           <li>

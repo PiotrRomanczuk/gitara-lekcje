@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BOOKING_HREF } from "@/lib/site";
+import { BOOKING_HREF, site } from "@/lib/site";
 
 /** Przyklejony pasek rezerwacji na telefonie (ukryty od 900 px, gdzie przycisk jest w nawigacji). */
 export function MobileCta() {
@@ -9,7 +9,7 @@ export function MobileCta() {
         href={BOOKING_HREF}
         className="flex h-[52px] items-center justify-center bg-accent text-base font-semibold tracking-[0.04em] text-white uppercase no-underline hover:bg-accent-hover hover:text-white"
       >
-        Umów lekcję próbną · 0 zł
+        Umów lekcję · {site.prices.single} zł / {site.prices.lessonMinutes} min
       </Link>
     </div>
   );

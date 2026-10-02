@@ -5,11 +5,14 @@ import { btn, label } from "@/lib/ui";
 import { PhotoPlaceholder } from "@/components/ui/PhotoPlaceholder";
 import { TabStrip } from "@/components/ui/TabStrip";
 
-const { stats } = site;
+const { googleRating, prices } = site;
+// Ocena z Google zastępuje pierwszy fakt, gdy tylko zostanie uzupełniona w lib/site.ts.
 const facts = [
-  { value: `★ ${stats.rating}`, caption: `z Google (${stats.reviewCount} opinii)` },
-  { value: `${stats.yearsTeaching} lat`, caption: "uczenia" },
-  { value: stats.students, caption: "uczniów" },
+  googleRating.rating
+    ? { value: `★ ${googleRating.rating}`, caption: `z Google (${googleRating.reviewCount} opinii)` }
+    : { value: `${prices.single} zł`, caption: `za ${prices.lessonMinutes} minut` },
+  { value: `${site.minAge}+`, caption: "młodzież i dorośli" },
+  { value: "M2", caption: "metro Szwedzka" },
 ];
 
 export function Hero() {
@@ -19,18 +22,18 @@ export function Hero() {
         <div className="flex min-w-0 flex-[1_1_560px] flex-col gap-[clamp(16px,2vw,24px)]">
           <div className={`flex items-center gap-3 ${label}`}>
             <span className="bg-accent px-2 py-1 text-white">01</span>
-            <span>Lekcje stacjonarne · dzieci i dorośli</span>
+            <span>Lekcje stacjonarne · młodzież i dorośli</span>
           </div>
           <h1 className="m-0 font-display text-display-1 font-black text-balance uppercase">
             Lekcje gry na gitarze — <span className="text-accent">{site.district}, {site.city}</span>
           </h1>
           <p className="m-0 max-w-[600px] text-[clamp(16px,1.5vw,20px)] leading-[1.55] text-pretty text-ink-muted">
-            Indywidualne lekcje dla dzieci i dorosłych. Od pierwszego akordu do ulubionych piosenek — z planem, nie
+            Indywidualne lekcje dla młodzieży i dorosłych. Od pierwszego akordu do ulubionych piosenek — z planem, nie
             chaosem z YouTube.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link href={BOOKING_HREF} className={`${btn.primary} max-w-[420px] flex-auto`}>
-              Umów darmową lekcję próbną
+              Umów pierwszą lekcję
             </Link>
             <Link href="#cennik" className={btn.secondary}>
               Zobacz cennik

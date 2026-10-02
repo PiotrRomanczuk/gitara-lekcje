@@ -1,40 +1,40 @@
 import type { Metadata } from "next";
-import { KidsHero } from "@/components/kids/KidsHero";
-import { KidsPricing } from "@/components/kids/KidsPricing";
-import { FirstLesson, Motivation, Safety } from "@/components/kids/KidsSections";
 import { Header } from "@/components/layout/Header";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { FaqList } from "@/components/ui/FaqList";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { SectionLabel } from "@/components/ui/SectionLabel";
-import { kidsFaq } from "@/lib/content";
+import { YouthHero } from "@/components/youth/YouthHero";
+import { YouthPricing } from "@/components/youth/YouthPricing";
+import { FirstLesson, ForParents, Motivation } from "@/components/youth/YouthSections";
+import { youthFaq } from "@/lib/content";
 import { faqSchema } from "@/lib/schema";
-import { site } from "@/lib/site";
+import { site, YOUTH_PATH } from "@/lib/site";
 import { h2 } from "@/lib/ui";
 
 export const metadata: Metadata = {
-  title: `Lekcje gitary dla dzieci — ${site.district}, ${site.city}`,
-  description: `Lekcje gitary dla dzieci od ${site.minAge} lat w ${site.district}. Rodzic może zostać na lekcji, notatka po każdych zajęciach, darmowa lekcja próbna.`,
-  alternates: { canonical: "/lekcje-gitary-dla-dzieci" },
+  title: `Lekcje gitary dla młodzieży — ${site.district}, ${site.city}`,
+  description: `Lekcje gitary dla nastolatków od ${site.minAge} lat ${site.districtLocative}. ${site.prices.single} zł za 60 minut, notatka po każdej lekcji, bez stresu i presji.`,
+  alternates: { canonical: YOUTH_PATH },
 };
 
-export default function KidsPage() {
+export default function YouthPage() {
   return (
     <>
-      <JsonLd data={faqSchema(kidsFaq)} />
+      <JsonLd data={faqSchema(youthFaq)} />
       <Header />
       <main>
-        <KidsHero />
-        <Safety />
+        <YouthHero />
+        <ForParents />
         <Motivation />
         <FirstLesson />
-        <KidsPricing />
+        <YouthPricing />
         <section id="faq" className="container-page band-pad flex flex-wrap gap-[clamp(24px,4vw,72px)]">
           <div className="flex flex-[1_1_300px] flex-col gap-4">
             <SectionLabel num="06">FAQ dla rodziców</SectionLabel>
             <h2 className={h2}>Pytania rodziców</h2>
           </div>
-          <FaqList items={kidsFaq} />
+          <FaqList items={youthFaq} />
         </section>
         <CtaBand />
       </main>

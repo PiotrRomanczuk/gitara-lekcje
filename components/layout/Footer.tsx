@@ -1,10 +1,18 @@
 import Link from "next/link";
-import { site } from "@/lib/site";
+import { ARTICLE_PATH, BOOKING_HREF, site, YOUTH_PATH } from "@/lib/site";
 import { label } from "@/lib/ui";
 import { CookieSettingsButton } from "./CookieSettingsButton";
 
 const linkRow = "flex min-h-9 items-center";
 const colTitle = `${label} mb-1 text-xs text-ink-soft`;
+
+/** Linki zewnętrzne pokazujemy tylko, gdy są uzupełnione w lib/site.ts. */
+const externalLinks = [
+  { href: site.links.googleProfile, label: "Wizytówka Google" },
+  { href: site.links.instagram, label: "Instagram" },
+  { href: site.links.youtube, label: "YouTube" },
+  { href: site.links.homepage, label: "romanczuk.online" },
+].filter((link) => link.href);
 
 export function Footer() {
   return (
@@ -13,26 +21,34 @@ export function Footer() {
         <div className="flex flex-col gap-2">
           <span className="font-display text-[28px] font-black uppercase">{site.teacherName}</span>
           <span className="text-sm text-ink-soft">
-            Lekcje gry na gitarze · {site.district}, {site.city}
+            Lekcje gry na gitarze · {site.address.street}, {site.district}, {site.city}
           </span>
         </div>
         <div className="flex flex-col gap-1 text-[15px]">
           <span className={colTitle}>Kontakt</span>
-          <a href={site.phoneHref} className="flex min-h-11 items-center font-display text-[26px] font-black">
-            {site.phoneDisplay}
-          </a>
-          <a href={site.links.googleProfile} className={linkRow}>Wizytówka Google</a>
+          {site.phoneHref ? (
+            <a href={site.phoneHref} className="flex min-h-11 items-center font-display text-[26px] font-black">
+              {site.phoneDisplay}
+            </a>
+          ) : (
+            <Link href={BOOKING_HREF} className="flex min-h-11 items-center font-display text-[26px] font-black uppercase">
+              Rezerwacja online
+            </Link>
+          )}
+          <span className="text-sm text-ink-soft">{site.address.transit}</span>
         </div>
         <div className="flex flex-col gap-1 text-[15px]">
-          <span className={colTitle}>Social</span>
-          <a href={site.links.instagram} className={linkRow}>Instagram</a>
-          <a href={site.links.youtube} className={linkRow}>YouTube</a>
-          <a href={site.links.homepage} className={linkRow}>romanczuk.online</a>
+          <span className={colTitle}>Online</span>
+          {externalLinks.map((link) => (
+            <a key={link.label} href={link.href} className={linkRow}>
+              {link.label}
+            </a>
+          ))}
         </div>
         <div className="flex flex-col gap-1 text-[15px]">
           <span className={colTitle}>Informacje</span>
-          <Link href="/lekcje-gitary-dla-dzieci" className={linkRow}>Lekcje dla dzieci</Link>
-          <Link href="/poradnik/ile-kosztuja-lekcje-gitary" className={linkRow}>Ile kosztują lekcje gitary?</Link>
+          <Link href={YOUTH_PATH} className={linkRow}>Lekcje dla młodzieży</Link>
+          <Link href={ARTICLE_PATH} className={linkRow}>Ile kosztują lekcje gitary?</Link>
           <Link href="/polityka-prywatnosci" className={linkRow}>Polityka prywatności</Link>
           <CookieSettingsButton />
         </div>

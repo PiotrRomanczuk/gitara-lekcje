@@ -30,15 +30,18 @@ export function Booking() {
         ) : (
           <>
             <p className="m-0 max-w-[620px] text-lg leading-[1.55] text-ink-soft">
-              Wybierz termin darmowej lekcji próbnej (30 min). Potwierdzenie przyjdzie mailem.
+              Wybierz termin pierwszej lekcji ({site.prices.lessonMinutes} min, {site.prices.single} zł,{" "}
+              {site.address.street}). Potwierdzenie przyjdzie mailem.
             </p>
             <BookingCalendar />
-            <p className={`m-0 ${label} text-xs text-ink-soft`}>
-              Wolisz zadzwonić?{" "}
-              <a href={site.phoneHref} className="text-paper underline">
-                {site.phoneDisplay}
-              </a>
-            </p>
+            {site.phoneHref && (
+              <p className={`m-0 ${label} text-xs text-ink-soft`}>
+                Wolisz zadzwonić?{" "}
+                <a href={site.phoneHref} className="text-paper underline">
+                  {site.phoneDisplay}
+                </a>
+              </p>
+            )}
           </>
         )}
       </div>

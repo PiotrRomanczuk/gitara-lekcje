@@ -8,14 +8,14 @@ const details = [
   { term: "Adres", value: `${site.address.street}, ${site.district}, ${site.city}` },
   { term: "Dojazd", value: site.address.transit },
   { term: "Parking", value: site.address.parking },
-];
+].filter((row) => row.value);
 
 export function Location() {
   return (
     <section data-reveal className="container-page section-gap flex flex-col gap-[clamp(24px,3vw,40px)]">
       <div className="flex flex-col gap-4">
         <SectionLabel num="07">Gdzie</SectionLabel>
-        <h2 className={h2}>Sala w {site.district}</h2>
+        <h2 className={h2}>Lekcje {site.districtLocative}</h2>
       </div>
       <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,340px),1fr))] gap-6">
         <MapEmbed />
