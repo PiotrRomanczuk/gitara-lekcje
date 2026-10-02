@@ -7,7 +7,7 @@ export function localBusinessSchema() {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "@id": `${site.url}/#business`,
-    name: `Lekcje gry na gitarze — ${site.teacherName}`,
+    name: `Nauka gry na gitarze — ${site.teacherName}`,
     description: `Indywidualne, stacjonarne lekcje gry na gitarze dla młodzieży i dorosłych ${site.districtLocative} (${site.address.street}), ${site.city}.`,
     url: site.url,
     ...(site.phoneHref ? { telephone: site.phoneHref.replace("tel:", "") } : {}),

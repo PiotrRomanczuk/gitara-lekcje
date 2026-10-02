@@ -1,5 +1,5 @@
 import { site } from "@/lib/site";
-import { ArticleEndCta, InlineBookingCta, articleH2, type TocEntry } from "./ArticleParts";
+import { ArticleEndCta, InlineBookingCta, articleH2, prose, type TocEntry } from "./ArticleParts";
 
 /** Dane rynkowe ze stron Superprof, BUKI i e-korepetycje — stan na październik 2026. */
 const priceRows = [
@@ -17,13 +17,11 @@ const sources = [
 ];
 
 const th = "px-3 py-2.5 font-mono text-[13px] font-medium uppercase";
-const p = "mt-0 mb-4 text-pretty";
-const list = "mt-0 mb-6 flex flex-col gap-2 pl-[22px]";
 
 export function PriceArticleBody({ toc }: { toc: TocEntry[] }) {
   return (
-    <article className="min-w-0 max-w-[700px] text-[clamp(17px,1.3vw,19px)] leading-[1.75] desk:flex-[1_1_560px]">
-      <p className={p}>
+    <article className={prose.article}>
+      <p className={prose.p}>
         Ceny lekcji gitary w {site.cityLocative} różnią się nawet trzykrotnie. Zależą od długości lekcji, doświadczenia
         nauczyciela i tego, co dostajesz poza samą godziną zajęć. Poniżej zebrałem aktualne stawki z największych
         serwisów z korepetycjami.
@@ -49,12 +47,12 @@ export function PriceArticleBody({ toc }: { toc: TocEntry[] }) {
           </tbody>
         </table>
       </div>
-      <p className={p}>
-        Na Superprof średnia stawka w Warszawie to 94 zł za godzinę, na BUKI — 90 zł, i taką cenę wybiera tam ponad
-        60% uczniów. Lekcje gitary basowej są zwykle nieco droższe (średnio ok. 108 zł).
+      <p className={prose.p}>
+        Średnie stawki w Warszawie podawane przez Superprof i BUKI mieszczą się zwykle w przedziale 60–95 zł za
+        godzinę; na BUKI ponad 60% uczniów wybiera lekcje za ok. 90 zł. Lekcje gitary basowej są zwykle nieco droższe.
       </p>
       <h2 id={toc[1].id} className={articleH2}>{toc[1].title}</h2>
-      <ul className={`${list} list-disc`}>
+      <ul className={prose.ul}>
         <li>
           <strong>Długość lekcji.</strong> 120 zł za 45 minut to 2,67 zł za minutę, a 120 zł za pełną godzinę zegarową —
           2 zł. Zawsze pytaj, ile trwa lekcja.
@@ -66,16 +64,16 @@ export function PriceArticleBody({ toc }: { toc: TocEntry[] }) {
       </ul>
       <InlineBookingCta />
       <h2 id={toc[2].id} className={articleH2}>Lekcje online czy stacjonarne?</h2>
-      <p className={p}>
+      <p className={prose.p}>
         Nagrany kurs online jest najtańszy w przeliczeniu na godzinę, ale nikt nie poprawi Ci ułożenia dłoni ani
         postawy. Dla początkujących lekcje stacjonarne dają najwięcej: błędy widać od razu, zanim zamienią się w
         nawyki. Online sprawdza się lepiej u osób, które już grają i potrzebują konkretnego materiału.
       </p>
-      <blockquote className="my-8 border-l-4 border-accent pl-5 text-[clamp(19px,1.6vw,22px)] leading-[1.55]">
+      <blockquote className={prose.quote}>
         „Staram się tworzyć atmosferę sprzyjającą nauce — kreatywne metody zamiast stresującej presji.”
       </blockquote>
       <h2 id={toc[3].id} className={articleH2}>{toc[3].title}</h2>
-      <ol className={`${list} list-decimal`}>
+      <ol className={prose.ol}>
         <li>Sprawdź, czy cena jest za 45, czy za 60 minut.</li>
         <li>Zacznij od jednej lekcji, zanim kupisz pakiet.</li>
         <li>Zapytaj o zasady odwoływania lekcji.</li>

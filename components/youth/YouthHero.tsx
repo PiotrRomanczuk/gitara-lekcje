@@ -18,7 +18,7 @@ export function YouthHero() {
             <span>Dla rodziców nastolatków</span>
           </div>
           <h1 style={riseDelay(80)} className="motion-rise m-0 font-display text-[clamp(56px,7vw,100px)] leading-[0.88] font-black text-balance uppercase">
-            Lekcje gitary dla młodzieży — <span className="text-accent">{site.district}, {site.city}</span>
+            Nauka gry na gitarze dla młodzieży — <span className="text-accent">{site.district}, {site.city}</span>
           </h1>
           <p style={riseDelay(200)} className="motion-rise m-0 max-w-[600px] text-[clamp(16px,1.5vw,20px)] leading-[1.55] text-pretty text-ink-muted">
             Indywidualne lekcje dla nastolatków od {site.minAge} lat. Utwory, których słuchają, krótkie zadania na każdy

@@ -26,14 +26,14 @@ export function Hero() {
             <span>Lekcje stacjonarne · młodzież i dorośli</span>
           </div>
           <h1 className="motion-rise m-0 font-display text-display-1 font-black text-balance uppercase" style={riseDelay(80)}>
-            Lekcje gry na gitarze — <span className="text-accent">{site.district}, {site.city}</span>
+            Nauka gry na gitarze — <span className="text-accent">{site.district}, {site.city}</span>
           </h1>
           <p
             className="motion-rise m-0 max-w-[600px] text-[clamp(16px,1.5vw,20px)] leading-[1.55] text-pretty text-ink-muted"
             style={riseDelay(200)}
           >
-            Indywidualne lekcje dla młodzieży i dorosłych. Od pierwszego akordu do ulubionych piosenek — z planem, nie
-            chaosem z YouTube.
+            Indywidualne lekcje z nauczycielem gitary — dla młodzieży i dorosłych, także zupełnie początkujących. Od
+            pierwszego akordu do ulubionych piosenek — z planem, nie chaosem z YouTube.
           </p>
           <div className="motion-rise flex flex-wrap gap-3" style={riseDelay(320)}>
             <Link href={BOOKING_HREF} className={`${btn.primary} max-w-[420px] flex-auto`}>

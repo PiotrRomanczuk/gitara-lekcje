@@ -1,10 +1,12 @@
 import type { MetadataRoute } from "next";
-import { ARTICLE_PATH, site, YOUTH_PATH } from "@/lib/site";
+import { articleList, articlePath } from "@/lib/articles";
+import { site, YOUTH_PATH } from "@/lib/site";
 
 const pages = [
   { path: "", priority: 1 },
   { path: YOUTH_PATH, priority: 0.8 },
-  { path: ARTICLE_PATH, priority: 0.6 },
+  { path: "/poradnik", priority: 0.6 },
+  ...articleList.map((article) => ({ path: articlePath(article), priority: 0.6 })),
   { path: "/polityka-prywatnosci", priority: 0.1 },
 ];
 

@@ -56,4 +56,3 @@ export const nav = [
 
 export const BOOKING_HREF = "/#rezerwacja";
 export const YOUTH_PATH = "/lekcje-gitary-dla-mlodziezy";
-export const ARTICLE_PATH = "/poradnik/ile-kosztuja-lekcje-gitary";

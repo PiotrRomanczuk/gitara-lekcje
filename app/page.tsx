@@ -7,6 +7,7 @@ import { Location } from "@/components/home/Location";
 import { Pricing } from "@/components/home/Pricing";
 import { Reviews } from "@/components/home/Reviews";
 import { Header } from "@/components/layout/Header";
+import { RelatedArticles } from "@/components/article/RelatedArticles";
 import { FaqList } from "@/components/ui/FaqList";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { SectionLabel } from "@/components/ui/SectionLabel";
@@ -36,6 +37,7 @@ export default function HomePage() {
           <div className="flex flex-[1_1_300px] flex-col gap-4">
             <SectionLabel num="08">FAQ</SectionLabel>
             <h2 className={h2}>Częste pytania</h2>
+            <RelatedArticles heading="Więcej w poradniku" />
           </div>
           <FaqList items={homeFaq} openFirst />
         </section>

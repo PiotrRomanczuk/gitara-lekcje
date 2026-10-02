@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ARTICLE_PATH, BOOKING_HREF, site, YOUTH_PATH } from "@/lib/site";
+import { articleList, articlePath } from "@/lib/articles";
+import { BOOKING_HREF, site, YOUTH_PATH } from "@/lib/site";
 import { label } from "@/lib/ui";
 import { CookieSettingsButton } from "./CookieSettingsButton";
 
@@ -21,7 +22,7 @@ export function Footer() {
         <div className="flex flex-col gap-2">
           <span className="font-display text-[28px] font-black uppercase">{site.teacherName}</span>
           <span className="text-sm text-ink-soft">
-            Lekcje gry na gitarze · {site.address.street}, {site.district}, {site.city}
+            Nauka gry na gitarze · {site.address.street}, {site.district}, {site.city}
           </span>
         </div>
         <div className="flex flex-col gap-1 text-[15px]">
@@ -46,9 +47,16 @@ export function Footer() {
           ))}
         </div>
         <div className="flex flex-col gap-1 text-[15px]">
+          <Link href="/poradnik" className={`${colTitle} no-underline`}>Poradnik</Link>
+          {articleList.map((article) => (
+            <Link key={article.slug} href={articlePath(article)} className="flex min-h-9 items-center py-1 leading-snug">
+              {article.title}
+            </Link>
+          ))}
+        </div>
+        <div className="flex flex-col gap-1 text-[15px]">
           <span className={colTitle}>Informacje</span>
           <Link href={YOUTH_PATH} className={linkRow}>Lekcje dla młodzieży</Link>
-          <Link href={ARTICLE_PATH} className={linkRow}>Ile kosztują lekcje gitary?</Link>
           <Link href="/polityka-prywatnosci" className={linkRow}>Polityka prywatności</Link>
           <CookieSettingsButton />
         </div>

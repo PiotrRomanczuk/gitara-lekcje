@@ -16,10 +16,10 @@ const mono = IBM_Plex_Mono({ subsets: ["latin", "latin-ext"], weight: ["400", "5
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `Lekcje gry na gitarze — ${site.district}, ${site.city}`,
+    default: `Nauka gry na gitarze ${site.city}, ${site.district} | ${site.teacherName}`,
     template: `%s | ${site.teacherName}`,
   },
-  description: `Indywidualne lekcje gitary dla młodzieży i dorosłych ${site.districtLocative} (${site.address.street}, metro Szwedzka). ${site.prices.single} zł za ${site.prices.lessonMinutes} minut, notatki po każdej lekcji.`,
+  description: `Nauka gry na gitarze w ${site.cityLocative} (${site.district}, ${site.address.street}): indywidualne lekcje z nauczycielem gitary dla początkujących, młodzieży i dorosłych. ${site.prices.single} zł / ${site.prices.lessonMinutes} min.`,
   openGraph: {
     type: "website",
     locale: "pl_PL",

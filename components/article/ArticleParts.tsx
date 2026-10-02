@@ -64,3 +64,13 @@ export function ArticleEndCta() {
     </section>
   );
 }
+
+/** Typografia treści artykułów (wspólna dla wszystkich tekstów poradnika). */
+export const prose = {
+  article: "text-[clamp(17px,1.3vw,19px)] leading-[1.75]",
+  p: "mt-0 mb-4 text-pretty",
+  ul: "mt-0 mb-6 flex list-disc flex-col gap-2 pl-[22px]",
+  ol: "mt-0 mb-6 flex list-decimal flex-col gap-2 pl-[22px]",
+  h3: "mt-8 mb-3 text-xl font-semibold",
+  quote: "my-8 border-l-4 border-accent pl-5 text-[clamp(19px,1.6vw,22px)] leading-[1.55]",
+};

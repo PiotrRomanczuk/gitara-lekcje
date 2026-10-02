@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ARTICLES, articlePath } from "@/lib/articles";
 import { site, YOUTH_PATH } from "@/lib/site";
 import { card, h2, h3Display } from "@/lib/ui";
 import { SectionLabel } from "@/components/ui/SectionLabel";
@@ -37,6 +38,12 @@ export function ForWhom() {
             Zaczynamy od kilku prostych akordów i piosenki, którą lubisz. Na początek oceniam predyspozycje,
             a tempo i ilość ćwiczeń dopasowujemy do Twojego grafiku.
           </p>
+          <Link
+            href={articlePath(ARTICLES.adults)}
+            className="mt-auto flex min-h-11 items-center font-semibold underline underline-offset-4"
+          >
+            Gitara dla dorosłych →
+          </Link>
         </article>
         <article className={card}>
           <span className={fret}>próg III</span>
