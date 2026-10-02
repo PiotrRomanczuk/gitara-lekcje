@@ -22,10 +22,10 @@ npm run build
 
 ## Przed startem (checklista)
 
-1. **Uzupełnij `lib/site.ts`**: wszystkie pola `[w nawiasach]`, ceny, telefon, linki do wizytówki Google.
-2. Uzupełnij treści w `lib/content.ts` (opinie z Google, FAQ, nagrania uczniów) i placeholdery w `app/poradnik/…`, `components/kids/KidsSections.tsx`, `components/home/About.tsx`, `app/polityka-prywatnosci/page.tsx`.
+1. **`lib/site.ts`**: dane z ogłoszenia OLX są już wpisane. Puste pola (`""`) ukrywają elementy strony: telefon, kod pocztowy, parking, ocena Google, linki do social mediów i wizytówki, wideo „Poznaj mnie”.
+2. Brakuje: e-maila w `app/polityka-prywatnosci/page.tsx` i źródła opinii z 2024 w `lib/content.ts` (pole `source`).
 3. Zdjęcia: na razie stockowe (sekcja „Zdjęcia” niżej) — podmień pliki w `public/images/` na własne, zachowując nazwy.
-4. **Cal.com**: wydarzenie `romanczukpiotr/gitara-lekcja` ma dziś 60 min, a strona obiecuje 30-minutową lekcję próbną. Utwórz osobne wydarzenie „Lekcja próbna” (30 min) i wpisz jego link w `site.calLink`. Ustaw język polski i zegar 24h w profilu Cal.com.
+4. **Cal.com** (`romanczukpiotr/gitara-lekcja`, 60 min) zgadza się z ofertą „pierwsza lekcja 90 zł / 60 min”. Warto ustawić w profilu Cal.com język polski i zegar 24h.
 5. Zmienne środowiskowe (Vercel → Settings → Environment Variables, wzór w `.env.example`).
 6. Ustaw `isLaunched: true`. Dopiero wtedy `robots.txt` i meta `robots` wpuszczają Google.
 
@@ -41,7 +41,7 @@ npm run build
 - **Zgoda na cookies**: GA4 i mapa Google ładują się dopiero po „Akceptuję”. Wybór siedzi w `localStorage` (`cookie-consent`), a stopka ma „Ustawienia cookies”.
 - **Zdarzenia GA4** (oznacz jako kluczowe w GA → Administracja → Zdarzenia): `booking_success` (rezerwacja w Cal.com), `cta_click` (każdy link do `#rezerwacja`), `phone_click`, `waitlist_signup`.
 - **Grafik pełny**: `isScheduleFull: true` w `lib/site.ts` zamienia kalendarz na formularz listy oczekujących.
-- **JSON-LD**: `LocalBusiness` + `FAQPage` na stronie głównej, `FAQPage` dla dzieci, `Article` w poradniku (`lib/schema.ts`).
+- **JSON-LD**: `LocalBusiness` + `FAQPage` na stronie głównej, `FAQPage` na podstronie dla młodzieży, `Article` w poradniku (`lib/schema.ts`).
 
 ## Wdrożenie
 
