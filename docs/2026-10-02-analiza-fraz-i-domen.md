@@ -141,3 +141,16 @@ Drugi pomiar bez frazy dominującej: lekcje gitary 4, lekcje gry na gitarze 3, k
    - „Gitara dla dorosłych: od czego zacząć”
 4. **Ogłoszenie OLX:** zaktualizować cenę (120 zł) i link (strona zamiast Calendly).
 5. **Po starcie:** Search Console (rzeczywiste frazy i pozycje) i Keyword Planner (liczby wyszukiwań).
+
+## 6. Wybór domeny (aktualizacja 2026-10-02)
+
+Sprawdzono 34 nazwy w WHOIS NASK, historię w Wayback Machine i wersje .com (RDAP).
+
+| # | Domena | Ocena |
+| --- | --- | --- |
+| 1 | **gitarawarszawa.pl** | **Rekomendacja.** Dokładnie to, co ludzie wpisują: „gitara” i „Warszawa” (fraza „gitara lekcje warszawa” występuje w podpowiedziach Google). 14 znaków, bez polskich znaków i myślników, łatwa do podyktowania. Historia czysta: w latach 2011–2016 była tu strona „Nauka gry na gitarze Warszawa” (ta sama branża, bez spamu). Wolne też gitarawarszawa.com i .com.pl. |
+| 2 | pierwszyakord.pl | Nazwa markowa, zgodna z hasłem strony; niezależna od lokalizacji (dobra przy przeprowadzce lub lekcjach online), ale nie mówi, gdzie są lekcje. Bez historii. |
+| 3 | gitarapraga.pl / praskagitara.pl | Lokalne, ale nikt nie wpisuje „Praga-Północ” (zero podpowiedzi), a „gitara praga” myli się z Pragą czeską. |
+| — | zajęte | naukagitary.pl, lekcjegitary.pl, gitara.waw.pl, lekcjegitary.waw.pl, grajnagitarze.pl, gitarowo.pl, gitarownia.pl, mojagitara.pl, zagrajmy.pl |
+
+Odrzucone: nazwy z myślnikami (trudne do podyktowania) i nazwy z polskimi znakami.
