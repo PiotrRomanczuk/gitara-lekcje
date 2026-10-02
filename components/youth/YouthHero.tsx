@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { riffs } from "@/lib/content";
 import { BOOKING_HREF, site } from "@/lib/site";
-import { btn, label } from "@/lib/ui";
+import { btn, label, riseDelay } from "@/lib/ui";
 import { Photo } from "@/components/ui/Photo";
 import { TabStrip } from "@/components/ui/TabStrip";
 
@@ -13,18 +13,18 @@ export function YouthHero() {
       </nav>
       <div className="flex flex-wrap gap-[clamp(24px,4vw,56px)]">
         <div className="flex min-w-0 flex-[1_1_560px] flex-col gap-[22px]">
-          <div className={`flex items-center gap-3 ${label}`}>
+          <div className={`motion-rise flex items-center gap-3 ${label}`}>
             <span className="bg-accent px-2 py-1 text-white">{site.minAge}+</span>
             <span>Dla rodziców nastolatków</span>
           </div>
-          <h1 className="m-0 font-display text-[clamp(56px,7vw,100px)] leading-[0.88] font-black text-balance uppercase">
+          <h1 style={riseDelay(80)} className="motion-rise m-0 font-display text-[clamp(56px,7vw,100px)] leading-[0.88] font-black text-balance uppercase">
             Lekcje gitary dla młodzieży — <span className="text-accent">{site.district}, {site.city}</span>
           </h1>
-          <p className="m-0 max-w-[600px] text-[clamp(16px,1.5vw,20px)] leading-[1.55] text-pretty text-ink-muted">
+          <p style={riseDelay(200)} className="motion-rise m-0 max-w-[600px] text-[clamp(16px,1.5vw,20px)] leading-[1.55] text-pretty text-ink-muted">
             Indywidualne lekcje dla nastolatków od {site.minAge} lat. Utwory, których słuchają, krótkie zadania na każdy
             tydzień i notatka po każdej lekcji — cierpliwie i bez stresującej presji.
           </p>
-          <div className="flex flex-wrap gap-3">
+          <div style={riseDelay(320)} className="motion-rise flex flex-wrap gap-3">
             <Link href={BOOKING_HREF} className={`${btn.primary} max-w-[420px] flex-auto`}>
               Umów pierwszą lekcję
             </Link>
@@ -40,7 +40,7 @@ export function YouthHero() {
             sizes="(min-width: 900px) 500px, 100vw"
             position="40% 50%"
             isPriority
-            className="min-h-[240px] flex-1"
+            className="motion-curtain min-h-[240px] flex-1"
           />
         </div>
       </div>

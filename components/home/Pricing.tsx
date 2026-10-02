@@ -26,12 +26,12 @@ const plans = [
 
 export function Pricing() {
   return (
-    <section id="cennik" data-reveal className="container-page section-gap flex flex-col gap-[clamp(24px,3vw,40px)]">
-      <div className="flex flex-col gap-4">
+    <section id="cennik" className="container-page section-gap flex flex-col gap-[clamp(24px,3vw,40px)]">
+      <div data-reveal className="flex flex-col gap-4">
         <SectionLabel num="04">Cennik</SectionLabel>
         <h2 className={h2}>Ceny bez ukrytych kosztów</h2>
       </div>
-      <div className="grid max-w-[900px] grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] items-stretch gap-6">
+      <div data-reveal-stagger className="grid max-w-[900px] grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] items-stretch gap-6">
         {plans.map((plan) => (
           <article
             key={plan.name}

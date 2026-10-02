@@ -56,8 +56,8 @@ export function PriceArticleBody({ toc }: { toc: TocEntry[] }) {
       <h2 id={toc[1].id} className={articleH2}>{toc[1].title}</h2>
       <ul className={`${list} list-disc`}>
         <li>
-          <strong>Długość lekcji.</strong> 90 zł za 45 minut to 2 zł za minutę, a 90 zł za pełną godzinę zegarową —
-          1,50 zł. Zawsze pytaj, ile trwa lekcja.
+          <strong>Długość lekcji.</strong> 120 zł za 45 minut to 2,67 zł za minutę, a 120 zł za pełną godzinę zegarową —
+          2 zł. Zawsze pytaj, ile trwa lekcja.
         </li>
         <li><strong>Doświadczenie i wykształcenie</strong> nauczyciela — szkoła muzyczna, scena, lata uczenia.</li>
         <li><strong>Dojazd.</strong> Nauczyciel przyjeżdżający do ucznia zwykle dolicza koszt dojazdu.</li>

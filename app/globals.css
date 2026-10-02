@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./motion.css";
 
 /* Tokeny z Claude Design → System.dc.html */
 @theme {

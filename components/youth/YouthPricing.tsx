@@ -12,7 +12,7 @@ export function YouthPricing() {
         <SectionLabel num="05">Cennik</SectionLabel>
         <h2 className={h2}>Ta sama cena dla młodzieży i dorosłych</h2>
       </div>
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,280px),1fr))] gap-6">
+      <div data-reveal-stagger className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,280px),1fr))] gap-6">
         <div className="flex flex-col gap-2 bg-ink p-6 text-paper shadow-featured">
           <span className="text-base font-semibold uppercase">
             Pakiet · 4 lekcje

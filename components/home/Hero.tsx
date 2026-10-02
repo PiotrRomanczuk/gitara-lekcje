@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { riffs } from "@/lib/content";
 import { BOOKING_HREF, site } from "@/lib/site";
-import { btn, label } from "@/lib/ui";
+import { btn, label, riseDelay } from "@/lib/ui";
+import { CountUp } from "@/components/ui/CountUp";
 import { Photo } from "@/components/ui/Photo";
 import { TabStrip } from "@/components/ui/TabStrip";
 
@@ -20,18 +21,21 @@ export function Hero() {
     <section className="container-page pt-[clamp(24px,4vw,48px)]">
       <div className="flex flex-wrap items-stretch gap-[clamp(24px,4vw,56px)]">
         <div className="flex min-w-0 flex-[1_1_560px] flex-col gap-[clamp(16px,2vw,24px)]">
-          <div className={`flex items-center gap-3 ${label}`}>
+          <div className={`motion-rise flex items-center gap-3 ${label}`}>
             <span className="bg-accent px-2 py-1 text-white">01</span>
             <span>Lekcje stacjonarne · młodzież i dorośli</span>
           </div>
-          <h1 className="m-0 font-display text-display-1 font-black text-balance uppercase">
+          <h1 className="motion-rise m-0 font-display text-display-1 font-black text-balance uppercase" style={riseDelay(80)}>
             Lekcje gry na gitarze — <span className="text-accent">{site.district}, {site.city}</span>
           </h1>
-          <p className="m-0 max-w-[600px] text-[clamp(16px,1.5vw,20px)] leading-[1.55] text-pretty text-ink-muted">
+          <p
+            className="motion-rise m-0 max-w-[600px] text-[clamp(16px,1.5vw,20px)] leading-[1.55] text-pretty text-ink-muted"
+            style={riseDelay(200)}
+          >
             Indywidualne lekcje dla młodzieży i dorosłych. Od pierwszego akordu do ulubionych piosenek — z planem, nie
             chaosem z YouTube.
           </p>
-          <div className="flex flex-wrap gap-3">
+          <div className="motion-rise flex flex-wrap gap-3" style={riseDelay(320)}>
             <Link href={BOOKING_HREF} className={`${btn.primary} max-w-[420px] flex-auto`}>
               Umów pierwszą lekcję
             </Link>
@@ -39,14 +43,19 @@ export function Hero() {
               Zobacz cennik
             </Link>
           </div>
-          <dl className="m-0 mt-1 grid grid-cols-[repeat(3,minmax(0,max-content))] border-t-2 border-ink">
+          <dl
+            className="motion-rise m-0 mt-1 grid grid-cols-[repeat(3,minmax(0,max-content))] border-t-2 border-ink"
+            style={riseDelay(440)}
+          >
             {facts.map((fact, i) => (
               <div
                 key={fact.caption}
                 className={`flex flex-col pt-3 pr-[clamp(10px,2vw,28px)] ${i > 0 ? "border-l border-ink pl-[clamp(10px,2vw,28px)]" : ""}`}
               >
                 <dt className="order-2 text-[clamp(12px,1vw,14px)] text-ink-muted">{fact.caption}</dt>
-                <dd className="m-0 font-display text-[clamp(24px,2.6vw,36px)] font-black">{fact.value}</dd>
+                <dd className="m-0 font-display text-[clamp(24px,2.6vw,36px)] font-black">
+                  <CountUp value={fact.value} delayMs={500 + i * 120} />
+                </dd>
               </div>
             ))}
           </dl>
@@ -68,7 +77,7 @@ export function Hero() {
             sizes="(min-width: 900px) 500px, 100vw"
             position="30% 50%"
             isPriority
-            className="min-h-[240px] flex-1"
+            className="motion-curtain min-h-[240px] flex-1"
           />
         </div>
       </div>

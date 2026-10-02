@@ -7,7 +7,7 @@ const songs = [
 
 const rowTone = {
   done: { row: "border-ink", badge: "bg-ink text-paper px-1.5 py-0.5" },
-  current: { row: "border-accent", badge: "bg-accent text-white px-1.5 py-0.5" },
+  current: { row: "motion-pulse border-accent", badge: "bg-accent text-white px-1.5 py-0.5" },
   next: { row: "border-dashed border-[#8e8a7a] text-ink-muted", badge: "border border-ink-muted px-[5px] py-px" },
 };
 
@@ -20,7 +20,7 @@ export function StrummyPhone() {
       <div
         role="img"
         aria-label="Aplikacja Strummy: lista piosenek i notatka z lekcji"
-        className="h-[590px] w-[290px] rounded-[44px] bg-[#0b1c17] p-3 shadow-phone"
+        className="motion-float h-[590px] w-[290px] rounded-[44px] bg-[#0b1c17] p-3 shadow-phone"
       >
         <div className="flex h-full flex-col overflow-hidden rounded-[34px] bg-paper-raised text-ink">
           <div className="flex h-9 items-center justify-center">
@@ -33,7 +33,7 @@ export function StrummyPhone() {
           <div className="px-[18px] font-mono text-[11px] font-medium tracking-[0.08em] text-ink-muted uppercase">
             Twoje piosenki
           </div>
-          <div className="flex flex-col gap-1.5 px-3.5 py-2">
+          <div data-reveal-stagger className="flex flex-col gap-1.5 px-3.5 py-2">
             {songs.map((song) => (
               <div
                 key={song.title}

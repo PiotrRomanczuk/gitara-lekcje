@@ -16,13 +16,13 @@ const steps = [
 export function HowItWorks() {
   return (
     <section className="mt-[clamp(56px,8vw,112px)] bg-ink text-paper">
-      <div data-reveal className="container-page band-pad flex flex-wrap items-center gap-[clamp(40px,5vw,80px)]">
+      <div className="container-page band-pad flex flex-wrap items-center gap-[clamp(40px,5vw,80px)]">
         <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-8">
-          <div className="flex flex-col gap-4">
+          <div data-reveal className="flex flex-col gap-4">
             <SectionLabel num="03">Jak wyglądają lekcje</SectionLabel>
             <h2 className={h2}>Od próby do pierwszej piosenki</h2>
           </div>
-          <ol className="m-0 flex list-none flex-col border-l-[3px] border-ink-soft p-0">
+          <ol data-reveal-stagger className="m-0 flex list-none flex-col border-l-[3px] border-ink-soft p-0">
             {steps.map((step, i) => (
               <li
                 key={step.title}

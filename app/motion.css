@@ -1,0 +1,99 @@
+/*
+ * Animacje strony. Zasada z projektu: oszczędnie i z motywem gitary.
+ * Wszystkie wyłącza globalna reguła prefers-reduced-motion w globals.css.
+ * Elementy są widoczne bez JS — animacje tylko je „odgrywają”, nie ukrywają na stałe.
+ */
+
+/* Wejście hero: kolejne elementy z opóźnieniem z --delay. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+.motion-rise {
+  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--delay, 0ms);
+}
+
+/* Zdjęcie hero odsłania się od dołu jak kurtyna, potem powoli przybliża. */
+@keyframes curtain {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes slow-zoom {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+.motion-curtain {
+  animation: curtain 1s cubic-bezier(0.7, 0, 0.2, 1) 0.25s both;
+}
+.motion-curtain img {
+  animation: slow-zoom 7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.25s both;
+}
+
+/* Tabulatura przewija się w lewo; --unit = długość jednego riffu w znakach. */
+@keyframes tab-scroll {
+  to {
+    transform: translateX(calc(var(--unit) * -1));
+  }
+}
+.motion-tab {
+  animation: tab-scroll var(--tab-duration, 14s) linear infinite;
+}
+.motion-tab-wrap:hover .motion-tab {
+  animation-play-state: paused;
+}
+
+/* Karty z twardym cieniem unoszą się po najechaniu. */
+.motion-lift {
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.motion-lift:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 9px 9px 0 var(--color-ink);
+}
+
+/* Telefon Strummy lekko unosi się w miejscu. */
+@keyframes float {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+.motion-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Utwór „ćwiczę” delikatnie pulsuje. */
+@keyframes pulse-ring {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(196 47 23 / 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgb(196 47 23 / 0);
+  }
+}
+.motion-pulse {
+  animation: pulse-ring 2s ease-in-out infinite;
+}
+
+/* Pasek rezerwacji na telefonie wysuwa się od dołu po wejściu na stronę. */
+@keyframes slide-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+.motion-slide-up {
+  animation: slide-up 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) 0.9s both;
+}

@@ -28,7 +28,7 @@ export const site = {
   minAge: "13",
   cancelHours: "12",
   payment: "gotówka, BLIK lub przelew",
-  prices: { single: "90", monthly: "360", lessonMinutes: "60" },
+  prices: { single: "120", monthly: "480", lessonMinutes: "60" },
   credentials: {
     education: "Szkoła muzyczna I stopnia",
     stage: "Doświadczenie sceniczne — współpraca z wieloma uznanymi artystami w Polsce",

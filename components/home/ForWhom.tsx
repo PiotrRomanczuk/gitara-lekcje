@@ -8,12 +8,12 @@ const fret = "font-mono text-[13px] font-medium text-ink-muted";
 
 export function ForWhom() {
   return (
-    <section id="lekcje" data-reveal className="container-page section-gap flex flex-col gap-[clamp(24px,3vw,40px)]">
-      <div className="flex flex-col gap-4">
+    <section id="lekcje" className="container-page section-gap flex flex-col gap-[clamp(24px,3vw,40px)]">
+      <div data-reveal className="flex flex-col gap-4">
         <SectionLabel num="02">Dla kogo</SectionLabel>
         <h2 className={`${h2} max-w-[900px]`}>Każdy zaczyna od innego miejsca</h2>
       </div>
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-6">
+      <div data-reveal-stagger className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-6">
         <article className={card}>
           <span className={fret}>próg I</span>
           <h3 className={h3Display}>

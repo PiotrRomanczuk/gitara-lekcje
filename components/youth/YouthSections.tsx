@@ -29,7 +29,7 @@ export function ForParents() {
         <SectionLabel num="02">Dla rodziców</SectionLabel>
         <h2 className={h2}>Wiesz, jak idą postępy</h2>
       </div>
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,280px),1fr))] gap-6">
+      <div data-reveal-stagger className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,280px),1fr))] gap-6">
         {forParents.map((item, i) => (
           <article key={item.title} className={`${card} gap-3`}>
             <span className="font-mono text-[13px] font-medium text-ink-muted">{frets[i]}</span>
@@ -50,7 +50,7 @@ export function Motivation() {
           <SectionLabel num="03">Motywacja</SectionLabel>
           <h2 className={h2}>Żeby zapał nie minął po miesiącu</h2>
         </div>
-        <ol className="m-0 flex-[1_1_480px] list-none border-l-[3px] border-ink-soft p-0">
+        <ol data-reveal-stagger className="m-0 flex-[1_1_480px] list-none border-l-[3px] border-ink-soft p-0">
           {motivation.map((text, i) => (
             <li key={text} className={`grid grid-cols-[56px_1fr] gap-3 py-[18px] ${i < motivation.length - 1 ? "border-b-2 border-ink-rule" : ""}`}>
               <span className="text-center font-display text-4xl leading-none font-black text-ink-soft">{i + 1}</span>
@@ -70,7 +70,7 @@ export function FirstLesson() {
         <SectionLabel num="04">Pierwsza lekcja</SectionLabel>
         <h2 className={h2}>60 minut, od razu z gitarą</h2>
       </div>
-      <ol className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] border-t-2 border-ink p-0">
+      <ol data-reveal-stagger className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] border-t-2 border-ink p-0">
         {firstLesson.map((step) => (
           <li key={step.time} className="flex flex-col gap-2 py-5 pr-5">
             <span className="font-mono text-[13px] font-medium text-accent">{step.time}</span>
