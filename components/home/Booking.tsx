@@ -1,6 +1,7 @@
 import { site } from "@/lib/site";
 import { label } from "@/lib/ui";
 import { BookingCalendar } from "@/components/booking/BookingCalendar";
+import { FreeSlotsNote } from "@/components/booking/FreeSlotsNote";
 import { WaitlistForm } from "@/components/booking/WaitlistForm";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 
@@ -33,6 +34,7 @@ export function Booking() {
               Wybierz termin pierwszej lekcji ({site.prices.lessonMinutes} min, {site.prices.single} zł,{" "}
               {site.address.street}). Potwierdzenie przyjdzie mailem.
             </p>
+            <FreeSlotsNote className="text-paper" />
             <BookingCalendar />
             {site.phoneHref && (
               <p className={`m-0 ${label} text-xs text-ink-soft`}>

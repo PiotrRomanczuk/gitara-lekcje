@@ -2,6 +2,7 @@ import Link from "next/link";
 import { riffs } from "@/lib/content";
 import { BOOKING_HREF, site } from "@/lib/site";
 import { btn, label, riseDelay } from "@/lib/ui";
+import { FreeSlotsNote } from "@/components/booking/FreeSlotsNote";
 import { CountUp } from "@/components/ui/CountUp";
 import { Photo } from "@/components/ui/Photo";
 import { TabStrip } from "@/components/ui/TabStrip";
@@ -43,6 +44,7 @@ export function Hero() {
               Zobacz cennik
             </Link>
           </div>
+          <FreeSlotsNote className="motion-rise text-ink-muted" />
           <dl
             className="motion-rise m-0 mt-1 grid grid-cols-[repeat(3,minmax(0,max-content))] border-t-2 border-ink"
             style={riseDelay(440)}

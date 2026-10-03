@@ -24,6 +24,8 @@ export const site = {
   /** Wydarzenie Cal.com (60 min, stacjonarnie) — rezerwacje trafiają do Strummy przez webhook. */
   calLink: "romanczukpiotr/gitara-lekcja",
   isScheduleFull: false,
+  /** Do tylu wolnych lekcji w tygodniu pokazujemy liczbę („Zostały 3…”); powyżej — najbliższy wolny termin. */
+  scarcityThreshold: 10,
   /** Ocena z wizytówki Google — puste do czasu założenia wizytówki i zebrania opinii. */
   googleRating: { rating: "" as string, reviewCount: "" as string },
   minAge: "13",
