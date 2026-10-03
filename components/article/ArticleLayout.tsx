@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Header } from "@/components/layout/Header";
 import { JsonLd } from "@/components/ui/JsonLd";
+import { Photo } from "@/components/ui/Photo";
 import { articlePath, type ArticleMeta } from "@/lib/articles";
 import { articleSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
@@ -15,7 +16,13 @@ export function ArticleLayout({ article, toc, children }: Props) {
   return (
     <>
       <JsonLd
-        data={articleSchema({ title: article.title, description: article.description, path, dateModified: article.updated })}
+        data={articleSchema({
+          title: article.title,
+          description: article.description,
+          path,
+          dateModified: article.updated,
+          image: article.image.src,
+        })}
       />
       <Header variant="article" />
       <main className="container-page pt-[clamp(24px,4vw,56px)] pb-[clamp(56px,8vw,112px)]">
@@ -35,6 +42,13 @@ export function ArticleLayout({ article, toc, children }: Props) {
             <span>{article.readMinutes} min czytania</span>
           </div>
         </header>
+        <Photo
+          src={article.image.src}
+          alt={article.image.alt}
+          sizes="(min-width: 1200px) 1100px, 100vw"
+          isPriority
+          className="motion-rise mt-[clamp(24px,3vw,40px)] aspect-[16/9] w-full max-w-[1100px] border-2 border-ink sm:aspect-[21/9]"
+        />
         <div className="flex flex-col-reverse gap-[clamp(32px,5vw,80px)] pt-[clamp(28px,4vw,48px)] desk:flex-row desk:items-start">
           <div className="min-w-0 max-w-[700px] desk:flex-[1_1_560px]">
             {children}

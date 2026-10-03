@@ -4,7 +4,7 @@ import { btn, label } from "@/lib/ui";
 
 export type TocEntry = { id: string; title: string };
 
-const numerals = ["I", "II", "III", "IV", "V", "VI"];
+const numerals = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
 
 export const articleH2 =
   "mt-12 mb-4 scroll-mt-24 font-display text-[clamp(32px,3.4vw,44px)] leading-none font-black uppercase";

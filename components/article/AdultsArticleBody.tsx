@@ -7,12 +7,21 @@ import { ArticleEndCta, InlineBookingCta, articleH2, prose, type TocEntry } from
 /** Prawdziwa opinia dorosłego ucznia, który bał się, że „nie da rady”. */
 const adultReview = reviews.find((review) => review.name === "Krzysztof");
 
+/** Śródtytuły brzmią jak pytania z sekcji „Więcej pytań” w Google. */
+export const adultsToc: TocEntry[] = [
+  { id: "czy-po-40", title: "Czy w wieku 40 lat można nauczyć się grać na gitarze?" },
+  { id: "po-50", title: "A po pięćdziesiątce?" },
+  { id: "przewagi", title: "Przewagi dorosłych" },
+  { id: "trudnosci", title: "Typowe trudności" },
+  { id: "pierwszy-miesiac", title: "Jak zacząć: plan na pierwszy miesiąc" },
+];
+
 export function AdultsArticleBody({ toc }: { toc: TocEntry[] }) {
   return (
     <article className={prose.article}>
       <p className={prose.p}>
         „Czy nie jest za późno?” — to pytanie słyszę od dorosłych częściej niż pytanie o cenę. Krótko: nie jest.
-        Dorośli zaczynają naukę gry na gitarze po trzydziestce, czterdziestce i później, i grają swoje ulubione utwory.
+        Dorośli zaczynają naukę gry na gitarze po trzydziestce, czterdziestce, a nawet pięćdziesiątce — i grają swoje ulubione utwory.
         Wiek zmienia tylko to, jak warto się uczyć.
       </p>
       <h2 id={toc[0].id} className={articleH2}>{toc[0].title}</h2>
@@ -28,20 +37,27 @@ export function AdultsArticleBody({ toc }: { toc: TocEntry[] }) {
         </blockquote>
       )}
       <h2 id={toc[1].id} className={articleH2}>{toc[1].title}</h2>
+      <p className={prose.p}>
+        Też tak. Po pięćdziesiątce zwykle trzeba więcej cierpliwości dla palców i stawów, ale gra na gitarze nie wymaga
+        siły ani szybkości. Pomaga gitara z cieńszymi strunami nisko nad gryfem, krótsze sesje (2 × 10 minut zamiast
+        pół godziny) i repertuar, który dobrze znasz ze słuchu. Ból stawów albo drętwienie to sygnał do przerwy, a nie
+        do zaciskania zębów.
+      </p>
+      <h2 id={toc[2].id} className={articleH2}>{toc[2].title}</h2>
       <ul className={prose.ul}>
         <li><strong>Wiesz, czego chcesz.</strong> Grasz dla siebie, a nie dlatego, że ktoś zapisał Cię na zajęcia.</li>
         <li><strong>Szybciej rozumiesz teorię</strong> — skale i budowę akordów łatwiej połączyć z tym, co słyszysz.</li>
         <li><strong>Sam wybierasz repertuar</strong>, więc ćwiczysz utwory, które naprawdę chcesz zagrać.</li>
         <li><strong>Umiesz planować</strong> — 15 minut dziennie da się wpisać w najbardziej zajęty grafik.</li>
       </ul>
-      <h2 id={toc[2].id} className={articleH2}>{toc[2].title}</h2>
+      <h2 id={toc[3].id} className={articleH2}>{toc[3].title}</h2>
       <ul className={prose.ul}>
         <li><strong>Mało czasu</strong> — dlatego plan ćwiczeń musi być krótki i konkretny, a nie „ćwicz, ile możesz”.</li>
         <li><strong>Perfekcjonizm i wstyd</strong> przed błędami — na lekcjach 1:1 nikt nie patrzy, możesz się mylić.</li>
         <li><strong>Sztywniejsze dłonie na start</strong> — rozgrzewka i luźny nadgarstek rozwiązują większość problemów.</li>
       </ul>
       <InlineBookingCta />
-      <h2 id={toc[3].id} className={articleH2}>{toc[3].title}</h2>
+      <h2 id={toc[4].id} className={articleH2}>{toc[4].title}</h2>
       <ol className={prose.ol}>
         <li>
           <strong>Gitara, która nie walczy z Tobą.</strong> Nie musi być droga, ale nie kupuj zabawki. Ważne, żeby struny

@@ -13,6 +13,14 @@ const stages = [
 
 const th = "px-3 py-2.5 font-mono text-[13px] font-medium uppercase";
 
+/** Śródtytuły brzmią jak pytania z sekcji „Więcej pytań” w Google. */
+export const durationToc: TocEntry[] = [
+  { id: "plan-nauki", title: "Plan nauki: od zera do roku" },
+  { id: "co-przyspiesza", title: "Co przyspiesza naukę" },
+  { id: "co-spowalnia", title: "Co ją spowalnia" },
+  { id: "jaka-gitara", title: "Czy rodzaj gitary ma znaczenie?" },
+];
+
 export function DurationArticleBody({ toc }: { toc: TocEntry[] }) {
   return (
     <article className={prose.article}>

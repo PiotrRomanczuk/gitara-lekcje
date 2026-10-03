@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Header } from "@/components/layout/Header";
 import { CtaBand } from "@/components/ui/CtaBand";
+import { Photo } from "@/components/ui/Photo";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { articleList, articlePath } from "@/lib/articles";
 import { card } from "@/lib/ui";
@@ -9,7 +10,7 @@ import { card } from "@/lib/ui";
 export const metadata: Metadata = {
   title: "Poradnik: nauka gry na gitarze",
   description:
-    "Poradnik o nauce gry na gitarze: ile trwa nauka, czy dorosły może zacząć od zera i ile kosztują lekcje gitary w Warszawie.",
+    "Poradnik dla dorosłych, którzy zaczynają naukę gry na gitarze: jaka gitara na początek, ile ćwiczyć, łatwe piosenki, chwyt F, ceny lekcji w Warszawie.",
   alternates: { canonical: "/poradnik" },
 };
 
@@ -37,6 +38,12 @@ export default function GuidePage() {
           >
             {articleList.map((article) => (
               <Link key={article.slug} href={articlePath(article)} className={`${card} no-underline hover:text-ink`}>
+                <Photo
+                  src={article.image.src}
+                  alt=""
+                  sizes="(min-width: 1100px) 360px, (min-width: 700px) 50vw, 100vw"
+                  className="-mx-7 -mt-7 mb-1 aspect-[3/2] border-b-2 border-ink"
+                />
                 <span className="font-mono text-[13px] font-medium text-ink-muted">{article.readMinutes} min czytania</span>
                 <h2 className="m-0 font-display text-[32px] leading-none font-black uppercase">{article.title}</h2>
                 <p className="m-0 text-base leading-relaxed text-ink-muted">{article.description}</p>

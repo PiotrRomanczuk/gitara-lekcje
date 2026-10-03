@@ -53,6 +53,7 @@ export const nav = [
   { href: "/#o-mnie", label: "O mnie" },
   { href: "/#opinie", label: "Opinie" },
   { href: "/#faq", label: "FAQ" },
+  { href: "/poradnik", label: "Poradnik" },
 ] as const;
 
 export const BOOKING_HREF = "/#rezerwacja";

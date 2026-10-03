@@ -46,6 +46,7 @@ npm run build
 - **Zdarzenia GA4** (oznacz jako kluczowe w GA → Administracja → Zdarzenia): `booking_success` (rezerwacja w Cal.com), `cta_click` (każdy link do `#rezerwacja`), `phone_click`, `waitlist_signup`.
 - **Grafik pełny**: `isScheduleFull: true` w `lib/site.ts` zamienia kalendarz na formularz listy oczekujących.
 - **JSON-LD**: `LocalBusiness` + `FAQPage` na stronie głównej, `FAQPage` na podstronie dla młodzieży, `Article` w poradniku (`lib/schema.ts`).
+- **Poradnik**: nowy artykuł = wpis w `lib/articles.ts` (tytuł, opis, zdjęcie) + komponent treści w `components/article/` + wpis w `components/article/registry.ts`. Trasa `/poradnik/[slug]` sama generuje stronę, obraz Open Graph, sitemapę i listę `/poradnik`.
 
 ## Wdrożenie
 
@@ -55,7 +56,7 @@ Domena główna **`gitarawarszawa.pl`** (DNS w GoDaddy). `www.gitarawarszawa.pl`
 
 ## Zdjęcia (stock, tymczasowe)
 
-Wszystkie z StockSnap.io, licencja **CC0** (bez obowiązku podawania autora), pobrane w rozdzielczości 960 px przez Openverse. Docelowo zamień je na własne zdjęcia — szczególnie w hero i „O mnie”.
+Wszystkie z StockSnap.io, licencja **CC0** (bez obowiązku podawania autora), pobrane w rozdzielczości 960 px przez Openverse (`api.openverse.org/v1/images/<id>/thumb/?full_size=true` — CDN StockSnap blokuje bezpośrednie pobieranie). Docelowo zamień je na własne zdjęcia — szczególnie w hero i „O mnie”.
 
 | Plik w `public/images/` | Gdzie | Źródło |
 | --- | --- | --- |
@@ -63,5 +64,17 @@ Wszystkie z StockSnap.io, licencja **CC0** (bez obowiązku podawania autora), po
 | `gitara-dlonie-sunburst.jpg` | sekcja „O mnie” | https://stocksnap.io/photo/guitar-pick-HLNPHCQBS3 |
 | `gitara-elektryczna-czerwona.jpg` | hero podstrony dla młodzieży | https://stocksnap.io/photo/guitar-pick-AB2IHUB9ZC |
 | `wzmacniacz.jpg` | sekcja „Gdzie” | https://stocksnap.io/photo/still-items-F8G06YTTUJ |
+| `sklep-z-gitarami.jpg` | artykuł „Jaka gitara na początek” | https://stocksnap.io/photo/wall-display-ZSNOSR7MSH |
+| `gitara-akustyczna-dorosly.jpg` | artykuł „Nauka gry dla dorosłych” | https://stocksnap.io/photo/guy-man-EOG6UD4Z29 |
+| `glowka-gitary-strojenie.jpg` | artykuł „Ile trwa nauka” | https://stocksnap.io/photo/still-items-OND59VQ3ZR |
+| `gitara-les-paul.jpg` | artykuł „Ile kosztują lekcje” | https://stocksnap.io/photo/electric-guitar-KU1TPOC7WX |
+| `nauka-we-dwoje.jpg` | artykuł „Samemu czy z nauczycielem” | https://stocksnap.io/photo/senior-couple-LXAIK7OX05 |
+| `gitara-elektryczna-marshall.jpg` | artykuł „Gitara elektryczna od zera” | https://stocksnap.io/photo/people-man-YQHGESQ5DN |
+| `cwiczenie-na-trawie.jpg` | artykuł „Ile ćwiczyć” | https://stocksnap.io/photo/people-playing-A3CWF4P1RR |
+| `chwyt-na-gryfie.jpg` | artykuł „Chwyt F” | https://stocksnap.io/photo/people-woman-5PPH4HS0GL |
+| `spiewanie-z-gitara-plener.jpg` | artykuł „Łatwe piosenki” | https://stocksnap.io/photo/woman-guitar-HXULXTWDEY |
+| `spiew-i-gitara-mikrofon.jpg` | artykuł „Grać i śpiewać” | https://stocksnap.io/photo/people-singing-IUNZNHX6HJ |
+| `klawisze-pianina.jpg` | artykuł „Gitara czy pianino” | https://stocksnap.io/photo/piano-keys-DPYMRMG50T |
+| `gitara-hobby-para.jpg` | artykuł „Gitara jako hobby” | https://stocksnap.io/photo/senior-couple-Y3J4GM4YLV |
 
 Pełne wersje (ok. 5000 px) można pobrać ręcznie z tych stron, jeśli 960 px okaże się za mało na ekranach retina.

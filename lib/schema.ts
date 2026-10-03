@@ -50,7 +50,9 @@ export function faqSchema(items: FaqItem[]) {
   };
 }
 
-export function articleSchema(input: { title: string; description: string; path: string; dateModified: string }) {
+type ArticleSchemaInput = { title: string; description: string; path: string; dateModified: string; image: string };
+
+export function articleSchema(input: ArticleSchemaInput) {
   return {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -58,6 +60,7 @@ export function articleSchema(input: { title: string; description: string; path:
     description: input.description,
     url: `${site.url}${input.path}`,
     dateModified: input.dateModified,
+    image: `${site.url}${input.image}`,
     author: { "@type": "Person", name: site.teacherName, url: site.links.homepage },
     publisher: { "@id": `${site.url}/#business` },
   };

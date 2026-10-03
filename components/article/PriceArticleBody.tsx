@@ -18,6 +18,14 @@ const sources = [
 
 const th = "px-3 py-2.5 font-mono text-[13px] font-medium uppercase";
 
+/** Śródtytuły brzmią jak pytania z sekcji „Więcej pytań” w Google. */
+export const pricesToc: TocEntry[] = [
+  { id: "srednie-ceny", title: "Średnie ceny w Warszawie" },
+  { id: "od-czego-zalezy", title: "Od czego zależy cena" },
+  { id: "online-czy-stacjonarnie", title: "Online czy stacjonarnie?" },
+  { id: "jak-nie-przeplacic", title: "Jak nie przepłacić" },
+];
+
 export function PriceArticleBody({ toc }: { toc: TocEntry[] }) {
   return (
     <article className={prose.article}>

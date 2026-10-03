@@ -48,11 +48,12 @@ export function Footer() {
         </div>
         <div className="flex flex-col gap-1 text-[15px]">
           <Link href="/poradnik" className={`${colTitle} no-underline`}>Poradnik</Link>
-          {articleList.map((article) => (
+          {articleList.slice(0, 4).map((article) => (
             <Link key={article.slug} href={articlePath(article)} className="flex min-h-9 items-center py-1 leading-snug">
               {article.title}
             </Link>
           ))}
+          <Link href="/poradnik" className={linkRow}>Wszystkie artykuły ({articleList.length}) →</Link>
         </div>
         <div className="flex flex-col gap-1 text-[15px]">
           <span className={colTitle}>Informacje</span>
