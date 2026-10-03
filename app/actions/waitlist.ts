@@ -1,5 +1,6 @@
 "use server";
 
+import { site } from "@/lib/site";
 import { parseWaitlist, submittedValues, type WaitlistState } from "@/lib/waitlist";
 
 /**
@@ -21,7 +22,7 @@ export async function joinWaitlist(_prev: WaitlistState, formData: FormData): Pr
     const response = await fetch(webhookUrl, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ source: "gitara.romanczuk.online", createdAt: new Date().toISOString(), ...parsed.entry }),
+      body: JSON.stringify({ source: new URL(site.url).hostname, createdAt: new Date().toISOString(), ...parsed.entry }),
     });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
   } catch (error) {

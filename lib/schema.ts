@@ -1,6 +1,12 @@
 import type { FaqItem } from "./content";
 import { site } from "./site";
 
+/** Uzupełnione profile (wizytówka Google, social media) — po nich Google łączy stronę z wizytówką w Mapach. */
+function businessProfiles(): string[] {
+  const { googleProfile, instagram, youtube } = site.links;
+  return [googleProfile, instagram, youtube].filter(Boolean);
+}
+
 /** Lokalna działalność + nauczyciel — to, co Google łączy z wizytówką w Mapach. */
 export function localBusinessSchema() {
   return {
@@ -10,6 +16,7 @@ export function localBusinessSchema() {
     name: `Nauka gry na gitarze — ${site.teacherName}`,
     description: `Indywidualne, stacjonarne lekcje gry na gitarze dla młodzieży i dorosłych ${site.districtLocative} (${site.address.street}), ${site.city}.`,
     url: site.url,
+    ...(businessProfiles().length ? { sameAs: businessProfiles() } : {}),
     ...(site.phoneHref ? { telephone: site.phoneHref.replace("tel:", "") } : {}),
     priceRange: `${site.prices.single} zł / ${site.prices.lessonMinutes} min`,
     availableLanguage: ["pl", "en"],

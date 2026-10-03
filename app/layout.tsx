@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Big_Shoulders, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import { Analytics } from "@/components/consent/Analytics";
+import { CloudflareBeacon } from "@/components/consent/CloudflareBeacon";
 import { CookieBanner } from "@/components/consent/CookieBanner";
 import { Footer } from "@/components/layout/Footer";
 import { MobileCta } from "@/components/layout/MobileCta";
@@ -12,6 +13,10 @@ import "./globals.css";
 const display = Big_Shoulders({ subsets: ["latin", "latin-ext"], axes: ["opsz"], variable: "--font-big-shoulders" });
 const sans = IBM_Plex_Sans({ subsets: ["latin", "latin-ext"], variable: "--font-plex-sans" });
 const mono = IBM_Plex_Mono({ subsets: ["latin", "latin-ext"], weight: ["400", "500"], variable: "--font-plex-mono" });
+
+// Meta tagi weryfikacyjne — zapasowo, gdy Search Console / Bing nie da się zweryfikować rekordem DNS.
+const googleVerification = process.env.NEXT_PUBLIC_GSC_VERIFICATION;
+const bingVerification = process.env.NEXT_PUBLIC_BING_VERIFICATION;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -28,6 +33,10 @@ export const metadata: Metadata = {
   },
   // Do czasu uzupełnienia danych strona nie trafia do Google.
   robots: site.isLaunched ? { index: true, follow: true } : { index: false, follow: false },
+  verification: {
+    ...(googleVerification ? { google: googleVerification } : {}),
+    ...(bingVerification ? { other: { "msvalidate.01": bingVerification } } : {}),
+  },
 };
 
 export const viewport: Viewport = { themeColor: "#17322A" };
@@ -41,6 +50,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <MobileCta />
         <CookieBanner />
         <Analytics />
+        <CloudflareBeacon />
         <Reveal />
       </body>
     </html>

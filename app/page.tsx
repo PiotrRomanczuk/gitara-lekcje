@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { About } from "@/components/home/About";
 import { Booking } from "@/components/home/Booking";
 import { ForWhom } from "@/components/home/ForWhom";
@@ -15,6 +16,8 @@ import { TabStrip } from "@/components/ui/TabStrip";
 import { homeFaq, riffs } from "@/lib/content";
 import { faqSchema, localBusinessSchema } from "@/lib/schema";
 import { h2 } from "@/lib/ui";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function HomePage() {
   return (

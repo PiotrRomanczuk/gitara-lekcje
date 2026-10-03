@@ -4,14 +4,15 @@
  * ustaw `isLaunched: true`, żeby Google zaczął indeksować stronę.
  */
 export const site = {
-  isLaunched: false,
-  url: "https://gitara.romanczuk.online",
+  isLaunched: true,
+  url: "https://gitarawarszawa.pl",
   teacherName: "Piotr Romańczuk",
   firstName: "Piotr",
   district: "Praga-Północ",
   districtLocative: "na Pradze-Północ",
   city: "Warszawa",
   cityLocative: "Warszawie",
+  email: "p.romanczuk@gmail.com",
   phoneDisplay: "" as string,
   phoneHref: "" as string,
   address: {

@@ -20,7 +20,8 @@ export default function PrivacyPage() {
         </h1>
         <h2 className={h2}>Administrator danych</h2>
         <p>
-          Administratorem danych jest {site.teacherName}, {site.address.street}, {site.city}, kontakt: [e-mail].
+          Administratorem danych jest {site.teacherName}, {site.address.street}, {site.city}, kontakt:{" "}
+          <a href={`mailto:${site.email}`}>{site.email}</a>.
         </p>
         <h2 className={h2}>Jakie dane i po co</h2>
         <ul className="flex list-disc flex-col gap-2 pl-[22px]">
@@ -36,6 +37,12 @@ export default function PrivacyPage() {
             <strong>Statystyki</strong> (Google Analytics 4) i <strong>mapa Google</strong> — tylko po kliknięciu
             „Akceptuję” w banerze cookies.
           </li>
+          <li>
+            <strong>Statystyki bez cookies</strong> (Cloudflare Web Analytics): liczba odwiedzin, odwiedzane podstrony,
+            źródło wejścia, typ urządzenia i szybkość ładowania strony. Bez cookies i bez identyfikatorów pozwalających
+            rozpoznać Ciebie lub Twoje urządzenie, dane są widoczne tylko zbiorczo (art. 6 ust. 1 lit. f RODO —
+            uzasadniony interes w ocenie działania strony).
+          </li>
         </ul>
         <h2 className={h2}>Pliki cookies</h2>
         <p>
@@ -43,7 +50,10 @@ export default function PrivacyPage() {
           pamięci przeglądarki (localStorage). Zmienisz go w każdej chwili przez „Ustawienia cookies” w stopce.
         </p>
         <h2 className={h2}>Odbiorcy danych</h2>
-        <p>[Cal.com, Google (Analytics, Maps), Vercel (hosting) — uzupełnij o faktycznie używane usługi.]</p>
+        <p>
+          Cal.com (kalendarz rezerwacji), Google (Analytics, Mapy), Cloudflare (statystyki bez cookies), Vercel
+          (hosting strony).
+        </p>
         <h2 className={h2}>Twoje prawa</h2>
         <p>
           Masz prawo do dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przeniesienia,
