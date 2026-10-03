@@ -17,7 +17,7 @@ export function YouthHero() {
             <span className="bg-accent px-2 py-1 text-white">{site.minAge}+</span>
             <span>Dla rodziców nastolatków</span>
           </div>
-          <h1 style={riseDelay(80)} className="motion-rise m-0 font-display text-[clamp(56px,7vw,100px)] leading-[0.88] font-black text-balance uppercase">
+          <h1 className="motion-nudge m-0 font-display text-[clamp(56px,7vw,100px)] leading-[0.88] font-black text-balance uppercase">
             Nauka gry na gitarze dla młodzieży — <span className="text-accent">{site.district}, {site.city}</span>
           </h1>
           <p style={riseDelay(200)} className="motion-rise m-0 max-w-[600px] text-[clamp(16px,1.5vw,20px)] leading-[1.55] text-pretty text-ink-muted">

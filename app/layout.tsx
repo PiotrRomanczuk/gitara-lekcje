@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Big_Shoulders, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
+import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import { Analytics } from "@/components/consent/Analytics";
 import { CloudflareBeacon } from "@/components/consent/CloudflareBeacon";
 import { CookieBanner } from "@/components/consent/CookieBanner";
@@ -10,7 +11,20 @@ import { site } from "@/lib/site";
 import "./globals.css";
 
 // latin-ext = polskie znaki. Bez kursywy Plex Sans (Turbopack ma z nią problem przy next/font).
-const display = Big_Shoulders({ subsets: ["latin", "latin-ext"], axes: ["opsz"], variable: "--font-big-shoulders" });
+/*
+ * Big Shoulders lokalnie: next/font/google nie zna jego metryk, więc nie budował dopasowanego fontu zastępczego,
+ * a podmiana fontu przesuwała H1 (CLS ok. 0,07 na wolnym łączu).
+ * Automatyczny fallback Next liczy szerokość z małych liter, a nagłówki są wersalikami — stąd własny w globals.css. Plik to statyczna instancja Black (wght 900,
+ * opsz 72 — jedyna używana), podzbiór latin + latin-ext. Licencja OFL: app/fonts/BigShoulders-OFL.txt.
+ */
+const bigShoulders = localFont({
+  src: "./fonts/BigShoulders-Black.woff2",
+  weight: "900",
+  display: "swap",
+  // Własny font zastępczy dopasowany do wersalików jest w globals.css („Big Shoulders Fallback”).
+  adjustFontFallback: false,
+  variable: "--font-big-shoulders",
+});
 const sans = IBM_Plex_Sans({ subsets: ["latin", "latin-ext"], variable: "--font-plex-sans" });
 const mono = IBM_Plex_Mono({ subsets: ["latin", "latin-ext"], weight: ["400", "500"], variable: "--font-plex-mono" });
 
@@ -43,7 +57,7 @@ export const viewport: Viewport = { themeColor: "#17322A" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pl" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
+    <html lang="pl" className={`${bigShoulders.variable} ${sans.variable} ${mono.variable}`}>
       <body className="min-h-screen">
         {children}
         <Footer />

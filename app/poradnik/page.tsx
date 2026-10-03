@@ -23,7 +23,7 @@ export default function GuidePage() {
           <nav aria-label="Ścieżka" className="mb-5 font-mono text-[13px] font-medium text-ink-muted">
             <Link href="/">Strona główna</Link> / Poradnik
           </nav>
-          <div className="motion-rise flex max-w-[900px] flex-col gap-5">
+          <div className="motion-nudge flex max-w-[900px] flex-col gap-5">
             <SectionLabel num="✎">Poradnik</SectionLabel>
             <h1 className="m-0 font-display text-display-1 font-black text-balance uppercase">
               Nauka gry na gitarze — poradnik

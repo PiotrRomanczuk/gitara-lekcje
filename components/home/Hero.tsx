@@ -25,7 +25,7 @@ export function Hero() {
             <span className="bg-accent px-2 py-1 text-white">01</span>
             <span>Lekcje stacjonarne · młodzież i dorośli</span>
           </div>
-          <h1 className="motion-rise m-0 font-display text-display-1 font-black text-balance uppercase" style={riseDelay(80)}>
+          <h1 className="motion-nudge m-0 font-display text-display-1 font-black text-balance uppercase">
             Nauka gry na gitarze — <span className="text-accent">{site.district}, {site.city}</span>
           </h1>
           <p

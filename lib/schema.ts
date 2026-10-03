@@ -32,6 +32,7 @@ export function localBusinessSchema() {
       "@type": "Person",
       name: site.teacherName,
       jobTitle: "Nauczyciel gry na gitarze",
+      image: `${site.url}/images/piotr-romanczuk-gitara.jpg`,
       knowsAbout: ["gitara akustyczna", "gitara elektryczna", "teoria muzyki", "tabulatury"],
       sameAs: [site.links.homepage],
     },

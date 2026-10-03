@@ -29,7 +29,7 @@ export function ArticleLayout({ article, toc, children }: Props) {
         <nav aria-label="Ścieżka" className="mb-5 font-mono text-[13px] font-medium text-ink-muted">
           <Link href="/">Strona główna</Link> / <Link href="/poradnik">Poradnik</Link>
         </nav>
-        <header className="motion-rise flex max-w-[900px] flex-col gap-5 border-b-2 border-ink pb-[clamp(28px,4vw,48px)]">
+        <header className="motion-nudge flex max-w-[900px] flex-col gap-5 border-b-2 border-ink pb-[clamp(28px,4vw,48px)]">
           <h1 className="m-0 font-display text-[clamp(44px,6vw,88px)] leading-[0.9] font-black text-balance uppercase">
             {article.title}
           </h1>
@@ -47,7 +47,7 @@ export function ArticleLayout({ article, toc, children }: Props) {
           alt={article.image.alt}
           sizes="(min-width: 1200px) 1100px, 100vw"
           isPriority
-          className="motion-rise mt-[clamp(24px,3vw,40px)] aspect-[16/9] w-full max-w-[1100px] border-2 border-ink sm:aspect-[21/9]"
+          className="motion-nudge mt-[clamp(24px,3vw,40px)] aspect-[16/9] w-full max-w-[1100px] border-2 border-ink sm:aspect-[21/9]"
         />
         <div className="flex flex-col-reverse gap-[clamp(32px,5vw,80px)] pt-[clamp(28px,4vw,48px)] desk:flex-row desk:items-start">
           <div className="min-w-0 max-w-[700px] desk:flex-[1_1_560px]">

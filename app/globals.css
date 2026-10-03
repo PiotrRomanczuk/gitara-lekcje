@@ -1,6 +1,21 @@
 @import "tailwindcss";
 @import "./motion.css";
 
+/*
+ * Font zastępczy dla Big Shoulders do czasu jego wczytania: Arial przeskalowany tak, żeby WERSALIKI zajmowały
+ * tyle samo miejsca co w Big Shoulders Black (zmierzone na tekstach nagłówków strony: Arial ×0,7166),
+ * a ascent/descent = metryki Big Shoulders. Dzięki temu nagłówki łamią się tak samo i nie ma przesunięć (CLS).
+ * Liberation Sans ma metryki Ariala (Linux).
+ */
+@font-face {
+  font-family: "Big Shoulders Fallback";
+  src: local("Arial"), local("Liberation Sans");
+  size-adjust: 71.66%;
+  ascent-override: 137.53%;
+  descent-override: 29.93%;
+  line-gap-override: 0%;
+}
+
 /* Tokeny z Claude Design → System.dc.html */
 @theme {
   --color-paper: #efe9dc;
@@ -19,8 +34,7 @@
   --color-error: #b02a14;
   --color-highlight: #f0b04c;
 
-  --font-display: var(--font-big-shoulders), sans-serif;
-  --font-display--font-variation-settings: "opsz" 72;
+  --font-display: var(--font-big-shoulders), "Big Shoulders Fallback", sans-serif;
   --font-sans: var(--font-plex-sans), sans-serif;
   --font-mono: var(--font-plex-mono), monospace;
 

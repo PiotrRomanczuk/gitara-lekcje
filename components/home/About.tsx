@@ -16,10 +16,10 @@ export function About() {
   return (
     <section id="o-mnie" data-reveal className="container-page flex flex-wrap gap-[clamp(32px,5vw,72px)] pt-[clamp(48px,6vw,80px)]">
       <Photo
-        src="/images/gitara-dlonie-sunburst.jpg"
-        alt="Gra na gitarze półpudłowej w kolorze sunburst"
+        src="/images/piotr-romanczuk-gitara.jpg"
+        alt={`${site.teacherName} gra na gitarze akustycznej w parku`}
         sizes="(min-width: 900px) 520px, 100vw"
-        position="45% 50%"
+        position="50% 35%"
         className="aspect-[4/5] max-w-[520px] flex-[1_1_360px] self-start border-2 border-ink"
       />
       <div className="flex min-w-0 flex-[1_1_480px] flex-col gap-6">
