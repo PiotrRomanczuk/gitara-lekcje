@@ -42,9 +42,14 @@ export function InlineBookingCta() {
         Godzina zegarowa ({site.prices.lessonMinutes} min), {site.address.street}. Pakiet 4 lekcji ze stałym terminem:{" "}
         {site.prices.monthly} zł miesięcznie.
       </p>
-      <Link href={BOOKING_HREF} className={`${btn.primary} min-h-[52px] self-start px-6 text-base`}>
-        Umów pierwszą lekcję
-      </Link>
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+        <Link href={BOOKING_HREF} className={`${btn.primary} min-h-[52px] px-6 text-base`}>
+          Umów pierwszą lekcję
+        </Link>
+        <Link href="/#cennik" className="flex min-h-11 items-center font-semibold text-paper underline underline-offset-4">
+          Zobacz cennik i gwarancję →
+        </Link>
+      </div>
     </aside>
   );
 }

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><title>Test manualny — SEO lokalne i CTR artykułów (2026-10-12)</title>
+<style>body{font:16px/1.5 system-ui;max-width:860px;margin:40px auto;padding:0 16px;color:#17322a}code{background:#f3efe5;padding:2px 6px;border-radius:4px}h2{margin-top:2em;border-bottom:2px solid #17322a}table{border-collapse:collapse}td,th{border:1px solid #cfc5b0;padding:6px 10px;text-align:left}</style></head>
+<body>
+<h1>Frazy lokalne „Praga-Północ” i poprawa CTR artykułów</h1>
+<p><strong>Data</strong>: 2026-10-12 · <strong>Źródło</strong>: raport GSC <code>docs/gsc/2026-10-12-raport-gsc.md</code> (sekcja „Szanse w treści”)</p>
+<h2>Co zostało zrobione</h2>
+<ul>
+<li><strong>Strona główna</strong> (<code>app/layout.tsx</code>): title „Nauka gry na gitarze Praga-Północ — lekcje gitary dla dorosłych” (obie frazy z GSC), description z ulicą, metrem, ceną i gwarancją; usunięte „młodzieży” (strona jest dla dorosłych). Ten sam tekst w Twitter card.</li>
+<li><strong>Sekcja „Gdzie”</strong> (<code>components/home/Location.tsx</code>): H2 „Lekcje gitary na Pradze-Północ, przy metrze Szwedzka” + akapit o dojeździe linią M2 (Praga, Targówek, Bródno, Śródmieście) i godzinach po pracy.</li>
+<li><strong>Trzy artykuły w top 10 bez kliknięć</strong> (<code>lib/articles.ts</code>): nowe title/description dla gitara-czy-pianino (poz. 7,1), jak-grac-i-spiewac-jednoczesnie (7,5), samemu-czy-z-nauczycielem (7,3) — konkretna obietnica zamiast samego pytania.</li>
+<li><strong>Linki do cennika</strong>: w CTA każdego artykułu (<code>InlineBookingCta</code>) link „Zobacz cennik i gwarancję →” do <code>/#cennik</code>; w artykule o cenach dodatkowe zdanie z linkiem po tabeli.</li>
+</ul>
+<h2>Jak przetestować</h2>
+<ol>
+<li><code>npm run build && npx next start -p 3127</code></li>
+<li><code>curl -s localhost:3127/ | grep -o "&lt;title&gt;[^&lt;]*"</code> → tytuł jak wyżej (≤ 65 znaków); description zawiera „Szwedzka”, „Metro M2”, „120 zł”, „gwarancją”.</li>
+<li>Strona główna, sekcja 07 „Gdzie”: nowy H2 i akapit o dojeździe nad mapą.</li>
+<li>Artykuły: <code>/poradnik/gitara-czy-pianino</code>, <code>/poradnik/jak-grac-i-spiewac-jednoczesnie</code>, <code>/poradnik/nauka-gry-na-gitarze-samemu-czy-z-nauczycielem</code> — nowy tytuł w karcie i w H1; w czarnej ramce CTA drugi link do cennika.</li>
+<li><code>/poradnik/ile-kosztuja-lekcje-gitary</code>: po tabeli zdanie „Mój pełny cennik … na stronie głównej” z linkiem; kliknięcie przewija do sekcji cennika.</li>
+<li>Za 2–4 tygodnie w GSC: pozycja strony głównej dla „nauka gry na gitarze praga północ” / „lekcje gitary praga północ” (dziś 12,6 / 7,8) i CTR trzech artykułów (dziś 0%).</li>
+</ol>
+<h2>Wynik weryfikacji (2026-10-12, lokalny build)</h2>
+<table><tr><th>Sprawdzenie</th><th>Wynik</th></tr>
+<tr><td>lint / typecheck / vitest (26) / build</td><td>OK</td></tr>
+<tr><td>title i description strony głównej, H2 sekcji „Gdzie”</td><td>OK (curl)</td></tr>
+<tr><td>nowe tytuły 3 artykułów, link /#cennik w artykułach z InlineBookingCta (1×) i 2× w artykule o cenach; artykuł gitara-czy-pianino nie ma tego CTA</td><td>OK (curl)</td></tr>
+</table>
+<p>Brak zrzutów: weryfikacja przez curl.</p>
+</body></html>

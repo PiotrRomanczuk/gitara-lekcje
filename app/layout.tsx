@@ -32,13 +32,14 @@ const mono = IBM_Plex_Mono({ subsets: ["latin", "latin-ext"], weight: ["400", "5
 const googleVerification = process.env.NEXT_PUBLIC_GSC_VERIFICATION;
 const bingVerification = process.env.NEXT_PUBLIC_BING_VERIFICATION;
 
+/** Frazy z GSC (2026-10-12): „nauka gry na gitarze praga północ”, „lekcje gitary praga północ” — obie w tytule. */
+const homeTitle = `Nauka gry na gitarze ${site.district} — lekcje gitary dla dorosłych`;
+const homeDescription = `Lekcje gitary ${site.districtLocative} (${site.address.street}, ${site.address.transit}). Indywidualna nauka gry na gitarze dla dorosłych od zera: ${site.prices.single} zł / ${site.prices.lessonMinutes} min, pierwsze piosenki w 3 miesiące z gwarancją.`;
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: {
-    default: `Nauka gry na gitarze ${site.city}, ${site.district} | ${site.teacherName}`,
-    template: `%s | ${site.teacherName}`,
-  },
-  description: `Nauka gry na gitarze w ${site.cityLocative} (${site.district}, ${site.address.street}): indywidualne lekcje z nauczycielem gitary dla początkujących, młodzieży i dorosłych. ${site.prices.single} zł / ${site.prices.lessonMinutes} min.`,
+  title: { default: homeTitle, template: `%s | ${site.teacherName}` },
+  description: homeDescription,
   openGraph: {
     type: "website",
     locale: "pl_PL",
@@ -47,8 +48,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `Nauka gry na gitarze ${site.city}, ${site.district} | ${site.teacherName}`,
-    description: `Indywidualne lekcje gry na gitarze. ${site.prices.single} zł / ${site.prices.lessonMinutes} min.`,
+    title: homeTitle,
+    description: homeDescription,
     images: ["/images/gitara-hero.jpg"],
   },
   alternates: {

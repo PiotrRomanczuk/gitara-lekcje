@@ -90,27 +90,27 @@ export const ARTICLES = {
   },
   selfStudy: {
     slug: "nauka-gry-na-gitarze-samemu-czy-z-nauczycielem",
-    title: "Nauka gry na gitarze samemu czy z nauczycielem?",
+    title: "Nauka gitary samemu czy z nauczycielem? YouTube i aplikacje kontra lekcje",
     description:
-      "Nauka gry na gitarze samemu, z aplikacji, z YouTube czy z nauczycielem: uczciwe porównanie — co da się opanować samodzielnie, a gdzie lekcje oszczędzają miesiące.",
+      "Co realnie opanujesz sam z YouTube i aplikacji, a gdzie bez nauczyciela tracisz miesiące: postawa, rytm, barré. Uczciwe porównanie i hybryda, która kosztuje najmniej.",
     updated: "2026-10-03",
     readMinutes: 6,
     image: img("nauka-we-dwoje", "Mężczyzna pokazuje kobiecie, jak trzymać gitarę"),
   },
   singing: {
     slug: "jak-grac-i-spiewac-jednoczesnie",
-    title: "Jak grać na gitarze i śpiewać jednocześnie? 6 kroków",
+    title: "Jak grać na gitarze i śpiewać jednocześnie? 6 kroków, które działają",
     description:
-      "Jak nauczyć się grać na gitarze i śpiewać jednocześnie: dlaczego ręce i głos się rozjeżdżają, 6 kroków od mruczenia melodii do pełnej piosenki i dobór tonacji.",
+      "Ręce i głos się rozjeżdżają? Metoda w 6 krokach: od mruczenia melodii, przez bicie „na automacie”, do całej piosenki. Plus jak dobrać tonację do swojego głosu.",
     updated: "2026-10-03",
     readMinutes: 5,
     image: img("spiew-i-gitara-mikrofon", "Kobieta śpiewa do mikrofonu i gra na gitarze akustycznej"),
   },
   guitarOrPiano: {
     slug: "gitara-czy-pianino",
-    title: "Gitara czy pianino — co łatwiejsze dla dorosłego?",
+    title: "Gitara czy pianino? Co łatwiejsze dla dorosłego — uczciwe porównanie",
     description:
-      "Gitara czy pianino: co jest łatwiejsze na start, co trudniejsze później, ile kosztuje sprzęt i który instrument lepiej pasuje do Twojej muzyki.",
+      "Gitara czy pianino po 30-tce: który instrument szybciej daje pierwszy utwór, który jest trudniejszy po roku, ile kosztuje sprzęt na start i jak wybrać pod muzykę, którą lubisz.",
     updated: "2026-10-03",
     readMinutes: 4,
     image: img("klawisze-pianina", "Czarno-białe zbliżenie klawiszy pianina"),
