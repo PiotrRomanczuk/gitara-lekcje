@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><title>Test manualny — sitemap lastmod, BreadcrumbList, Organization (2026-10-12)</title>
+<style>body{font:16px/1.5 system-ui;max-width:860px;margin:40px auto;padding:0 16px;color:#17322a}code,pre{background:#f3efe5;padding:2px 6px;border-radius:4px}pre{padding:12px;overflow:auto}h2{margin-top:2em;border-bottom:2px solid #17322a}table{border-collapse:collapse}td,th{border:1px solid #cfc5b0;padding:6px 10px;text-align:left}</style></head>
+<body>
+<h1>Sitemap z prawdziwym lastmod, BreadcrumbList i Organization z logo</h1>
+<p><strong>Data</strong>: 2026-10-12 · <strong>Gałąź</strong>: feat/wolne-terminy · <strong>Źródło</strong>: punkty 2 i 3 z raportu GSC (<code>docs/gsc/2026-10-12-raport-gsc.md</code>)</p>
+
+<h2>Co zostało zrobione</h2>
+<ul>
+<li><strong>Sitemapa</strong> (<code>app/sitemap.ts</code>): każdy URL ma <code>&lt;lastmod&gt;</code> z prawdziwą datą (artykuły: pole <code>updated</code> z rejestru, <code>/poradnik</code>: najnowszy artykuł, strony statyczne: stała <code>PAGE_UPDATED</code>). Usunięte <code>priority</code> i <code>changefreq</code>, które Google ignoruje. Wcześniej był <code>new Date()</code>, czyli data każdego builda.</li>
+<li><strong>BreadcrumbList</strong> (<code>lib/schema.ts</code> → <code>breadcrumbSchema</code>): na <code>/poradnik</code> (2 poziomy) i w każdym artykule (3 poziomy, z tytułem artykułu).</li>
+<li><strong>Organization</strong> (<code>organizationSchema</code>) na stronie głównej, z logo 512×512 (<code>public/logo.svg</code>, placeholder w kolorach marki) i <code>sameAs</code>. LocalBusiness dostał <code>logo</code>, <code>image</code> i <code>parentOrganization</code> wskazujący na Organization.</li>
+<li><code>vitest.config.ts</code> z aliasem <code>@/</code> (bez niego testy modułów z importami <code>@/lib/...</code> nie startowały) + testy <code>lib/schema.test.ts</code>, <code>app/sitemap.test.ts</code>.</li>
+</ul>
+
+<h2>Jak przetestować</h2>
+<ol>
+<li><code>npm run build && npx next start -p 3123</code></li>
+<li><code>curl -s localhost:3123/sitemap.xml</code> — każdy <code>&lt;url&gt;</code> ma <code>&lt;lastmod&gt;YYYY-MM-DD&lt;/lastmod&gt;</code>, brak <code>&lt;priority&gt;</code>; artykuł „ile trwa nauka” ma 2026-10-02, strona główna 2026-10-12; <code>/promo</code> nieobecne.</li>
+<li><code>curl -s localhost:3123/logo.svg -I</code> → 200.</li>
+<li>Strona główna: w źródle 4 bloki <code>application/ld+json</code> w kolejności Organization, LocalBusiness, FAQPage, Course. Organization ma <code>logo.url = https://gitarawarszawa.pl/logo.svg</code>; LocalBusiness ma <code>parentOrganization["@id"] = https://gitarawarszawa.pl/#organization</code>.</li>
+<li><code>/poradnik</code>: 1 blok BreadcrumbList (Strona główna → Poradnik).</li>
+<li><code>/poradnik/chwyt-f-na-gitarze</code>: BreadcrumbList z 3 pozycjami, trzecia = tytuł artykułu, <code>item</code> = pełny URL.</li>
+<li>Po deployu: wkleić <code>https://gitarawarszawa.pl/poradnik/chwyt-f-na-gitarze</code> do <a href="https://search.google.com/test/rich-results">Rich Results Test</a> → wykryte „Nawigacja okruszkowa”; stronę główną → „Logo”. W GSC raporty Ulepszenia pojawią się po kilku dniach od ponownego crawla.</li>
+</ol>
+
+<h2>Wynik weryfikacji (2026-10-12, lokalny build)</h2>
+<table><tr><th>Sprawdzenie</th><th>Wynik</th></tr>
+<tr><td>lint / typecheck / vitest (26 testów) / build</td><td>OK</td></tr>
+<tr><td>sitemap.xml: lastmod na każdym URL, brak priority</td><td>OK</td></tr>
+<tr><td>JSON-LD na / (Organization + logo, LocalBusiness → parentOrganization)</td><td>OK</td></tr>
+<tr><td>BreadcrumbList na /poradnik i w artykule</td><td>OK (3 pozycje w artykule)</td></tr>
+</table>
+<p>Brak zrzutów ekranu: weryfikacja była przez curl, nie w przeglądarce.</p>
+
+<h2>Uwagi</h2>
+<ul>
+<li><code>public/logo.svg</code> to placeholder (pięć linii strun + dwa punkty w kolorze akcentu). Można podmienić na docelowe logo, byle zostało ≥112×112 px i pod tym samym adresem.</li>
+<li>Przy zmianie treści strony głównej, regulaminu lub polityki prywatności trzeba zaktualizować datę w <code>PAGE_UPDATED</code> w <code>app/sitemap.ts</code>.</li>
+</ul>
+</body></html>

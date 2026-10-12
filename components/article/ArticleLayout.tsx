@@ -3,7 +3,7 @@ import { Header } from "@/components/layout/Header";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { Photo } from "@/components/ui/Photo";
 import { articlePath, type ArticleMeta } from "@/lib/articles";
-import { articleSchema } from "@/lib/schema";
+import { articleSchema, breadcrumbSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
 import { ArticleToc, type TocEntry } from "./ArticleParts";
 import { RelatedArticles } from "./RelatedArticles";
@@ -13,8 +13,14 @@ type Props = { article: ArticleMeta; toc: TocEntry[]; children: React.ReactNode 
 /** Wspólny układ artykułu: ścieżka, nagłówek, treść + przyklejony spis treści, powiązane artykuły. */
 export function ArticleLayout({ article, toc, children }: Props) {
   const path = articlePath(article);
+  const breadcrumbs = [
+    { name: "Strona główna", path: "/" },
+    { name: "Poradnik", path: "/poradnik" },
+    { name: article.title, path },
+  ];
   return (
     <>
+      <JsonLd data={breadcrumbSchema(breadcrumbs)} />
       <JsonLd
         data={articleSchema({
           title: article.title,

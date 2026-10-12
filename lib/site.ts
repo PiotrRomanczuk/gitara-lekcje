@@ -13,8 +13,8 @@ export const site = {
   city: "Warszawa",
   cityLocative: "Warszawie",
   email: "p.romanczuk@gmail.com",
-  phoneDisplay: "" as string,
-  phoneHref: "" as string,
+  phoneDisplay: "513 602 768" as string,
+  phoneHref: "tel:+48513602768" as string,
   address: {
     street: "ul. Szwedzka",
     postalCode: "" as string,

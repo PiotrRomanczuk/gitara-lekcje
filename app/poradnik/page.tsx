@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Header } from "@/components/layout/Header";
 import { CtaBand } from "@/components/ui/CtaBand";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { Photo } from "@/components/ui/Photo";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { articleList, articlePath } from "@/lib/articles";
+import { breadcrumbSchema } from "@/lib/schema";
 import { card } from "@/lib/ui";
 
 export const metadata: Metadata = {
@@ -17,6 +19,7 @@ export const metadata: Metadata = {
 export default function GuidePage() {
   return (
     <>
+      <JsonLd data={breadcrumbSchema([{ name: "Strona główna", path: "/" }, { name: "Poradnik", path: "/poradnik" }])} />
       <Header />
       <main>
         <section className="container-page pt-[clamp(24px,4vw,48px)] pb-[clamp(56px,8vw,112px)]">

@@ -1,15 +1,27 @@
 import type { MetadataRoute } from "next";
-import { articleList, articlePath } from "@/lib/articles";
+import { articleList, articlePath, latestArticleUpdate } from "@/lib/articles";
 import { site, YOUTH_PATH } from "@/lib/site";
 
-const pages = [
-  { path: "", priority: 1 },
-  { path: YOUTH_PATH, priority: 0.8 },
-  { path: "/poradnik", priority: 0.6 },
-  ...articleList.map((article) => ({ path: articlePath(article), priority: 0.6 })),
-  { path: "/polityka-prywatnosci", priority: 0.1 },
-];
+/**
+ * Daty ostatniej istotnej zmiany treści (ISO). Google czyta tylko <lastmod> — priority
+ * i changefreq ignoruje — więc podajemy prawdziwą datę, nie datę builda.
+ * Po zmianie treści strony statycznej zaktualizuj datę tutaj; artykuły biorą `updated` z rejestru.
+ */
+const PAGE_UPDATED = {
+  home: "2026-10-12",
+  youth: "2026-10-02",
+  terms: "2026-10-12",
+  privacy: "2026-10-03",
+} as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return pages.map((page) => ({ url: `${site.url}${page.path}`, priority: page.priority }));
+  const pages: { path: string; updated: string }[] = [
+    { path: "", updated: PAGE_UPDATED.home },
+    { path: YOUTH_PATH, updated: PAGE_UPDATED.youth },
+    { path: "/poradnik", updated: latestArticleUpdate() },
+    ...articleList.map((article) => ({ path: articlePath(article), updated: article.updated })),
+    { path: "/regulamin", updated: PAGE_UPDATED.terms },
+    { path: "/polityka-prywatnosci", updated: PAGE_UPDATED.privacy },
+  ];
+  return pages.map((page) => ({ url: `${site.url}${page.path}`, lastModified: page.updated }));
 }

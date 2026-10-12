@@ -140,3 +140,7 @@ export const findArticleKey = (slug: string): ArticleKey | undefined =>
   order.find((key) => ARTICLES[key].slug === slug);
 
 export const articlePath = (article: ArticleMeta) => `/poradnik/${article.slug}`;
+
+/** Najnowsza data aktualizacji w rejestrze — <lastmod> listy /poradnik w sitemapie. */
+export const latestArticleUpdate = (): string =>
+  articleList.reduce((latest, article) => (article.updated > latest ? article.updated : latest), "");

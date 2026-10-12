@@ -14,7 +14,7 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { TabStrip } from "@/components/ui/TabStrip";
 import { homeFaq, riffs } from "@/lib/content";
-import { faqSchema, localBusinessSchema } from "@/lib/schema";
+import { courseSchema, faqSchema, localBusinessSchema, organizationSchema } from "@/lib/schema";
 import { h2 } from "@/lib/ui";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -22,8 +22,10 @@ export const metadata: Metadata = { alternates: { canonical: "/" } };
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={organizationSchema()} />
       <JsonLd data={localBusinessSchema()} />
       <JsonLd data={faqSchema(homeFaq)} />
+      <JsonLd data={courseSchema()} />
       <Header />
       <main>
         <Hero />

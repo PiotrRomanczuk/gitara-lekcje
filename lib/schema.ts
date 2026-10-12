@@ -7,15 +7,51 @@ function businessProfiles(): string[] {
   return [googleProfile, instagram, youtube].filter(Boolean);
 }
 
+const ORG_ID = `${site.url}/#organization`;
+const LOGO_URL = `${site.url}/logo.svg`;
+const BUSINESS_NAME = `Nauka gry na gitarze — ${site.teacherName}`;
+
+/** Organizacja z logo — Google bierze stąd logo do panelu wiedzy i wyników (raport „Logo” w GSC). */
+export function organizationSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": ORG_ID,
+    name: BUSINESS_NAME,
+    url: site.url,
+    logo: { "@type": "ImageObject", url: LOGO_URL, width: 512, height: 512 },
+    ...(businessProfiles().length ? { sameAs: businessProfiles() } : {}),
+  };
+}
+
+export type BreadcrumbItem = { name: string; path: string };
+
+/** Ścieżka nawigacyjna (Strona główna → Poradnik → Artykuł) — raport „Nawigacja okruszkowa” w GSC. */
+export function breadcrumbSchema(items: BreadcrumbItem[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: `${site.url}${item.path}`,
+    })),
+  };
+}
+
 /** Lokalna działalność + nauczyciel — to, co Google łączy z wizytówką w Mapach. */
 export function localBusinessSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "@id": `${site.url}/#business`,
-    name: `Nauka gry na gitarze — ${site.teacherName}`,
+    name: BUSINESS_NAME,
     description: `Indywidualne, stacjonarne lekcje gry na gitarze dla młodzieży i dorosłych ${site.districtLocative} (${site.address.street}), ${site.city}.`,
     url: site.url,
+    logo: LOGO_URL,
+    image: `${site.url}/images/piotr-romanczuk-gitara.jpg`,
+    parentOrganization: { "@id": ORG_ID },
     ...(businessProfiles().length ? { sameAs: businessProfiles() } : {}),
     ...(site.phoneHref ? { telephone: site.phoneHref.replace("tel:", "") } : {}),
     priceRange: `${site.prices.single} zł / ${site.prices.lessonMinutes} min`,
@@ -66,3 +102,30 @@ export function articleSchema(input: ArticleSchemaInput) {
     publisher: { "@id": `${site.url}/#business` },
   };
 }
+
+export function courseSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    name: "Lekcje gry na gitarze dla początkujących i zaawansowanych",
+    description: "Praktyczna nauka gry na gitarze akustycznej, klasycznej i elektrycznej od zera lub dla średnio zaawansowanych. Nauka akordów, bicia, czytania tabulatur i teorii muzyki w praktyce.",
+    provider: {
+      "@id": `${site.url}/#business`
+    },
+    hasCourseInstance: {
+      "@type": "CourseInstance",
+      courseMode: "onsite",
+      location: {
+        "@type": "Place",
+        name: site.teacherName,
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: site.address.street,
+          addressLocality: site.city,
+          addressCountry: "PL"
+        }
+      }
+    }
+  };
+}
+
