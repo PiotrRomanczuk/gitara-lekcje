@@ -32,7 +32,7 @@ Zmienne środowiskowe w Vercel (Settings → Environment Variables), wzór w `.e
 
 Zmienne `NEXT_PUBLIC_*` są wbudowywane w czasie budowania. Po zmianie trzeba wdrożyć stronę ponownie.
 
-Monitory Kuma są zdefiniowane w `~/monitoring/kuma-setup.py` na Macu. Po zmianie uruchom: `uv run ~/monitoring/kuma-setup.py <użytkownik>`.
+Monitory Kuma są zdefiniowane w `~/Desktop/MainCV/infrastructure/monitoring/kuma-setup.py` na Macu. Po zmianie uruchom: `uv run ~/Desktop/MainCV/infrastructure/monitoring/kuma-setup.py <użytkownik>`.
 
 ## Przegląd co miesiąc (pierwszy poniedziałek)
 

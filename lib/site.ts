@@ -29,6 +29,8 @@ export const site = {
   /** Ocena z wizytówki Google — puste do czasu założenia wizytówki i zebrania opinii. */
   googleRating: { rating: "" as string, reviewCount: "" as string },
   minAge: "13",
+  /** Minimum ćwiczeń dziennie — warunek gwarancji wyniku dla dorosłych. */
+  practiceMinutes: "15",
   cancelHours: "12",
   payment: "gotówka, BLIK lub przelew",
   prices: { single: "120", monthly: "480", lessonMinutes: "60" },

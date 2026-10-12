@@ -45,6 +45,15 @@ export const metadata: Metadata = {
     siteName: `Lekcje gitary — ${site.teacherName}`,
     images: [{ url: "/images/gitara-hero.jpg", width: 960, height: 640 }],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: `Nauka gry na gitarze ${site.city}, ${site.district} | ${site.teacherName}`,
+    description: `Indywidualne lekcje gry na gitarze. ${site.prices.single} zł / ${site.prices.lessonMinutes} min.`,
+    images: ["/images/gitara-hero.jpg"],
+  },
+  alternates: {
+    canonical: "./",
+  },
   // Do czasu uzupełnienia danych strona nie trafia do Google.
   robots: site.isLaunched ? { index: true, follow: true } : { index: false, follow: false },
   verification: {

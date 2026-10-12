@@ -58,6 +58,7 @@ export function Footer() {
         <div className="flex flex-col gap-1 text-[15px]">
           <span className={colTitle}>Informacje</span>
           <Link href={YOUTH_PATH} className={linkRow}>Lekcje dla młodzieży</Link>
+          <Link href="/regulamin" className={linkRow}>Regulamin zajęć</Link>
           <Link href="/polityka-prywatnosci" className={linkRow}>Polityka prywatności</Link>
           <CookieSettingsButton />
         </div>
