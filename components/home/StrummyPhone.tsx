@@ -28,7 +28,7 @@ export function StrummyPhone() {
           </div>
           <div className="flex items-baseline justify-between px-[18px] pt-2 pb-3">
             <span className="font-display text-2xl font-black uppercase">Strummy</span>
-            <span className="font-mono text-[11px] font-medium text-ink-muted">Kuba · 14 lat</span>
+            <span className="font-mono text-[11px] font-medium text-ink-muted">Marek · 38 lat</span>
           </div>
           <div className="px-[18px] font-mono text-[11px] font-medium tracking-[0.08em] text-ink-muted uppercase">
             Twoje piosenki

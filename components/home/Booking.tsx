@@ -1,3 +1,4 @@
+import { guarantee } from "@/lib/content";
 import { site } from "@/lib/site";
 import { label } from "@/lib/ui";
 import { BookingCalendar } from "@/components/booking/BookingCalendar";
@@ -33,6 +34,9 @@ export function Booking() {
             <p className="m-0 max-w-[620px] text-lg leading-[1.55] text-ink-soft">
               Wybierz termin pierwszej lekcji ({site.prices.lessonMinutes} min, {site.prices.single} zł,{" "}
               {site.address.street}). Potwierdzenie przyjdzie mailem.
+            </p>
+            <p className="m-0 max-w-[620px] border-l-4 border-highlight pl-4 text-base leading-relaxed text-paper">
+              <strong className="text-highlight">W pakiecie miesięcznym:</strong> {guarantee.short}
             </p>
             <FreeSlotsNote className="text-paper" />
             <BookingCalendar />

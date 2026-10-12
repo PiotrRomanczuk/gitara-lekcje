@@ -12,6 +12,7 @@ const externalLinks = [
   { href: site.links.googleProfile, label: "Wizytówka Google" },
   { href: site.links.instagram, label: "Instagram" },
   { href: site.links.youtube, label: "YouTube" },
+  { href: "https://angielski.romanczuk.online", label: "Angielski online" },
   { href: site.links.homepage, label: "romanczuk.online" },
 ].filter((link) => link.href);
 

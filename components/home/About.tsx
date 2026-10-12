@@ -2,15 +2,18 @@ import { site } from "@/lib/site";
 import { h2 } from "@/lib/ui";
 import { Photo } from "@/components/ui/Photo";
 import { SectionLabel } from "@/components/ui/SectionLabel";
+import { PromoFacade } from "@/components/promo/PromoFacade";
 import { PlayIcon, VideoFacade } from "@/components/ui/VideoFacade";
 
 const facts = [
-  "Wieloletnie doświadczenie w nauczaniu gry na gitarze — młodzież i dorośli",
+  "Wieloletnie doświadczenie w uczeniu dorosłych — od zupełnych początków po powroty po latach",
   site.credentials.education,
   site.credentials.stage,
   "Autor aplikacji Strummy do prowadzenia uczniów",
 ];
 const numerals = ["I", "II", "III", "IV"];
+const videoFrame =
+  "flex w-full max-w-[620px] flex-col items-center justify-center gap-3.5 border-2 border-ink bg-ink p-0 text-paper";
 
 export function About() {
   return (
@@ -38,15 +41,20 @@ export function About() {
             </li>
           ))}
         </ul>
-        <VideoFacade
-          videoUrl={site.introVideoUrl}
-          title="Poznaj mnie w 60 sekund"
-          className="flex aspect-video w-full max-w-[620px] flex-col items-center justify-center gap-3.5 bg-ink p-0 text-paper"
-        >
-          <PlayIcon />
-          <span className="font-display text-[28px] font-black uppercase">Poznaj mnie w 60 sekund</span>
-          <span className="font-mono text-xs font-medium text-ink-soft">WIDEO: ładowane dopiero po kliknięciu</span>
-        </VideoFacade>
+        {/* Dopóki nie ma nagrania na YouTube (site.introVideoUrl), w tym miejscu gra film promo (animacja z /promo).
+            Na telefonie w pionie 9:16 — ten sam próg co w PromoInline (640 px). */}
+        {site.introVideoUrl ? (
+          <VideoFacade videoUrl={site.introVideoUrl} title="Poznaj mnie w 60 sekund" className={`${videoFrame} aspect-video`}>
+            <PlayIcon />
+            <span className="font-display text-[28px] font-black uppercase">Poznaj mnie w 60 sekund</span>
+          </VideoFacade>
+        ) : (
+          <PromoFacade className={`${videoFrame} aspect-[9/16] sm:aspect-video`}>
+            <PlayIcon />
+            <span className="font-display text-[28px] font-black uppercase">Zobacz lekcje w 30 sekund</span>
+            <span className="font-mono text-xs font-medium text-ink-soft">FILM · BEZ DŹWIĘKU</span>
+          </PromoFacade>
+        )}
       </div>
     </section>
   );

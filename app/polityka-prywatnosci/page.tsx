@@ -30,6 +30,12 @@ export default function PrivacyPage() {
             celu umówienia i przeprowadzenia lekcji (art. 6 ust. 1 lit. b RODO).
           </li>
           <li>
+            <strong>Nagranie audio lekcji</strong>: Twój głos i gra podczas lekcji — wyłącznie po to, żeby przygotować
+            osobistą notatkę z lekcji w aplikacji Strummy. Nagrania nie udostępniam nikomu (Ty też dostajesz tylko notatkę) i usuwam je
+            zaraz po jej napisaniu. Podstawą jest Twoja zgoda (art. 6 ust. 1 lit. a RODO) — możesz
+            odmówić lub ją wycofać w każdej chwili, a lekcja odbędzie się bez nagrywania.
+          </li>
+          <li>
             <strong>Lista oczekujących</strong>: imię, telefon lub e-mail, preferowane terminy — na podstawie Twojej
             zgody (art. 6 ust. 1 lit. a RODO), do czasu jej wycofania.
           </li>

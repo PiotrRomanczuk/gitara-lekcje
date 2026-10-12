@@ -2,7 +2,20 @@ import { site } from "./site";
 
 export type FaqItem = { q: string; a: string };
 
-const { prices, minAge, cancelHours } = site;
+const { prices, cancelHours, practiceMinutes } = site;
+
+/**
+ * Gwarancja wyniku dla dorosłych (pakiet miesięczny) — decyzja z 2026-10-05, docs/2026-10-05-hormozi-landing-dorosli.md.
+ * Jedno źródło tekstu dla Hero, cennika, rezerwacji i FAQ.
+ */
+export const guarantee = {
+  promise: "Pierwsze piosenki w 3 miesiące — nawet jeśli nigdy nie trzymałeś gitary.",
+  short: `Po 3 miesiącach grasz pierwsze piosenki, po pół roku uczysz się nowych sam. Ćwiczysz ${practiceMinutes} minut dziennie — jeśli wynik nie przyjdzie, uczę Cię dalej za darmo (do 12 lekcji).`,
+};
+
+/** Notatki z lekcji: z nagrania audio, które usuwam po przygotowaniu notatki. */
+export const lessonNotes =
+  "Po każdej lekcji dostajesz osobistą notatkę: co ćwiczyliśmy, co Ci wyszło i nad czym pracujesz w tym tygodniu. Przygotowuję ją z nagrania audio lekcji, więc nic nie umyka. Nagranie służy tylko do notatki i kasuję je zaraz po jej napisaniu — jeśli wolisz bez nagrywania, wystarczy powiedzieć.";
 
 export const homeFaq: FaqItem[] = [
   {
@@ -10,12 +23,32 @@ export const homeFaq: FaqItem[] = [
     a: `${prices.single} zł za pełną godzinę zegarową (${prices.lessonMinutes} minut). Pakiet 4 lekcji ze stałym terminem co tydzień kosztuje ${prices.monthly} zł miesięcznie i jest płatny z góry. Płatność: ${site.payment}.`,
   },
   {
-    q: "Jak wygląda pierwsza lekcja?",
-    a: "To pełna, normalna lekcja. Sprawdzam poziom i predyspozycje muzyczne, pytam, co chcesz grać, i od razu zaczynamy grać. Na koniec ustalamy plan na kolejne tygodnie.",
+    q: "Jak działa gwarancja?",
+    a: `Dotyczy pakietu miesięcznego. Po 12 lekcjach grasz podstawowe akordy otwarte (C, G, D, A, E, Am, Em, Dm) i 3 wybrane razem piosenki od początku do końca. Po 24 lekcjach samodzielnie uczysz się nowej, prostej piosenki z akordów. Warunki: ćwiczysz co najmniej ${practiceMinutes} minut, 5 razy w tygodniu (zapisane w aplikacji), a przerwy w pakiecie nie przekraczają 2 tygodni na kwartał. Jeśli wynik nie przyjdzie, kolejne lekcje są za darmo, aż przyjdzie — maksymalnie 12 lekcji. Szczegóły w regulaminie zajęć.`,
   },
   {
-    q: "Od ilu lat można zacząć?",
-    a: `Uczę młodzież od ${minAge} lat i dorosłych w każdym wieku — od zupełnych początków po zaawansowane zagadnienia.`,
+    q: "Czy w moim wieku nie jest za późno?",
+    a: "Nie. Dorośli często uczą się szybciej, bo wiedzą, czego chcą. Zaczynamy od kilku prostych akordów i piosenki, którą lubisz, a tempo dopasowuję do Ciebie — bez stresu i presji.",
+  },
+  {
+    q: "Nie mam słuchu. Czy dam radę?",
+    a: "Słuch się ćwiczy tak samo jak palce. Na pierwszej lekcji sprawdzam predyspozycje, a do grania piosenek z akordów wystarczy to, co budujemy krok po kroku.",
+  },
+  {
+    q: "Ile muszę ćwiczyć?",
+    a: `${practiceMinutes} minut dziennie, 5 dni w tygodniu. Co ćwiczyć, masz rozpisane w aplikacji Strummy, więc nie tracisz czasu na zastanawianie się.`,
+  },
+  {
+    q: "Bolą mnie palce, a chwyt F wydaje się niemożliwy.",
+    a: "To normalne przez pierwsze tygodnie — opuszki twardnieją. Barré zostawiamy na później i zaczynamy od akordów, które wychodzą od razu.",
+  },
+  {
+    q: "Nagrywasz lekcje?",
+    a: "Tak, nagrywam audio lekcji, ale wyłącznie po to, żeby przygotować Twoją osobistą notatkę. Nagrania nie udostępniam ani nie przechowuję — kasuję je zaraz po napisaniu notatki. Jeśli wolisz lekcję bez nagrywania, wystarczy powiedzieć.",
+  },
+  {
+    q: "Jak wygląda pierwsza lekcja?",
+    a: "To pełna, normalna lekcja. Sprawdzam poziom i predyspozycje muzyczne, pytam, co chcesz grać, i od razu zaczynamy grać. Na koniec ustalamy plan na kolejne tygodnie.",
   },
   {
     q: "Czy muszę mieć własną gitarę?",
@@ -26,10 +59,6 @@ export const homeFaq: FaqItem[] = [
     a: `Lekcję odwołaną najpóźniej ${cancelHours} h przed terminem przekładamy bez opłat. Później lekcja przepada.`,
   },
   {
-    q: "Czy dorosły zaczynający od zera da radę?",
-    a: "Tak. Dorośli często uczą się szybciej, bo wiedzą, czego chcą. Plan dopasowuję do tego, ile masz czasu na ćwiczenia, bez stresu i presji.",
-  },
-  {
     q: "Do you teach in English?",
     a: "Yes — lessons are also available in English. Book a lesson in the calendar below and mention it in the form.",
   },
@@ -38,7 +67,7 @@ export const homeFaq: FaqItem[] = [
 export const youthFaq: FaqItem[] = [
   {
     q: "Od ilu lat można zapisać dziecko?",
-    a: `Od ${minAge} lat. Wtedy nastolatek zwykle sam wie, jakiej muzyki chce słuchać i grać, a to najlepszy motor do ćwiczeń.`,
+    a: `Od ${site.minAge} lat. Wtedy nastolatek zwykle sam wie, jakiej muzyki chce słuchać i grać, a to najlepszy motor do ćwiczeń.`,
   },
   {
     q: "Akustyczna czy elektryczna na początek?",
@@ -59,7 +88,8 @@ export const youthFaq: FaqItem[] = [
 ];
 
 /** Opinie uczniów (OLX i serwis z korepetycjami); słowa bez zmian, poprawiona tylko typografia. */
-export type Review = { name: string; role?: string; text: string };
+/** isYouth: opinia o uczeniu dzieci i młodzieży — nie pokazujemy jej na stronie głównej (dla dorosłych). */
+export type Review = { name: string; role?: string; text: string; isYouth?: boolean };
 
 export const reviews: Review[] = [
   {
@@ -81,6 +111,7 @@ export const reviews: Review[] = [
   },
   {
     name: "Edyta",
+    isYouth: true,
     text: "Mistrz! Ocena celująca :) Wspaniały człowiek, nauczyciel z ogromnym podejściem do dzieci i młodzieży… Gdyby więcej takich nauczycieli było, dzieci dużo chętniej przyswajałyby wiedzę.",
   },
   {
@@ -92,9 +123,9 @@ export const reviews: Review[] = [
 export type StudentClip = { label: string; videoUrl: string };
 
 export const studentClips: StudentClip[] = [
-  { label: "NAGRANIE: [utwór]\n[imię], [wiek] lat · po [X] mies.", videoUrl: "" },
+  { label: "NAGRANIE: [utwór]\n[imię], uczeń dorosły · po [X] mies.", videoUrl: "" },
   { label: "NAGRANIE: [utwór]\n[imię], uczeń dorosły", videoUrl: "" },
-  { label: "NAGRANIE: [utwór]\n[imię], [wiek] lat", videoUrl: "" },
+  { label: "NAGRANIE: [utwór]\n[imię], wrócił do gitary po latach", videoUrl: "" },
 ];
 
 /** Riffy z projektu — dekoracyjna tabulatura między sekcjami. */

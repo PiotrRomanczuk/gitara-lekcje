@@ -1,11 +1,38 @@
 import Link from "next/link";
-import { ARTICLES, articlePath } from "@/lib/articles";
-import { site, YOUTH_PATH } from "@/lib/site";
+import { ARTICLES, articlePath, type ArticleMeta } from "@/lib/articles";
 import { card, h2, h3Display } from "@/lib/ui";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 
 const body = "m-0 text-base leading-relaxed text-pretty text-ink-muted";
 const fret = "font-mono text-[13px] font-medium text-ink-muted";
+
+/** Trzy sytuacje dorosłego ucznia: ból → obietnica (strona główna mówi tylko do dorosłych). */
+const segments: { fret: string; title: string; hook: string; text: string; article: ArticleMeta; linkLabel: string }[] = [
+  {
+    fret: "próg I",
+    title: "Zaczynam od zera",
+    hook: "Nigdy nie jest za późno.",
+    text: "Nie trzeba talentu ani „słuchu od urodzenia”. Zaczynamy od kilku prostych akordów i piosenki, którą lubisz — po 3 miesiącach grasz pierwsze utwory, z gwarancją.",
+    article: ARTICLES.adults,
+    linkLabel: "Gitara dla dorosłych →",
+  },
+  {
+    fret: "próg II",
+    title: "Wracam po latach",
+    hook: "Gitara kurzy się w kącie?",
+    text: "Kiedyś coś grałeś, ale wszystko uleciało. Odświeżamy podstawy w kilka lekcji i od razu przechodzimy do piosenek, które chcesz grać teraz.",
+    article: ARTICLES.songs,
+    linkLabel: "Łatwe piosenki na start →",
+  },
+  {
+    fret: "próg III",
+    title: "Utknąłem na YouTube",
+    hook: "Plan zamiast chaosu.",
+    text: "Akustyczna, elektryczna czy klasyczna — poprawimy technikę i nawyki, których nie widać w tutorialach, i ułożymy plan na kolejne miesiące.",
+    article: ARTICLES.selfStudy,
+    linkLabel: "Samemu czy z nauczycielem? →",
+  },
+];
 
 export function ForWhom() {
   return (
@@ -15,44 +42,20 @@ export function ForWhom() {
         <h2 className={`${h2} max-w-[900px]`}>Każdy zaczyna od innego miejsca</h2>
       </div>
       <div data-reveal-stagger className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-6">
-        <article className={card}>
-          <span className={fret}>próg I</span>
-          <h3 className={h3Display}>
-            Młodzież <span className="text-accent">od {site.minAge} lat</span>
-          </h3>
-          <p className={body}>
-            Utwory, których nastolatek słucha, i krótkie zadania na każdy tydzień. Po lekcji w aplikacji jest notatka, co ćwiczyć w domu.
-          </p>
-          <Link
-            href={YOUTH_PATH}
-            className="mt-auto flex min-h-11 items-center font-semibold underline underline-offset-4"
-          >
-            Lekcje dla młodzieży →
-          </Link>
-        </article>
-        <article className={card}>
-          <span className={fret}>próg II</span>
-          <h3 className={h3Display}>Dorośli od zera</h3>
-          <p className="m-0 text-lg font-semibold text-accent">Nigdy nie jest za późno.</p>
-          <p className={body}>
-            Zaczynamy od kilku prostych akordów i piosenki, którą lubisz. Na początek oceniam predyspozycje,
-            a tempo i ilość ćwiczeń dopasowujemy do Twojego grafiku.
-          </p>
-          <Link
-            href={articlePath(ARTICLES.adults)}
-            className="mt-auto flex min-h-11 items-center font-semibold underline underline-offset-4"
-          >
-            Gitara dla dorosłych →
-          </Link>
-        </article>
-        <article className={card}>
-          <span className={fret}>próg III</span>
-          <h3 className={h3Display}>Akustyczna, elektryczna, klasyczna</h3>
-          <p className={body}>
-            Różne techniki i style — od podstaw po teorię, tabulatury i nagrania. Jeśli uczysz się z YouTube i
-            utknąłeś, poprawimy technikę i ułożymy plan na kolejne miesiące.
-          </p>
-        </article>
+        {segments.map((segment) => (
+          <article key={segment.title} className={card}>
+            <span className={fret}>{segment.fret}</span>
+            <h3 className={h3Display}>{segment.title}</h3>
+            <p className="m-0 text-lg font-semibold text-accent">{segment.hook}</p>
+            <p className={body}>{segment.text}</p>
+            <Link
+              href={articlePath(segment.article)}
+              className="mt-auto flex min-h-11 items-center font-semibold underline underline-offset-4"
+            >
+              {segment.linkLabel}
+            </Link>
+          </article>
+        ))}
       </div>
     </section>
   );

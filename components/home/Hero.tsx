@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { riffs } from "@/lib/content";
+import { guarantee, riffs } from "@/lib/content";
 import { BOOKING_HREF, site } from "@/lib/site";
 import { btn, label, riseDelay } from "@/lib/ui";
 import { FreeSlotsNote } from "@/components/booking/FreeSlotsNote";
@@ -13,7 +13,7 @@ const facts = [
   googleRating.rating
     ? { value: `★ ${googleRating.rating}`, caption: `z Google (${googleRating.reviewCount} opinii)` }
     : { value: `${prices.single} zł`, caption: `za ${prices.lessonMinutes} minut` },
-  { value: `${site.minAge}+`, caption: "młodzież i dorośli" },
+  { value: "3 mies.", caption: "pierwsze piosenki — z gwarancją" },
   { value: "M2", caption: "metro Szwedzka" },
 ];
 
@@ -24,24 +24,27 @@ export function Hero() {
         <div className="flex min-w-0 flex-[1_1_560px] flex-col gap-[clamp(16px,2vw,24px)]">
           <div className={`motion-rise flex items-center gap-3 ${label}`}>
             <span className="bg-accent px-2 py-1 text-white">01</span>
-            <span>Lekcje stacjonarne · młodzież i dorośli</span>
+            <span>Lekcje stacjonarne dla dorosłych</span>
           </div>
           <h1 className="motion-nudge m-0 font-display text-display-1 font-black text-balance uppercase">
             Nauka gry na gitarze — <span className="text-accent">{site.district}, {site.city}</span>
           </h1>
+          <p className="motion-rise m-0 max-w-[640px] text-[clamp(20px,2vw,26px)] leading-[1.3] font-semibold text-balance text-ink" style={riseDelay(120)}>
+            {guarantee.promise}
+          </p>
           <p
             className="motion-rise m-0 max-w-[600px] text-[clamp(16px,1.5vw,20px)] leading-[1.55] text-pretty text-ink-muted"
             style={riseDelay(200)}
           >
-            Indywidualne lekcje z nauczycielem gitary — dla młodzieży i dorosłych, także zupełnie początkujących. Od
-            pierwszego akordu do ulubionych piosenek — z planem, nie chaosem z YouTube.
+            Indywidualne lekcje dla dorosłych: od zera, po latach przerwy albo po utknięciu na YouTube. Plan pod Twoje
+            ulubione piosenki i {site.practiceMinutes} minut ćwiczeń dziennie — z gwarancją efektu.
           </p>
-          <div className="motion-rise flex flex-wrap gap-3" style={riseDelay(320)}>
+          <div className="motion-rise flex flex-wrap items-center gap-x-6 gap-y-3" style={riseDelay(320)}>
             <Link href={BOOKING_HREF} className={`${btn.primary} max-w-[420px] flex-auto`}>
               Umów pierwszą lekcję
             </Link>
-            <Link href="#cennik" className={btn.secondary}>
-              Zobacz cennik
+            <Link href="#cennik" className="flex min-h-11 items-center font-semibold underline underline-offset-4">
+              Zobacz cennik i gwarancję →
             </Link>
           </div>
           <FreeSlotsNote className="motion-rise text-ink-muted" />
