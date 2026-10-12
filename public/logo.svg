@@ -1,13 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Nauka gry na gitarze — Piotr Romańczuk">
-  <rect width="512" height="512" fill="#17322a"/>
-  <rect x="40" y="40" width="432" height="432" fill="none" stroke="#efe9dc" stroke-width="12"/>
-  <g stroke="#efe9dc" stroke-width="10" stroke-linecap="round">
-    <line x1="128" y1="152" x2="384" y2="152"/>
-    <line x1="128" y1="204" x2="384" y2="204"/>
-    <line x1="128" y1="256" x2="384" y2="256"/>
-    <line x1="128" y1="308" x2="384" y2="308"/>
-    <line x1="128" y1="360" x2="384" y2="360"/>
-  </g>
-  <circle cx="208" cy="204" r="26" fill="#c42f17"/>
-  <circle cx="304" cy="308" r="26" fill="#c42f17"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" fill="#17322a"/><path d="M96 64H416V128H160V384H352V320H256V256H416V448H96Z" fill="#efe9dc"/></svg>
