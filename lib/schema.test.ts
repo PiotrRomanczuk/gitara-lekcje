@@ -24,3 +24,12 @@ describe("organizationSchema", () => {
     expect(localBusinessSchema().parentOrganization).toEqual({ "@id": org["@id"] });
   });
 });
+
+describe("localBusinessSchema", () => {
+  it("ma godziny otwarcia, współrzędne i mapę — dane do dopasowania z wizytówką Google", () => {
+    const business = localBusinessSchema();
+    expect(business.openingHoursSpecification[0]).toMatchObject({ "@type": "OpeningHoursSpecification", opens: "18:30", closes: "21:30" });
+    expect(business.geo).toMatchObject({ "@type": "GeoCoordinates" });
+    expect(business.hasMap).toMatch(/^https:\/\/www\.google\.com\/maps/);
+  });
+});

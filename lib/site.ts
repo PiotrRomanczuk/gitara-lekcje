@@ -17,10 +17,16 @@ export const site = {
   phoneHref: "tel:+48513602768" as string,
   address: {
     street: "ul. Szwedzka",
-    postalCode: "" as string,
+    postalCode: "03-420",
     transit: "Metro M2, stacja Szwedzka",
     parking: "" as string,
+    /** Przybliżone współrzędne ul. Szwedzkiej przy metrze (schema.org geo) — uściślić po weryfikacji wizytówki. */
+    geo: { latitude: 52.2598, longitude: 21.0458 },
   },
+  /** Godziny lekcji (schema.org openingHoursSpecification) — jak w wizytówce Google. Weekend wg grafiku Cal.com. */
+  openingHours: [{ days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "18:30", closes: "21:30" }],
+  /** Link do mapy (schema.org hasMap) — publiczny odpowiednik mapsEmbedUrl. */
+  mapsUrl: "https://www.google.com/maps?q=ul.+Szwedzka,+Praga-P%C3%B3%C5%82noc,+Warszawa",
   /** Wydarzenie Cal.com (60 min, stacjonarnie) — rezerwacje trafiają do Strummy przez webhook. */
   calLink: "romanczukpiotr/gitara-lekcja",
   isScheduleFull: false,

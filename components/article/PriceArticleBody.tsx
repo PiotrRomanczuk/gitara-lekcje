@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ARTICLES, articlePath } from "@/lib/articles";
 import { site } from "@/lib/site";
 import { ArticleEndCta, InlineBookingCta, articleH2, prose, type TocEntry } from "./ArticleParts";
 
@@ -87,6 +88,11 @@ export function PriceArticleBody({ toc }: { toc: TocEntry[] }) {
       <ol className={prose.ol}>
         <li>Sprawdź, czy cena jest za 45, czy za 60 minut.</li>
         <li>Zacznij od jednej lekcji, zanim kupisz pakiet.</li>
+        <li>
+          Policz koszt do celu, nie do lekcji: sprawdź,{" "}
+          <Link href={articlePath(ARTICLES.duration)} className="underline">ile trwa nauka gry na gitarze</Link> do
+          pierwszych piosenek, i pomnóż przez cenę — dopiero to porównuje oferty uczciwie.
+        </li>
         <li>Zapytaj o zasady odwoływania lekcji.</li>
         <li>Przeczytaj opinie innych uczniów.</li>
       </ol>

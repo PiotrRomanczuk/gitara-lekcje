@@ -56,7 +56,7 @@ export function localBusinessSchema() {
     ...(site.phoneHref ? { telephone: site.phoneHref.replace("tel:", "") } : {}),
     priceRange: `${site.prices.single} zł / ${site.prices.lessonMinutes} min`,
     availableLanguage: ["pl", "en"],
-    areaServed: `${site.district}, ${site.city}`,
+    areaServed: [`${site.district}, ${site.city}`, "Praga", site.city],
     address: {
       "@type": "PostalAddress",
       streetAddress: site.address.street,
@@ -64,6 +64,14 @@ export function localBusinessSchema() {
       addressLocality: site.city,
       addressCountry: "PL",
     },
+    geo: { "@type": "GeoCoordinates", ...site.address.geo },
+    hasMap: site.mapsUrl,
+    openingHoursSpecification: site.openingHours.map((slot) => ({
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: slot.days,
+      opens: slot.opens,
+      closes: slot.closes,
+    })),
     founder: {
       "@type": "Person",
       name: site.teacherName,

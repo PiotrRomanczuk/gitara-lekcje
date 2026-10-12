@@ -24,7 +24,7 @@ export function Hero() {
         <div className="flex min-w-0 flex-[1_1_560px] flex-col gap-[clamp(16px,2vw,24px)]">
           <div className={`motion-rise flex items-center gap-3 ${label}`}>
             <span className="bg-accent px-2 py-1 text-white">01</span>
-            <span>Lekcje stacjonarne dla dorosłych</span>
+            <span>Lekcje stacjonarne dla dorosłych na Pradze</span>
           </div>
           <h1 className="motion-nudge m-0 font-display text-display-1 font-black text-balance uppercase">
             Nauka gry na gitarze — <span className="text-accent">{site.district}, {site.city}</span>

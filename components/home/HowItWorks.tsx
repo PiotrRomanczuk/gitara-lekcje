@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { ARTICLES, articlePath } from "@/lib/articles";
 import { lessonNotes } from "@/lib/content";
 import { site } from "@/lib/site";
 import { h2 } from "@/lib/ui";
@@ -57,6 +59,13 @@ export function HowItWorks() {
               </li>
             ))}
           </ol>
+          <p data-reveal className="m-0 text-base leading-relaxed text-ink-soft">
+            Skąd te terminy? Rozpisałem je w artykule{" "}
+            <Link href={articlePath(ARTICLES.duration)} className="text-paper underline underline-offset-4">
+              ile trwa nauka gry na gitarze
+            </Link>
+            .
+          </p>
         </div>
         <StrummyPhone />
       </div>

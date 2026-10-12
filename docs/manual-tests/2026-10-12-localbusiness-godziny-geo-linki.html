@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><title>Test manualny — LocalBusiness: godziny, geo, mapa; linki do „ile trwa nauka” (2026-10-12)</title>
+<style>body{font:16px/1.5 system-ui;max-width:860px;margin:40px auto;padding:0 16px;color:#17322a}code{background:#f3efe5;padding:2px 6px;border-radius:4px}h2{margin-top:2em;border-bottom:2px solid #17322a}table{border-collapse:collapse}td,th{border:1px solid #cfc5b0;padding:6px 10px;text-align:left}</style></head>
+<body>
+<h1>LocalBusiness z godzinami, geo i mapą; wzmocnienie niezindeksowanego artykułu; „Praga” bez członu</h1>
+<p><strong>Data</strong>: 2026-10-12 · <strong>Gałąź</strong>: feat/seo-lokalne-schema</p>
+<h2>Co zostało zrobione</h2>
+<ul>
+<li><strong>LocalBusiness</strong> (<code>lib/schema.ts</code>, dane w <code>lib/site.ts</code>): <code>openingHoursSpecification</code> pon–pt 18:30–21:30 (jak w wizytówce), <code>geo</code> (przybliżone współrzędne ul. Szwedzkiej przy metrze — do uściślenia po weryfikacji wizytówki), <code>hasMap</code>, <code>postalCode</code> 03-420, <code>areaServed</code> rozszerzone o „Praga” i „Warszawa”.</li>
+<li><strong>Artykuł „ile trwa nauka gry na gitarze”</strong> (od 5.10 „wykryty, niezindeksowany”): kontekstowy link ze strony głównej pod krokami w sekcji „Jak wyglądają lekcje” oraz z artykułu o cenach (lista „Jak nie przepłacić”). Artykuł dla dorosłych już linkował.</li>
+<li><strong>„Praga” bez „Północ”</strong>: etykieta w hero „Lekcje stacjonarne dla dorosłych na Pradze” (zapytania „lekcje gitary praga”, „nauka gitary praga” w GSC).</li>
+<li>Test <code>lib/schema.test.ts</code> sprawdza godziny, geo i mapę.</li>
+</ul>
+<h2>Jak przetestować</h2>
+<ol>
+<li><code>npm run build && npx next start -p 3128</code></li>
+<li><code>curl -s localhost:3128/ | grep -o '"openingHoursSpecification[^]]*]'</code> → pon–pt, 18:30–21:30; w tym samym JSON-LD <code>geo</code>, <code>hasMap</code>, <code>postalCode</code>.</li>
+<li>Strona główna: etykieta nad H1 „Lekcje stacjonarne dla dorosłych na Pradze”; pod listą 4 kroków zdanie „Skąd te terminy? …” z linkiem do artykułu.</li>
+<li><code>/poradnik/ile-kosztuja-lekcje-gitary</code>, sekcja „Jak nie przepłacić”: ostatni punkt z linkiem „ile trwa nauka gry na gitarze”.</li>
+<li>Po deployu: Rich Results Test strony głównej nie zgłasza błędów w LocalBusiness; po weryfikacji wizytówki porównać godziny i adres z profilem (NAP).</li>
+</ol>
+<h2>Wynik weryfikacji (2026-10-12, lokalny build)</h2>
+<table><tr><th>Sprawdzenie</th><th>Wynik</th></tr>
+<tr><td>lint / typecheck / vitest (27) / build</td><td>OK</td></tr>
+<tr><td>JSON-LD: openingHoursSpecification, geo, hasMap, postalCode</td><td>OK (curl)</td></tr>
+<tr><td>Linki do artykułu „ile trwa”: 3 na stronie głównej (nowy + 2 istniejące), 2 w artykule o cenach</td><td>OK (curl)</td></tr>
+</table>
+</body></html>
