@@ -9,11 +9,12 @@
 
 | Ustalenie z GSC | Stan w repo | Wniosek |
 | --- | --- | --- |
-| `/promo` i `/regulamin` → 404 live | Oba istnieją jako niezcommitowane pliki (`app/promo/page.tsx`, `app/regulamin/page.tsx`); `/regulamin` jest już w `app/sitemap.ts` i w stopce; `/promo` ma `robots: noindex` | Nie bug — gałąź nie jest wdrożona. Znika po merge + deploy |
+| `/promo` i `/regulamin` → 404 live | **Wdrożone 2026-10-12** (`81cc883`, `b8c85a5`): oba zwracają 200; `/regulamin` w sitemapie i stopce, `/promo` noindex poza sitemapą | — |
 | Stara domena bez śladu migracji | `gitara.romanczuk.online` robi 308 URL→URL na nowe adresy (sprawdzone curl: `/`, `/poradnik`, artykuł) | Przekierowania OK. Zostaje: zweryfikować starą usługę w GSC i użyć „Zmiana adresu” |
 | Sitemap bez `<lastmod>` | **Zrobione 2026-10-12**: prawdziwe daty (artykuły z rejestru, strony statyczne z `PAGE_UPDATED`), usunięte `priority`/`changefreq` | — |
 | Brak BreadcrumbList / Organization z logo | **Zrobione 2026-10-12**: `breadcrumbSchema` na /poradnik i w artykułach, `organizationSchema` z `public/logo.svg` na home, LocalBusiness z `logo`/`parentOrganization`. Test: `docs/manual-tests/2026-10-12-sitemap-lastmod-breadcrumbs-organization.html` | Po deployu sprawdzić w Rich Results Test |
-| LocalBusiness: brak geo, openingHours, GBP w sameAs | `site.links.googleProfile` = "" — wizytówka Google jeszcze nie założona | Blokuje: założenie wizytówki (poza kodem) |
+| LocalBusiness: brak geo, openingHours, GBP w sameAs | Wizytówka założona 2026-10-12, czeka na weryfikację; `site.links.googleProfile` dalej puste | Po weryfikacji wpisać adres profilu → sameAs |
+| Frazy lokalne / CTR artykułów (sekcja „Szanse w treści”) | **Wdrożone 2026-10-12** (`328addd`): title z „Praga-Północ” i „lekcje gitary”, dojazd M2 w sekcji „Gdzie”, nowe title/description 3 artykułów, linki do cennika | Sprawdzić w GSC ~2026-10-26 |
 
 ---
 
