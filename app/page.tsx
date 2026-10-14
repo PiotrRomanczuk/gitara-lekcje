@@ -7,6 +7,7 @@ import { HowItWorks } from "@/components/home/HowItWorks";
 import { Location } from "@/components/home/Location";
 import { Pricing } from "@/components/home/Pricing";
 import { Reviews } from "@/components/home/Reviews";
+import { Transit } from "@/components/home/Transit";
 import { Header } from "@/components/layout/Header";
 import { RelatedArticles } from "@/components/article/RelatedArticles";
 import { FaqList } from "@/components/ui/FaqList";
@@ -15,6 +16,7 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 import { TabStrip } from "@/components/ui/TabStrip";
 import { homeFaq, riffs } from "@/lib/content";
 import { courseSchema, faqSchema, localBusinessSchema, organizationSchema } from "@/lib/schema";
+import { transitFaq } from "@/lib/transit";
 import { h2 } from "@/lib/ui";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -24,7 +26,7 @@ export default function HomePage() {
     <>
       <JsonLd data={organizationSchema()} />
       <JsonLd data={localBusinessSchema()} />
-      <JsonLd data={faqSchema(homeFaq)} />
+      <JsonLd data={faqSchema([...homeFaq, ...transitFaq])} />
       <JsonLd data={courseSchema()} />
       <Header />
       <main>
@@ -38,6 +40,7 @@ export default function HomePage() {
         <About />
         <Reviews />
         <Location />
+        <Transit />
         <section id="faq" data-reveal className="container-page section-gap flex flex-wrap gap-[clamp(24px,4vw,72px)]">
           <div className="flex flex-[1_1_300px] flex-col gap-4">
             <SectionLabel num="08">FAQ</SectionLabel>

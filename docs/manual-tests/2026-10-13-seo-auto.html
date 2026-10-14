@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><title>Test manualny — sekcja dojazdu metrem M2 (2026-10-13)</title>
+<style>body{font:16px/1.5 system-ui;max-width:860px;margin:40px auto;padding:0 16px;color:#17322a}code{background:#f3efe5;padding:2px 6px;border-radius:4px}h2{margin-top:2em;border-bottom:2px solid #17322a}table{border-collapse:collapse}td,th{border:1px solid #cfc5b0;padding:6px 10px;text-align:left}</style></head>
+<body>
+<h1>Sekcja „Dojazd metrem M2” z FAQ dla Targówka, Bródna, Zacisza i Pragi-Południe</h1>
+<p><strong>Data</strong>: 2026-10-13 · <strong>Źródło</strong>: brief SEO tygodnia do 2026-10-13 (hipoteza #1, status ready). GSC: 0 wyświetleń w obu oknach, więc dzielnice bez własnej treści nie dają żadnego sygnału.</p>
+<h2>Co zostało zrobione</h2>
+<ul>
+<li><strong>Nowa sekcja na stronie głównej</strong> (<code>components/home/Transit.tsx</code>, kotwica <code>/#dojazd</code>), wstawiona pod cennikiem w <code>app/page.tsx</code>: H2 „Dojazd metrem M2 — Szwedzka, kilka kroków od wyjścia”, dwie listy stacji z orientacyjnymi czasami („ok. X min”, ok. 2 min na stację) – ze wschodu (Targówek Mieszkaniowy → Bródno) i z zachodu (Dworzec Wileński → Rondo Daszyńskiego, przesiadka na M1 na Świętokrzyskiej).</li>
+<li><strong>Własne FAQ (4 pytania)</strong> w <code>lib/transit.ts</code>: Targówek/Bródno/Zacisze, Praga-Południe/Gocław (tramwaj/autobus do Dworca Wileńskiego + jedna stacja M2, bez minut), Śródmieście/Wola, Dworzec Wileński/Stadion Narodowy.</li>
+<li><strong>JSON-LD</strong>: pytania z dojazdu dołączone do jednego FAQPage strony głównej (<code>faqSchema([...homeFaq, ...transitFaq])</code>) – bez drugiego bloku FAQPage na tej samej stronie.</li>
+<li><strong>Test</strong> <code>lib/transit.test.ts</code>: czasy parzyste i rosnące, sąsiedzi Szwedzkiej, brak słowa „dokładnie”.</li>
+<li>Pominięte celowo: „100 m” z briefu (brak w zweryfikowanych faktach – użyto „kilka kroków”, jak w sekcji „Gdzie”), liczba przystanków, minuty dla Pragi-Południe. Hipoteza #2 (description) ma status proposed – nie wykonana.</li>
+</ul>
+<h2>Linia raportu</h2>
+<table>
+<tr><th>Hipoteza</th><th>Pliki</th><th>Fraza</th><th>Sygnał w GSC</th><th>Kiedy sprawdzić</th></tr>
+<tr><td>#1 sekcja dojazdu M2 + FAQ</td><td><code>components/home/Transit.tsx</code>, <code>lib/transit.ts</code>, <code>app/page.tsx</code>, <code>lib/transit.test.ts</code></td><td>lekcje gitary targówek, bródno, zacisze, praga-południe (dojazd metrem na lekcje gitary)</td><td>Pierwsze wyświetlenia dla zapytań z regexem <code>targ[oó]wek|br[oó]dno|zacisze</code> na stronie <code>/</code> (Skuteczność → Zapytania, filtr strony i regex)</td><td>Po 14 dniach od wdrożenia (ok. 2026-10-28); zdarzenia w GSC mają 2–3 dni opóźnienia. Wcześniej: sprawdzić w Inspekcji adresu URL, czy Google widzi nową sekcję</td></tr>
+</table>
+<h2>Jak przetestować ręcznie</h2>
+<ol>
+<li><code>npm run build &amp;&amp; npx next start -p 3127</code></li>
+<li>Strona główna: pod cennikiem (po pasku TabStrip) sekcja z etykietą „M2 Dojazd”, dwie listy stacji i 4 rozwijane pytania; <code>/#dojazd</code> przewija do sekcji.</li>
+<li>Sprawdź czasy: Targówek Mieszkaniowy ok. 2, Trocka ok. 4, Zacisze ok. 6, Kondratowicza ok. 8, Bródno ok. 10 min; po zachodniej stronie Dworzec Wileński ok. 2 min.</li>
+<li><code>curl -s localhost:3127/ | grep -c '"@type":"FAQPage"'</code> → 1; w tym bloku pytanie „Jak dojechać na lekcję gitary z Targówka, Bródna i Zacisza?”.</li>
+<li>Widok mobilny (≤ 400 px): listy stacji w jednej kolumnie, bez poziomego przewijania.</li>
+<li>Test Rich Results (search.google.com/test/rich-results) dla strony głównej: FAQ bez błędów.</li>
+<li>Po 14 dniach w GSC: Skuteczność → Zapytania → filtr „Zapytanie, regex: targ[oó]wek|br[oó]dno|zacisze”, strona <code>/</code>. Każde wyświetlenie to pierwszy punkt pomiaru popytu z tych dzielnic; brak = nadal poza top 100, rozważyć osobną stronę-hub dojazdu.</li>
+</ol>
+</body></html>
