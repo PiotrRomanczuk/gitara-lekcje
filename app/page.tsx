@@ -37,10 +37,10 @@ export default function HomePage() {
         <div className="container-page section-gap">
           <TabStrip lines={riffs.pricing} />
         </div>
-        <Transit />
         <About />
         <Reviews />
         <Location />
+        <Transit />
         <section id="faq" data-reveal className="container-page section-gap flex flex-wrap gap-[clamp(24px,4vw,72px)]">
           <div className="flex flex-[1_1_300px] flex-col gap-4">
             <SectionLabel num="08">FAQ</SectionLabel>
