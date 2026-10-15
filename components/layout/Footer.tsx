@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { articleList, articlePath } from "@/lib/articles";
+import { LOCATIONS_PATH } from "@/lib/locations";
 import { BOOKING_HREF, site, YOUTH_PATH } from "@/lib/site";
 import { label } from "@/lib/ui";
 import { CookieSettingsButton } from "./CookieSettingsButton";
@@ -59,6 +60,7 @@ export function Footer() {
         <div className="flex flex-col gap-1 text-[15px]">
           <span className={colTitle}>Informacje</span>
           <Link href={YOUTH_PATH} className={linkRow}>Lekcje dla młodzieży</Link>
+          <Link href={LOCATIONS_PATH} className={linkRow}>Dojazd: dzielnice, okolice, metro</Link>
           <Link href="/regulamin" className={linkRow}>Regulamin zajęć</Link>
           <Link href="/polityka-prywatnosci" className={linkRow}>Polityka prywatności</Link>
           <CookieSettingsButton />

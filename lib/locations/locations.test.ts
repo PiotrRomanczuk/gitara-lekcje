@@ -1,0 +1,60 @@
+import { describe, expect, it } from "vitest";
+import { localBusinessSchema } from "../schema";
+import { findLocation, locationList, servedAreas } from ".";
+import { m1Minutes, m1Stations, m2Minutes, m2Stations } from "./metro";
+
+describe("czasy metra", () => {
+  it("M2 zgadza się z sekcją dojazdu na stronie głównej (2 min na stację)", () => {
+    expect(m2Minutes("Dworzec Wileński")).toBe(2);
+    expect(m2Minutes("Bródno")).toBe(10);
+    expect(m2Minutes("Świętokrzyska")).toBe(10);
+    expect(m2Minutes("Rondo Daszyńskiego")).toBe(14);
+  });
+
+  it("M1 = dojazd do Świętokrzyskiej + przesiadka + 10 min M2", () => {
+    expect(m1Minutes("Świętokrzyska")).toBe(15);
+    expect(m1Minutes("Centrum")).toBe(17);
+    expect(m1Minutes("Kabaty")).toBe(39);
+    expect(m1Minutes("Młociny")).toBe(31);
+  });
+
+  it("listy mają 18 stacji M2 i 21 stacji M1 bez duplikatów", () => {
+    expect(new Set(m2Stations.map((s) => s.name)).size).toBe(18);
+    expect(new Set(m1Stations.map((s) => s.name)).size).toBe(21);
+  });
+
+  it("nieznana stacja rzuca błąd zamiast liczyć 0 min", () => {
+    expect(() => m2Minutes("Wilanów")).toThrow();
+  });
+});
+
+describe("strony dojazdowe", () => {
+  it("tytuł ≤ 60 i description ≤ 160 znaków (bez ucinania w Google)", () => {
+    for (const location of locationList) {
+      expect(location.title.length, location.slug).toBeLessThanOrEqual(60);
+      expect(location.description.length, location.slug).toBeLessThanOrEqual(160);
+    }
+  });
+
+  it("każda strona ma własną trasę i FAQ, a pytania nie powtarzają się między stronami", () => {
+    const questions = locationList.flatMap((location) => location.faq.map((item) => item.q));
+    expect(new Set(questions).size).toBe(questions.length);
+    for (const location of locationList) {
+      expect(location.route.length, location.slug).toBeGreaterThanOrEqual(2);
+      expect(location.faq.length, location.slug).toBeGreaterThanOrEqual(1);
+    }
+  });
+
+  it("slug zgadza się z kluczem, a nieznany slug nie znajduje strony", () => {
+    for (const location of locationList) expect(findLocation(location.slug)).toBe(location);
+    expect(findLocation("constructor")).toBeUndefined();
+  });
+
+  it("obsługiwane okolice trafiają do areaServed LocalBusiness", () => {
+    const areaServed = localBusinessSchema().areaServed;
+    for (const area of ["Targówek", "Białołęka", "Marki", "Ząbki", "Zielonka"]) {
+      expect(servedAreas).toContain(area);
+      expect(areaServed).toContain(area);
+    }
+  });
+});
