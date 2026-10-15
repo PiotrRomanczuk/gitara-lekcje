@@ -73,6 +73,9 @@ Wszystkie z StockSnap.io, licencja **CC0** (bez obowiązku podawania autora), po
 | `gitara-elektryczna-marshall.jpg` | artykuł „Gitara elektryczna od zera” | https://stocksnap.io/photo/people-man-YQHGESQ5DN |
 | `cwiczenie-na-trawie.jpg` | artykuł „Ile ćwiczyć” | https://stocksnap.io/photo/people-playing-A3CWF4P1RR |
 | `chwyt-na-gryfie.jpg` | artykuł „Chwyt F” | https://stocksnap.io/photo/people-woman-5PPH4HS0GL |
+| `powrot-do-gitary.jpg` | artykuł „Powrót do gry po przerwie” | https://stocksnap.io/photo/guitar-strings-IYSM6FYCM0 |
+| `akord-na-gitarze-akustycznej.jpg` | artykuł „Akordy bez znajomości nut” | https://stocksnap.io/photo/acoustic-guitar-X61WN91SJ7 |
+| `palce-na-strunach.jpg` | artykuł „Ból palców” | https://stocksnap.io/photo/still-music-G22LER7CJQ |
 | `spiewanie-z-gitara-plener.jpg` | artykuł „Łatwe piosenki” | https://stocksnap.io/photo/woman-guitar-HXULXTWDEY |
 | `spiew-i-gitara-mikrofon.jpg` | artykuł „Grać i śpiewać” | https://stocksnap.io/photo/people-singing-IUNZNHX6HJ |
 | `klawisze-pianina.jpg` | artykuł „Gitara czy pianino” | https://stocksnap.io/photo/piano-keys-DPYMRMG50T |

@@ -3,8 +3,11 @@ import type { ArticleKey } from "@/lib/articles";
 import { AdultsArticleBody, adultsToc } from "./AdultsArticleBody";
 import type { TocEntry } from "./ArticleParts";
 import { ChordFArticleBody, chordFToc } from "./ChordFArticleBody";
+import { ComebackArticleBody, comebackToc } from "./ComebackArticleBody";
 import { DurationArticleBody, durationToc } from "./DurationArticleBody";
 import { ElectricArticleBody, electricToc } from "./ElectricArticleBody";
+import { FingerPainArticleBody, fingerPainToc } from "./FingerPainArticleBody";
+import { FirstChordsArticleBody, firstChordsToc } from "./FirstChordsArticleBody";
 import { FirstGuitarArticleBody, firstGuitarToc } from "./FirstGuitarArticleBody";
 import { GuitarOrPianoArticleBody, guitarOrPianoToc } from "./GuitarOrPianoArticleBody";
 import { HobbyArticleBody, hobbyToc } from "./HobbyArticleBody";
@@ -30,4 +33,7 @@ export const articleContent: Record<ArticleKey, ArticleContent> = {
   singing: { toc: singingToc, Body: SingingArticleBody },
   guitarOrPiano: { toc: guitarOrPianoToc, Body: GuitarOrPianoArticleBody },
   hobby: { toc: hobbyToc, Body: HobbyArticleBody },
+  comeback: { toc: comebackToc, Body: ComebackArticleBody },
+  firstChords: { toc: firstChordsToc, Body: FirstChordsArticleBody },
+  fingerPain: { toc: fingerPainToc, Body: FingerPainArticleBody },
 };
