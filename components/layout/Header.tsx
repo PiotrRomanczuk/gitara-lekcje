@@ -4,9 +4,10 @@ import { BOOKING_HREF, nav, site } from "@/lib/site";
 import { btn } from "@/lib/ui";
 import { MobileMenu } from "./MobileMenu";
 
-type Props = { variant?: "full" | "article" | "en" };
+/** plHref: dokąd prowadzi „Polski” w wariancie en (polski odpowiednik strony). */
+type Props = { variant?: "full" | "article" | "en"; plHref?: string; bookingHref?: string };
 
-export function Header({ variant = "full" }: Props) {
+export function Header({ variant = "full", plHref = "/", bookingHref = EN_BOOKING_HREF }: Props) {
   return (
     <header className="sticky top-0 z-50 border-b-2 border-ink bg-paper">
       <div className="container-page flex h-[72px] items-center justify-between gap-6">
@@ -18,10 +19,10 @@ export function Header({ variant = "full" }: Props) {
         </Link>
         {variant === "en" ? (
           <div className="flex items-center gap-[clamp(16px,3vw,32px)]">
-            <Link href="/" hrefLang="pl" lang="pl" className="text-[15px] font-medium tracking-[0.06em] uppercase no-underline">
+            <Link href={plHref} hrefLang="pl" lang="pl" className="text-[15px] font-medium tracking-[0.06em] uppercase no-underline">
               Polski
             </Link>
-            <Link href={EN_BOOKING_HREF} className={`${btn.ink} text-sm tracking-[0.06em]`}>
+            <Link href={bookingHref} className={`${btn.ink} text-sm tracking-[0.06em]`}>
               Book a lesson
             </Link>
           </div>

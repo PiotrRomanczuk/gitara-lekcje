@@ -8,6 +8,7 @@ import { FaqList } from "@/components/ui/FaqList";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { EN_PATH, enFaq, enMeta } from "@/lib/en";
+import { enArticleList, enArticlePath } from "@/lib/en-articles";
 import { faqSchema, localBusinessSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
 import { h2, label } from "@/lib/ui";
@@ -40,6 +41,20 @@ export default function EnglishPage() {
             </p>
           </div>
           <FaqList items={enFaq} openFirst />
+        </section>
+        <section id="guides" className="container-page section-gap flex flex-col gap-6">
+          <div className="flex flex-col gap-4">
+            <SectionLabel num="✎">Guides</SectionLabel>
+            <h2 className={h2}>Guides in English</h2>
+          </div>
+          <ul className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(100%,280px),1fr))] gap-6 p-0">
+            {enArticleList.map((article) => (
+              <li key={article.slug} className="flex flex-col gap-2 border-t-2 border-ink pt-4">
+                <Link href={enArticlePath(article)} className="text-xl font-semibold">{article.title}</Link>
+                <p className="m-0 text-base text-ink-muted">{article.description}</p>
+              </li>
+            ))}
+          </ul>
         </section>
         <section id="booking" className="mt-[clamp(56px,8vw,112px)] bg-ink text-paper">
           <div className="container-page band-pad flex flex-col gap-8">

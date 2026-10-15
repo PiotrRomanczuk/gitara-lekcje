@@ -9,13 +9,13 @@ const numerals = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
 export const articleH2 =
   "mt-12 mb-4 scroll-mt-24 font-display text-[clamp(32px,3.4vw,44px)] leading-none font-black uppercase";
 
-export function ArticleToc({ entries }: { entries: TocEntry[] }) {
+export function ArticleToc({ entries, heading = "Spis treści" }: { entries: TocEntry[]; heading?: string }) {
   return (
     <nav
-      aria-label="Spis treści"
+      aria-label={heading}
       className="flex min-w-60 flex-col desk:flex-[0_1_300px] gap-1 border-2 border-ink bg-paper-raised p-5 desk:sticky desk:top-[100px]"
     >
-      <span className={`${label} mb-2 text-xs`}>Spis treści</span>
+      <span className={`${label} mb-2 text-xs`}>{heading}</span>
       {entries.map((entry, i) => (
         <a
           key={entry.id}

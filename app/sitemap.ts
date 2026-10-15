@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { articleList, articlePath, latestArticleUpdate } from "@/lib/articles";
 import { latestLocationUpdate, LOCATIONS_PATH, locationList, locationPath } from "@/lib/locations";
 import { EN_PATH } from "@/lib/en";
+import { enArticleList, enArticlePath } from "@/lib/en-articles";
 import { site, YOUTH_PATH } from "@/lib/site";
 
 /**
@@ -22,6 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "", updated: PAGE_UPDATED.home },
     { path: YOUTH_PATH, updated: PAGE_UPDATED.youth },
     { path: EN_PATH, updated: PAGE_UPDATED.en },
+    ...enArticleList.map((article) => ({ path: enArticlePath(article), updated: article.updated })),
     { path: "/poradnik", updated: latestArticleUpdate() },
     ...articleList.map((article) => ({ path: articlePath(article), updated: article.updated })),
     { path: LOCATIONS_PATH, updated: latestLocationUpdate() },
