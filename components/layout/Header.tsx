@@ -1,21 +1,31 @@
 import Link from "next/link";
+import { EN_BOOKING_HREF, EN_PATH } from "@/lib/en";
 import { BOOKING_HREF, nav, site } from "@/lib/site";
 import { btn } from "@/lib/ui";
 import { MobileMenu } from "./MobileMenu";
 
-type Props = { variant?: "full" | "article" };
+type Props = { variant?: "full" | "article" | "en" };
 
 export function Header({ variant = "full" }: Props) {
   return (
     <header className="sticky top-0 z-50 border-b-2 border-ink bg-paper">
       <div className="container-page flex h-[72px] items-center justify-between gap-6">
         <Link
-          href="/"
+          href={variant === "en" ? EN_PATH : "/"}
           className="font-display text-[clamp(22px,2.4vw,30px)] font-black tracking-[0.02em] whitespace-nowrap text-ink uppercase no-underline"
         >
           {site.teacherName}
         </Link>
-        {variant === "article" ? (
+        {variant === "en" ? (
+          <div className="flex items-center gap-[clamp(16px,3vw,32px)]">
+            <Link href="/" hrefLang="pl" lang="pl" className="text-[15px] font-medium tracking-[0.06em] uppercase no-underline">
+              Polski
+            </Link>
+            <Link href={EN_BOOKING_HREF} className={`${btn.ink} text-sm tracking-[0.06em]`}>
+              Book a lesson
+            </Link>
+          </div>
+        ) : variant === "article" ? (
           <div className="flex items-center gap-[clamp(16px,3vw,32px)]">
             {/* Na telefonie link do poradnika jest w ścieżce pod nagłówkiem — w pasku brak na niego miejsca. */}
             <Link href="/poradnik" className="hidden text-[15px] font-medium tracking-[0.06em] uppercase no-underline sm:inline">

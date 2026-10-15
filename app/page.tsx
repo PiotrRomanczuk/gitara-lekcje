@@ -15,11 +15,14 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { TabStrip } from "@/components/ui/TabStrip";
 import { homeFaq, riffs } from "@/lib/content";
+import { EN_PATH } from "@/lib/en";
 import { courseSchema, faqSchema, localBusinessSchema, organizationSchema } from "@/lib/schema";
 import { transitFaq } from "@/lib/transit";
 import { h2 } from "@/lib/ui";
 
-export const metadata: Metadata = { alternates: { canonical: "/" } };
+export const metadata: Metadata = {
+  alternates: { canonical: "/", languages: { pl: "/", en: EN_PATH, "x-default": "/" } },
+};
 
 export default function HomePage() {
   return (
