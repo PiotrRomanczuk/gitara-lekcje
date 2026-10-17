@@ -1,34 +1,37 @@
 "use client";
 
-import Cal, { getCalApi } from "@calcom/embed-react";
-import { useEffect } from "react";
-import { track } from "@/lib/analytics";
-import { site } from "@/lib/site";
+import dynamic from "next/dynamic";
+import { useEffect, useRef, useState } from "react";
 
-const NAMESPACE = "gitara-lekcja";
+const loading = () => <p className="m-0 p-6 font-mono text-sm text-ink-muted">Ładuję kalendarz…</p>;
+const CalEmbed = dynamic(() => import("./CalEmbed"), { ssr: false, loading });
 
-/** Cal.com inline; udana rezerwacja → zdarzenie booking_success (główna konwersja w GA4). */
+/**
+ * Kalendarz Cal.com (~2 MB skryptów, fontów i iframe) ładuje się dopiero, gdy sekcja rezerwacji zbliża się
+ * do ekranu. Wcześniej startował razem ze stroną i blokował render nagłówka (LCP 14 s w PageSpeed na telefonie).
+ */
 export function BookingCalendar() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [isNear, setIsNear] = useState(false);
+
   useEffect(() => {
-    let isActive = true;
-    getCalApi({ namespace: NAMESPACE }).then((cal) => {
-      if (!isActive) return;
-      cal("ui", { theme: "light", cssVarsPerTheme: { light: { "cal-brand": "#C42F17" }, dark: {} }, hideEventTypeDetails: false });
-      cal("on", { action: "bookingSuccessfulV2", callback: () => track("booking_success") });
-    });
-    return () => {
-      isActive = false;
-    };
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        setIsNear(true);
+        observer.disconnect();
+      },
+      { rootMargin: "800px 0px" },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
 
   return (
-    <div role="region" aria-label="Kalendarz rezerwacji" className="min-h-[600px] border-2 border-paper bg-paper-raised text-ink">
-      <Cal
-        namespace={NAMESPACE}
-        calLink={site.calLink}
-        config={{ layout: "month_view" }}
-        style={{ width: "100%", height: "100%", minHeight: 600, overflow: "auto" }}
-      />
+    <div ref={ref} role="region" aria-label="Kalendarz rezerwacji" className="min-h-[600px] border-2 border-paper bg-paper-raised text-ink">
+      {isNear ? <CalEmbed /> : loading()}
     </div>
   );
 }
