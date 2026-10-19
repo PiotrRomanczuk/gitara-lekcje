@@ -6,7 +6,7 @@ import { joinWaitlist } from "@/app/actions/waitlist";
 import { track } from "@/lib/analytics";
 import { site } from "@/lib/site";
 import { btn } from "@/lib/ui";
-import { WHO_OPTIONS, type WaitlistState } from "@/lib/waitlist";
+import { WHO_OPTIONS, type WaitlistState } from "@/lib/waitlist-types";
 
 const field = "h-[52px] border-2 bg-white px-3.5 text-base font-normal text-ink";
 const fieldLabel = "flex flex-col gap-1.5 text-[15px] font-semibold";

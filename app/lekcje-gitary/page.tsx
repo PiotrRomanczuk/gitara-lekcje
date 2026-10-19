@@ -35,7 +35,7 @@ export default function LocationsIndexPage() {
               jedziesz, a pokażę trasę, orientacyjny czas i odpowiem na pytania o dojazd.
             </p>
           </div>
-          <LocationLinks />
+          <LocationLinks headingLevel="h2" />
         </section>
         <CtaBand />
       </main>
