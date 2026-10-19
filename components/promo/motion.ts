@@ -10,7 +10,7 @@ export const C = {
   accent: "#c42f17",
   hl: "#f0b04c",
   line: "#cfc5b0",
-  tab: "#5e7068",
+  tab: "#536459",
   muted: "#2b4a40",
   dark: "#8e2010",
 } as const;

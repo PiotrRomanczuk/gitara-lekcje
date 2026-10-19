@@ -1,6 +1,9 @@
 import { z } from "zod";
 
-export const WHO_OPTIONS = ["Dziecko", "Ja (dorosły)", "Ktoś inny"] as const;
+import { WHO_OPTIONS, type WaitlistField, type WaitlistValues } from "./waitlist-types";
+
+export { WHO_OPTIONS } from "./waitlist-types";
+export type { WaitlistField, WaitlistState, WaitlistValues } from "./waitlist-types";
 
 const isContact = (value: string) =>
   /^\S+@\S+\.\S+$/.test(value) || value.replace(/\D/g, "").length >= 9;
@@ -18,17 +21,6 @@ export const waitlistSchema = z.object({
 });
 
 export type WaitlistEntry = z.infer<typeof waitlistSchema>;
-export type WaitlistField = "name" | "contact" | "rodo";
-
-/** Wpisane wartości wracają do formularza — React 19 czyści pola po akcji. */
-export type WaitlistValues = { name: string; contact: string; when: string; rodo: boolean };
-
-export type WaitlistState =
-  | { status: "idle" }
-  | { status: "invalid"; errors: Partial<Record<WaitlistField, string>>; values: WaitlistValues }
-  | { status: "failed"; values: WaitlistValues }
-  | { status: "sent"; name: string };
-
 export function submittedValues(formData: FormData): WaitlistValues {
   const text = (key: string) => String(formData.get(key) ?? "");
   return { name: text("name"), contact: text("contact"), when: text("when"), rodo: formData.get("rodo") === "on" };
