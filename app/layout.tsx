@@ -12,8 +12,9 @@ import { site } from "@/lib/site";
 import "./globals.css";
 
 // `subsets` w next/font decyduje tylko o preloadzie — latin-ext (polskie znaki) i tak jest w CSS przez unicode-range
-// i dociąga się, gdy na stronie pojawi się „ą”. Preload tylko latin Plex Sans + Big Shoulders: mniej bajtów przed
-// pierwszym renderem (Lighthouse na telefonie liczy je do LCP). Mono (etykiety) bez preloadu — nie jest elementem LCP.
+// i dociąga się, gdy na stronie pojawi się „ą”. Preload tylko latin: mniej bajtów przed pierwszym renderem
+// (Lighthouse na telefonie liczy je do LCP). Mono zostaje z preloadem — bez niego etykiety w hero podmieniały font
+// po pierwszym renderze i rósł Speed Index.
 // Bez kursywy Plex Sans (Turbopack ma z nią problem przy next/font).
 /*
  * Big Shoulders lokalnie: next/font/google nie zna jego metryk, więc nie budował dopasowanego fontu zastępczego,
@@ -30,7 +31,7 @@ const bigShoulders = localFont({
   variable: "--font-big-shoulders",
 });
 const sans = IBM_Plex_Sans({ subsets: ["latin"], variable: "--font-plex-sans" });
-const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], preload: false, variable: "--font-plex-mono" });
+const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-plex-mono" });
 
 // Meta tagi weryfikacyjne — zapasowo, gdy Search Console / Bing nie da się zweryfikować rekordem DNS.
 const googleVerification = process.env.NEXT_PUBLIC_GSC_VERIFICATION;
