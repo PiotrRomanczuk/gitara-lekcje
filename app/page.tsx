@@ -7,6 +7,7 @@ import { HowItWorks } from "@/components/home/HowItWorks";
 import { Location } from "@/components/home/Location";
 import { Pricing } from "@/components/home/Pricing";
 import { Reviews } from "@/components/home/Reviews";
+import { ReviewsCta } from "@/components/home/ReviewsCta";
 import { Transit } from "@/components/home/Transit";
 import { Header } from "@/components/layout/Header";
 import { RelatedArticles } from "@/components/article/RelatedArticles";
@@ -42,6 +43,7 @@ export default function HomePage() {
         </div>
         <About />
         <Reviews />
+        <ReviewsCta />
         <Location />
         <Transit />
         <section id="faq" data-reveal className="container-page section-gap flex flex-wrap gap-[clamp(24px,4vw,72px)]">
