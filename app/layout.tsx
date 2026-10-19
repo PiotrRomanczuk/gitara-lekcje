@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import localFont from "next/font/local";
+import { BookingPopup } from "@/components/booking/BookingPopup";
 import { Analytics } from "@/components/consent/Analytics";
 import { CloudflareBeacon } from "@/components/consent/CloudflareBeacon";
 import { CookieBanner } from "@/components/consent/CookieBanner";
@@ -72,6 +73,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         <Footer />
         <MobileCta />
+        <BookingPopup />
         <CookieBanner />
         <Analytics />
         <CloudflareBeacon />

@@ -26,7 +26,7 @@ export function Analytics() {
       const link = (e.target as Element | null)?.closest("a");
       const href = link?.getAttribute("href") ?? "";
       if (href.startsWith("tel:")) track("phone_click");
-      else if (href.endsWith("#rezerwacja")) track("cta_click", { label: link?.textContent?.trim() ?? "" });
+      else if (/#(rezerwacja|booking)$/.test(href)) track("cta_click", { label: link?.textContent?.trim() ?? "" });
     };
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);

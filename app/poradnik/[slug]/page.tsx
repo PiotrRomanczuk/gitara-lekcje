@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ArticleLayout } from "@/components/article/ArticleLayout";
 import { articleContent } from "@/components/article/registry";
 import { ARTICLES, articleList, articlePath, findArticleKey } from "@/lib/articles";
+import { articleLanguages, enTranslationOf } from "@/lib/en-articles";
 
 /** Tylko artykuły z rejestru — inne adresy pod /poradnik/ dają 404. */
 export const dynamicParams = false;
@@ -15,10 +16,14 @@ export async function generateMetadata({ params }: PageProps<"/poradnik/[slug]">
   const key = findArticleKey((await params).slug);
   if (!key) return {};
   const article = ARTICLES[key];
+  const translation = enTranslationOf(key);
   return {
     title: article.title,
     description: article.description,
-    alternates: { canonical: articlePath(article) },
+    alternates: {
+      canonical: articlePath(article),
+      ...(translation ? { languages: articleLanguages(translation) } : {}),
+    },
     openGraph: {
       type: "article",
       title: article.title,

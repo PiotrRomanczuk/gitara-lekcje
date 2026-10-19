@@ -7,6 +7,7 @@ import { HowItWorks } from "@/components/home/HowItWorks";
 import { Location } from "@/components/home/Location";
 import { Pricing } from "@/components/home/Pricing";
 import { Reviews } from "@/components/home/Reviews";
+import { ReviewsCta } from "@/components/home/ReviewsCta";
 import { Transit } from "@/components/home/Transit";
 import { Header } from "@/components/layout/Header";
 import { RelatedArticles } from "@/components/article/RelatedArticles";
@@ -15,11 +16,14 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { TabStrip } from "@/components/ui/TabStrip";
 import { homeFaq, riffs } from "@/lib/content";
+import { EN_PATH } from "@/lib/en";
 import { courseSchema, faqSchema, localBusinessSchema, organizationSchema } from "@/lib/schema";
 import { transitFaq } from "@/lib/transit";
 import { h2 } from "@/lib/ui";
 
-export const metadata: Metadata = { alternates: { canonical: "/" } };
+export const metadata: Metadata = {
+  alternates: { canonical: "/", languages: { pl: "/", en: EN_PATH, "x-default": "/" } },
+};
 
 export default function HomePage() {
   return (
@@ -39,6 +43,7 @@ export default function HomePage() {
         </div>
         <About />
         <Reviews />
+        <ReviewsCta />
         <Location />
         <Transit />
         <section id="faq" data-reveal className="container-page section-gap flex flex-wrap gap-[clamp(24px,4vw,72px)]">
