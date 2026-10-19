@@ -1,5 +1,7 @@
+import Link from "next/link";
 import { FaqList } from "@/components/ui/FaqList";
 import { SectionLabel } from "@/components/ui/SectionLabel";
+import { LOCATIONS_PATH, locationList, locationPath } from "@/lib/locations";
 import { eastStops, transitFaq, westStops, type TransitStop } from "@/lib/transit";
 import { h2, label } from "@/lib/ui";
 
@@ -38,6 +40,14 @@ export function Transit() {
         <StopList title="Ze wschodu: Targówek, Zacisze, Bródno" stops={eastStops} />
         <StopList title="Z zachodu: Praga, Śródmieście, Wola" stops={westStops} />
       </div>
+      <nav aria-label="Dojazd z dzielnic i okolic" className="flex flex-wrap items-center gap-x-5 gap-y-2 text-base">
+        <Link href={LOCATIONS_PATH} className="font-semibold">Dojazd z Twojej okolicy →</Link>
+        {locationList.map((location) => (
+          <Link key={location.slug} href={locationPath(location)} className="flex min-h-11 items-center">
+            {location.name}
+          </Link>
+        ))}
+      </nav>
       <div className="flex">
         <FaqList items={transitFaq} />
       </div>

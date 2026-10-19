@@ -124,14 +124,41 @@ export const ARTICLES = {
     readMinutes: 5,
     image: img("gitara-hobby-para", "Para po czterdziestce na kanapie, mężczyzna gra na gitarze"),
   },
+  comeback: {
+    slug: "powrot-do-gry-na-gitarze",
+    title: "Powrót do gry na gitarze po przerwie — jak wrócić po latach",
+    description:
+      "Wracasz do gitary po latach przerwy? Co zostaje w palcach, jak przygotować starą gitarę, plan na pierwsze dwa tygodnie i pułapki, przez które powrót się nie udaje.",
+    updated: "2026-10-14",
+    readMinutes: 5,
+    image: img("powrot-do-gitary", "Dorosły mężczyzna w swetrze gra na gitarze półakustycznej"),
+  },
+  firstChords: {
+    slug: "akordy-na-gitarze-bez-znajomosci-nut",
+    title: "Akordy na gitarze bez znajomości nut — jak czytać chwyty i od czego zacząć",
+    description:
+      "Czy do gitary potrzebne są nuty? Jak czytać diagram chwytu i tabulaturę, 5 pierwszych akordów (Em, Am, C, G, D) i plan na pierwszy tydzień nauki.",
+    updated: "2026-10-14",
+    readMinutes: 5,
+    image: img("akord-na-gitarze-akustycznej", "Dłoń układa akord na gryfie gitary akustycznej"),
+  },
+  fingerPain: {
+    slug: "bol-palcow-przy-nauce-gry-na-gitarze",
+    title: "Ból palców przy nauce gry na gitarze: ile trwa i co pomaga",
+    description:
+      "Bolą Cię opuszki palców od gitary? Ile trwa ból, zanim pojawią się zrogowacenia, co go łagodzi (struny, ustawienie gitary, technika) i kiedy ból to sygnał ostrzegawczy.",
+    updated: "2026-10-14",
+    readMinutes: 5,
+    image: img("palce-na-strunach", "Czarno-białe zbliżenie palców dociskających struny gitary elektrycznej"),
+  },
 } satisfies Record<string, ArticleMeta>;
 
 export type ArticleKey = keyof typeof ARTICLES;
 
 /** Kolejność na liście /poradnik i w „Czytaj dalej”: najpierw tematy najbliżej decyzji o lekcjach. */
 const order: ArticleKey[] = [
-  "firstGuitar", "adults", "duration", "prices", "selfStudy", "electric",
-  "practice", "chordF", "songs", "singing", "guitarOrPiano", "hobby",
+  "firstGuitar", "adults", "comeback", "duration", "prices", "selfStudy", "electric",
+  "firstChords", "practice", "chordF", "fingerPain", "songs", "singing", "guitarOrPiano", "hobby",
 ];
 
 export const articleList: ArticleMeta[] = order.map((key) => ARTICLES[key]);

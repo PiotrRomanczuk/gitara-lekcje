@@ -1,4 +1,5 @@
 import type { FaqItem } from "./content";
+import { servedAreas } from "./locations";
 import { site } from "./site";
 
 /** Uzupełnione profile (wizytówka Google, social media) — po nich Google łączy stronę z wizytówką w Mapach. */
@@ -56,7 +57,7 @@ export function localBusinessSchema() {
     ...(site.phoneHref ? { telephone: site.phoneHref.replace("tel:", "") } : {}),
     priceRange: `${site.prices.single} zł / ${site.prices.lessonMinutes} min`,
     availableLanguage: ["pl", "en"],
-    areaServed: [`${site.district}, ${site.city}`, "Praga", site.city],
+    areaServed: [`${site.district}, ${site.city}`, "Praga", site.city, ...servedAreas],
     address: {
       "@type": "PostalAddress",
       streetAddress: site.address.street,
