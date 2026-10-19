@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lighthouse 100 — raport testu</title>
+<style>
+  body { font: 16px/1.55 system-ui, sans-serif; max-width: 860px; margin: 32px auto; padding: 0 16px; color: #17322a; background: #f7f3ea; }
+  h1 { font-size: 28px; margin: 0 0 4px; } h2 { margin-top: 32px; font-size: 20px; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; }
+  th, td { border: 1px solid #cfc5b0; padding: 6px 8px; text-align: left; }
+  th { background: #efe9dc; } code { background: #efe9dc; padding: 1px 4px; }
+  .ok { color: #1f7a3d; font-weight: 600; } .meta { color: #536459; font-size: 14px; }
+</style>
+</head>
+<body>
+<h1>Lighthouse: poprawki wydajności i dostępności</h1>
+<p class="meta">Data: 2026-10-19 · gałąź <code>perf/lighthouse-100</code></p>
+
+<h2>Co zostało zrobione</h2>
+<ul>
+  <li><b>zod tylko na serwerze.</b> Formularz listy oczekujących brał <code>WHO_OPTIONS</code> z <code>lib/waitlist.ts</code>, który importuje zod — cała biblioteka (~90 KB) szła do przeglądarki. Opcje i typy są teraz w <code>lib/waitlist-types.ts</code> (bez zod), schemat zostaje w <code>lib/waitlist.ts</code>.</li>
+  <li><b>Mniej preloadów fontów:</b> 7 → 3 pliki (latin Plex Sans, Plex Mono 400/500, Big Shoulders). Polskie znaki (latin-ext) nadal są w CSS przez <code>unicode-range</code> i dociągają się same.</li>
+  <li><b>Beacon Cloudflare</b> ładuje się po <code>onload</code> (<code>lazyOnload</code>) — nie konkuruje z pierwszym renderem; metryki CWV dalej zbiera.</li>
+  <li><b>Kontrast:</b> <code>--color-tab</code> <code>#5e7068</code> → <code>#536459</code> (4,34:1 → 5,21:1 na <code>paper</code>, 4,53:1 na <code>paper-hover</code>).</li>
+  <li><b>Przycisk filmu</b> bez <code>aria-label</code> niezgodnego z widocznym tekstem — nazwą jest tekst okładki.</li>
+  <li><b>/lekcje-gitary:</b> grupy tras są <code>h2</code> (pod <code>h1</code>), na stronach dzielnic zostają <code>h3</code> pod sekcją <code>h2</code>.</li>
+</ul>
+
+<h2>Wyniki (Lighthouse 12, telefon, mediana)</h2>
+<table>
+  <tr><th>Strona</th><th>Przed (produkcja)</th><th>Po (preview)</th></tr>
+  <tr><td>/ — wydajność</td><td>94 (LCP 3,0 s)</td><td class="ok">98 (LCP 2,4 s)</td></tr>
+  <tr><td>/lekcje-gitary, /lekcje-gitary/targowek, /en</td><td>91</td><td class="ok">99</td></tr>
+  <tr><td>artykuł poradnika</td><td>—</td><td class="ok">98</td></tr>
+  <tr><td>Dostępność (wszystkie strony)</td><td>97–98</td><td class="ok">100</td></tr>
+  <tr><td>Dobre praktyki</td><td>100</td><td class="ok">100</td></tr>
+  <tr><td>Komputer — wydajność</td><td>99–100</td><td class="ok">99–100</td></tr>
+</table>
+<p class="meta">SEO na preview = 58–61 tylko dlatego, że Vercel blokuje indeksowanie preview (noindex + robots); na produkcji było 100. Faktyczny (obserwowany) LCP na stronie głównej to ~0,3 s; 2,4 s to symulacja wolnego telefonu, która dolicza cały JS frameworka (React + Next ~120 KB) — dalszego zejścia nie da się uzyskać bez rezygnacji z hydracji.</p>
+
+<h2>Jak przetestować ręcznie</h2>
+<ol>
+  <li>Po deployu: Chrome → DevTools → Lighthouse → Mobile → wszystkie kategorie dla <code>https://gitarawarszawa.pl/</code> i <code>/lekcje-gitary</code>. Oczekiwane: dostępność 100, dobre praktyki 100, SEO 100, wydajność 97–99. Pierwszy pomiar po deployu bywa niższy (zimny cache) — zmierz 2–3 razy.</li>
+  <li>DevTools → Network → filtr JS na stronie głównej: brak chunka ~90 KB z tekstami <code>invalid_type</code>/<code>too_small</code> (zod).</li>
+  <li>Lista oczekujących (jeśli widoczna): wyślij pusty formularz → błędy pól jak wcześniej (walidacja na serwerze).</li>
+  <li>Polskie znaki w treści i etykietach (ą, ę, ł, ż) wyświetlają się fontem strony, bez „skaczącego” tekstu.</li>
+  <li>Tabulatura (pasek z nutami) i komórki tabeli w promo są minimalnie ciemniejsze — czytelne na tle.</li>
+  <li>Czytnik ekranu / Accessibility tree: przycisk filmu ma nazwę „Zobacz lekcje w 30 sekund FILM · BEZ DŹWIĘKU”.</li>
+  <li>Cloudflare Web Analytics: następnego dnia wizyty i CWV dalej spływają.</li>
+</ol>
+</body>
+</html>
