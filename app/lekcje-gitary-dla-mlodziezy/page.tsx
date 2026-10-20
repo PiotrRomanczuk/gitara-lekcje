@@ -13,7 +13,7 @@ import { site, YOUTH_PATH } from "@/lib/site";
 import { h2 } from "@/lib/ui";
 
 export const metadata: Metadata = {
-  title: `Nauka gry na gitarze dla młodzieży — ${site.district}, ${site.city}`,
+  title: `Nauka gitary dla młodzieży — ${site.district}`,
   description: `Lekcje gitary dla nastolatków od ${site.minAge} lat ${site.districtLocative}. ${site.prices.single} zł za 60 minut, notatka po każdej lekcji, bez stresu i presji.`,
   alternates: { canonical: YOUTH_PATH },
 };

@@ -61,7 +61,8 @@ export function PriceArticleBody({ toc }: { toc: TocEntry[] }) {
         Średnie stawki w Warszawie podawane przez Superprof i BUKI mieszczą się zwykle w przedziale 60–95 zł za
         godzinę; na BUKI ponad 60% uczniów wybiera lekcje za ok. 90 zł. Lekcje gitary basowej są zwykle nieco droższe.
         Mój pełny cennik z pakietem miesięcznym i warunkami gwarancji znajdziesz{" "}
-        <Link href="/#cennik" className="underline">na stronie głównej</Link>.
+        <Link href="/#cennik" className="underline">na stronie głównej</Link>. Więcej o zajęciach
+        znajdziesz w opisie: <Link href="/" className="underline">lekcje gitary dla dorosłych na Pradze-Północ</Link>.
       </p>
       <h2 id={toc[1].id} className={articleH2}>{toc[1].title}</h2>
       <ul className={prose.ul}>
