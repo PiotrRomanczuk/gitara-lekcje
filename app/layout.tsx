@@ -39,7 +39,7 @@ const bingVerification = process.env.NEXT_PUBLIC_BING_VERIFICATION;
 
 /** Frazy z GSC (2026-10-12): „nauka gry na gitarze praga północ”, „lekcje gitary praga północ” — obie w tytule. */
 const homeTitle = `Nauka gry na gitarze ${site.district} — lekcje gitary dla dorosłych`;
-const homeDescription = `Lekcje gitary ${site.districtLocative} (${site.address.street}, ${site.address.transit}). Indywidualna nauka gry na gitarze dla dorosłych od zera: ${site.prices.single} zł / ${site.prices.lessonMinutes} min, pierwsze piosenki w 3 miesiące z gwarancją.`;
+const homeDescription = `Lekcje gitary dla dorosłych, ${site.city} ${site.district}, metro Szwedzka. Nauka od zera 1:1, ${site.prices.single} zł / ${site.prices.lessonMinutes} min, pierwsze piosenki w 3 miesiące.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

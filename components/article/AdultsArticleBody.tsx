@@ -74,7 +74,9 @@ export function AdultsArticleBody({ toc }: { toc: TocEntry[] }) {
         <Link href={articlePath(ARTICLES.duration)} className="underline">ile trwa nauka gry na gitarze</Link>, a
         ceny lekcji w Warszawie porównuję w{" "}
         <Link href={articlePath(ARTICLES.prices)} className="underline">artykule o cenach</Link>. U mnie lekcja
-        trwa pełną godzinę ({site.prices.single} zł), {site.districtLocative}.
+        trwa pełną godzinę ({site.prices.single} zł), {site.districtLocative}. Szczegóły
+        znajdziesz na stronie{" "}
+        <Link href="/" className="underline">lekcje gitary dla dorosłych na Pradze-Północ</Link>.
       </p>
       <ArticleEndCta />
     </article>

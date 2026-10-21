@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEO auto 2026-10-20 — raport testu</title>
+<style>
+  body { font: 16px/1.55 system-ui, sans-serif; max-width: 860px; margin: 32px auto; padding: 0 16px; color: #17322a; background: #f7f3ea; }
+  h1 { font-size: 28px; margin: 0 0 4px; } h2 { margin-top: 32px; font-size: 20px; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; }
+  th, td { border: 1px solid #cfc5b0; padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { background: #efe9dc; } code { background: #efe9dc; padding: 1px 4px; }
+  .meta { color: #536459; font-size: 14px; }
+</style>
+</head>
+<body>
+<h1>SEO auto: trzy małe zmiany (hipotezy #8, #2, #7)</h1>
+<p class="meta">Data: 2026-10-20 · gałąź <code>seo/auto-2026-10-20</code></p>
+
+<h2>Linia na hipotezę</h2>
+<table>
+<tr><th>hipoteza</th><th>pliki</th><th>fraza</th><th>sygnał w GSC</th><th>kiedy sprawdzić</th></tr>
+<tr><td>#8 linki z poradnika do /</td><td><code>components/article/AdultsArticleBody.tsx</code>, <code>components/article/PriceArticleBody.tsx</code></td><td>lekcje gitary / nauka gry na gitarze praga-północ</td><td>pozycja fraz <code>/lekcje gitary.*praga|nauka gry na gitarze.*praga/</code> na stronie <code>/</code> (dziś poz. 7,1 i 9,4)</td><td>ok. 3.11 (14 dni); przy ~10 wyświetleniach tylko wstępny sygnał</td></tr>
+<tr><td>#2 description strony głównej</td><td><code>app/layout.tsx</code> (<code>homeDescription</code>, używany też w OpenGraph)</td><td>lekcje gitary dla dorosłych Warszawa Praga-Północ metro Szwedzka</td><td>CTR fraz <code>/lekcje gitary.*(praga|warszawa)/</code> dla <code>/</code></td><td>ok. 3.11; CTR mierzalny dopiero, gdy pojawią się kliknięcia (dziś 0). Uwaga: zmiana na <code>/</code> w oknie pomiarowym PR #1 (dojazd M2), efekty się nakładają</td></tr>
+<tr><td>#7 title młodzieży</td><td><code>app/lekcje-gitary-dla-mlodziezy/page.tsx</code></td><td>nauka gitary dla młodzieży praga-północ</td><td>pozycja i CTR fraz <code>/m[łl]odzie[żz]|nastolat/</code> dla <code>/lekcje-gitary-dla-mlodziezy</code> (dziś ok. 13 wyświetleń)</td><td>ok. 3.11</td></tr>
+</table>
+
+<h2>Co zmieniono</h2>
+<ul>
+  <li><b>#8:</b> w obu artykułach zdanie z linkiem do <code>/</code>, anchor „lekcje gitary dla dorosłych na Pradze-Północ”. Strona <code>/</code> bez zmian.</li>
+  <li><b>#2:</b> description <code>/</code>: „Lekcje gitary dla dorosłych, Warszawa Praga-Północ, metro Szwedzka. Nauka od zera 1:1, 120 zł / 60 min, pierwsze piosenki w 3 miesiące.” (ok. 140 znaków, wcześniej 191; cena z <code>site.prices</code>, bez zmiany wartości).</li>
+  <li><b>#7:</b> title „Nauka gitary dla młodzieży — Praga-Północ”; szablon dokleja „ | Piotr Romańczuk”, razem ok. 59 znaków (wcześniej 77).</li>
+</ul>
+
+<h2>Jak sprawdzić ręcznie</h2>
+<ol>
+  <li><code>npm run dev</code>, otwórz <code>/poradnik/nauka-gry-na-gitarze-dla-doroslych</code> i <code>/poradnik/ile-kosztuja-lekcje-gitary</code>: na dole tekstu jest link „lekcje gitary dla dorosłych na Pradze-Północ” prowadzący do <code>/</code>.</li>
+  <li>W źródle <code>/</code>: <code>&lt;meta name="description"&gt;</code> zaczyna się od „Lekcje gitary dla dorosłych, Warszawa Praga-Północ, metro Szwedzka”.</li>
+  <li>W źródle <code>/lekcje-gitary-dla-mlodziezy</code>: <code>&lt;title&gt;Nauka gitary dla młodzieży — Praga-Północ | Piotr Romańczuk&lt;/title&gt;</code>.</li>
+  <li>Po wdrożeniu: Inspekcja adresu URL w GSC dla <code>/</code> i strony młodzieży → „Poproś o zindeksowanie”.</li>
+</ol>
+</body>
+</html>
