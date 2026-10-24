@@ -2,11 +2,17 @@
 
 import { getCalApi } from "@calcom/embed-react";
 import { track } from "./analytics";
+import { calAttributionParams, getAttribution } from "./attribution";
 
 /** Osobne przestrzenie nazw: kalendarz w treści strony i okno (modal) otwierane z przycisków „Umów”. */
 export const CAL_INLINE = "gitara-lekcja";
 export const CAL_POPUP = "gitara-lekcja-popup";
-export const calConfig = { layout: "month_view", theme: "light" } as const;
+const calConfig = { layout: "month_view", theme: "light" } as const;
+
+/** Konfiguracja kalendarza + źródło wizyty (UTM, gclid, pierwsza podstrona) jako parametry rezerwacji. */
+export function bookingConfig(): Record<string, string> {
+  return { ...calConfig, ...calAttributionParams(getAttribution()) };
+}
 
 /** Kolory z tokenów w app/globals.css — Cal.com renderuje się w iframe, więc klasy Tailwind tam nie docierają. */
 const calLightVars = {

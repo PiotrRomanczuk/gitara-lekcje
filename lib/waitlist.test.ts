@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseWaitlist, submittedValues } from "./waitlist";
+import { parseSource, parseWaitlist, submittedValues } from "./waitlist";
 
 const form = (fields: Record<string, string>) => {
   const data = new FormData();
@@ -50,5 +50,22 @@ describe("submittedValues", () => {
 
   it("treats a missing checkbox as unchecked", () => {
     expect(submittedValues(form({ name: "Ania" })).rodo).toBe(false);
+  });
+});
+
+describe("parseSource", () => {
+  const withSource = (source: string) => form({ ...valid, source });
+
+  it("keeps only known attribution keys from the hidden field", () => {
+    expect(parseSource(withSource('{"gclid":"abc","landing":"/lekcje-gitary/zabki","x":"y"}'))).toEqual({
+      gclid: "abc",
+      landing: "/lekcje-gitary/zabki",
+    });
+  });
+
+  it("returns an empty source for missing or broken JSON", () => {
+    expect(parseSource(form(valid))).toEqual({});
+    expect(parseSource(withSource("{nope"))).toEqual({});
+    expect(parseSource(withSource("null"))).toEqual({});
   });
 });

@@ -40,8 +40,15 @@ export default function PrivacyPage() {
             zgody (art. 6 ust. 1 lit. a RODO), do czasu jej wycofania.
           </li>
           <li>
-            <strong>Statystyki</strong> (Google Analytics 4) i <strong>mapa Google</strong> — tylko po kliknięciu
-            „Akceptuję” w banerze cookies.
+            <strong>Statystyki</strong> (Google Analytics 4), <strong>pomiar skuteczności reklam</strong> (Google Ads:
+            czy wejście z reklamy zakończyło się rezerwacją lub zapisem, bez personalizacji reklam) i{" "}
+            <strong>mapa Google</strong> — tylko po kliknięciu „Akceptuję” w banerze cookies.
+          </li>
+          <li>
+            <strong>Źródło wizyty</strong>: skąd trafiłeś na stronę (np. wyszukiwarka, reklama, wizytówka Google —
+            parametry UTM i identyfikator kliknięcia reklamy) i pierwsza odwiedzona podstrona. Zapisywane w pamięci
+            przeglądarki tylko na czas wizyty i dołączane do rezerwacji lub zapisu na listę oczekujących, które sam
+            wysyłasz — żebym wiedział, które kanały i dzielnice działają (art. 6 ust. 1 lit. f RODO).
           </li>
           <li>
             <strong>Statystyki bez cookies</strong> (Cloudflare Web Analytics): liczba odwiedzin, odwiedzane podstrony,
@@ -52,12 +59,12 @@ export default function PrivacyPage() {
         </ul>
         <h2 className={h2}>Pliki cookies</h2>
         <p>
-          Bez Twojej zgody strona nie zapisuje cookies analitycznych ani nie ładuje mapy Google. Wybór zapisuje się w
+          Bez Twojej zgody strona nie zapisuje cookies analitycznych ani reklamowych i nie ładuje mapy Google. Wybór zapisuje się w
           pamięci przeglądarki (localStorage). Zmienisz go w każdej chwili przez „Ustawienia cookies” w stopce.
         </p>
         <h2 className={h2}>Odbiorcy danych</h2>
         <p>
-          Cal.com (kalendarz rezerwacji), Google (Analytics, Mapy), Cloudflare (statystyki bez cookies), Vercel
+          Cal.com (kalendarz rezerwacji), Google (Analytics, Ads, Mapy), Cloudflare (statystyki bez cookies), Vercel
           (hosting strony).
         </p>
         <h2 className={h2}>Twoje prawa</h2>

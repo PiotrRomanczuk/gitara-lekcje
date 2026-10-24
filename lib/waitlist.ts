@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+import { sanitizeAttribution, type Attribution } from "./attribution";
 import { WHO_OPTIONS, type WaitlistField, type WaitlistValues } from "./waitlist-types";
 
 export { WHO_OPTIONS } from "./waitlist-types";
@@ -21,6 +22,16 @@ export const waitlistSchema = z.object({
 });
 
 export type WaitlistEntry = z.infer<typeof waitlistSchema>;
+
+/** Ukryte pole `source` (JSON z lib/attribution) — błędne albo podrobione daje po prostu puste źródło. */
+export function parseSource(formData: FormData): Attribution {
+  try {
+    const parsed: unknown = JSON.parse(String(formData.get("source") ?? "{}"));
+    return parsed && typeof parsed === "object" ? sanitizeAttribution(parsed as Record<string, unknown>) : {};
+  } catch {
+    return {};
+  }
+}
 export function submittedValues(formData: FormData): WaitlistValues {
   const text = (key: string) => String(formData.get(key) ?? "");
   return { name: text("name"), contact: text("contact"), when: text("when"), rodo: formData.get("rodo") === "on" };

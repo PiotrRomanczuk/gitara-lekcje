@@ -3,6 +3,7 @@ import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import localFont from "next/font/local";
 import { BookingPopup } from "@/components/booking/BookingPopup";
 import { Analytics } from "@/components/consent/Analytics";
+import { AttributionCapture } from "@/components/consent/AttributionCapture";
 import { CloudflareBeacon } from "@/components/consent/CloudflareBeacon";
 import { CookieBanner } from "@/components/consent/CookieBanner";
 import { Footer } from "@/components/layout/Footer";
@@ -80,6 +81,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <BookingPopup />
         <CookieBanner />
         <Analytics />
+        <AttributionCapture />
         <CloudflareBeacon />
         <Reveal />
       </body>

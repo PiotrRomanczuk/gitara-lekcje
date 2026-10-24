@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useActionState, useEffect, useState } from "react";
 import { joinWaitlist } from "@/app/actions/waitlist";
 import { track } from "@/lib/analytics";
+import { getAttribution } from "@/lib/attribution";
 import { site } from "@/lib/site";
 import { btn } from "@/lib/ui";
 import { WHO_OPTIONS, type WaitlistState } from "@/lib/waitlist-types";
@@ -17,6 +18,12 @@ export function WaitlistForm() {
   const [who, setWho] = useState("");
   const errors = state.status === "invalid" ? state.errors : {};
   const values = state.status === "invalid" || state.status === "failed" ? state.values : undefined;
+
+  // Źródło wizyty (lib/attribution) dokładane przy wysyłce — sessionStorage jest tylko w przeglądarce.
+  const submit = (formData: FormData) => {
+    formData.set("source", JSON.stringify(getAttribution()));
+    action(formData);
+  };
 
   useEffect(() => {
     if (state.status === "sent") track("waitlist_signup");
@@ -35,7 +42,7 @@ export function WaitlistForm() {
   }
 
   return (
-    <form action={action} noValidate className="flex flex-col gap-[18px]">
+    <form action={submit} noValidate className="flex flex-col gap-[18px]">
       <label className={fieldLabel}>
         Imię
         <input name="name" defaultValue={values?.name} autoComplete="given-name" aria-invalid={Boolean(errors.name)}
