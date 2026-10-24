@@ -40,9 +40,11 @@ export default function PrivacyPage() {
             zgody (art. 6 ust. 1 lit. a RODO), do czasu jej wycofania.
           </li>
           <li>
-            <strong>Statystyki</strong> (Google Analytics 4), <strong>pomiar skuteczności reklam</strong> (Google Ads:
-            czy wejście z reklamy zakończyło się rezerwacją lub zapisem, bez personalizacji reklam) i{" "}
-            <strong>mapa Google</strong> — tylko po kliknięciu „Akceptuję” w banerze cookies.
+            <strong>Statystyki</strong> (Google Analytics 4), <strong>nagrania sesji i mapy kliknięć</strong>{" "}
+            (Microsoft Clarity: przewijanie, kliknięcia i ruch myszy, bez treści wpisywanej w pola formularzy),{" "}
+            <strong>pomiar skuteczności reklam</strong> (Google Ads: czy wejście z reklamy zakończyło się rezerwacją lub
+            zapisem, bez personalizacji reklam) i <strong>mapa Google</strong> — tylko po kliknięciu „Akceptuję” w
+            banerze cookies.
           </li>
           <li>
             <strong>Źródło wizyty</strong>: skąd trafiłeś na stronę (np. wyszukiwarka, reklama, wizytówka Google —
@@ -64,7 +66,8 @@ export default function PrivacyPage() {
         </p>
         <h2 className={h2}>Odbiorcy danych</h2>
         <p>
-          Cal.com (kalendarz rezerwacji), Google (Analytics, Ads, Mapy), Cloudflare (statystyki bez cookies), Vercel
+          Cal.com (kalendarz rezerwacji), Google (Analytics, Ads, Mapy), Microsoft (Clarity), Cloudflare (statystyki
+          bez cookies), Vercel
           (hosting strony).
         </p>
         <h2 className={h2}>Twoje prawa</h2>
