@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { track } from "@/lib/analytics";
-import { CAL_POPUP, calConfig, initCal } from "@/lib/cal";
+import { bookingConfig, CAL_POPUP, initCal } from "@/lib/cal";
 import { site } from "@/lib/site";
 
 /** Linki do kalendarza na stronie (PL i EN) — każdy przycisk „Umów” w serwisie. */
@@ -40,7 +40,7 @@ export function BookingPopup() {
       initCal(CAL_POPUP).then((cal) => {
         isOpened = true;
         window.clearTimeout(fallback);
-        cal("modal", { calLink: site.calLink, config: calConfig });
+        cal("modal", { calLink: site.calLink, config: bookingConfig() });
       });
     };
     document.addEventListener("pointerover", onHover);

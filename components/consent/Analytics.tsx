@@ -2,22 +2,29 @@
 
 import Script from "next/script";
 import { useEffect } from "react";
+import { ADS_ID, isAdsEnabled } from "@/lib/ads";
 import { track } from "@/lib/analytics";
 import { useConsent } from "@/lib/consent";
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
+/** gtag.js ładuje się z identyfikatorem GA4, a gdy go nie ma — z identyfikatorem Google Ads. */
+const TAG_ID = GA_ID ?? (isAdsEnabled ? ADS_ID : undefined);
+/** Pomiar reklam (ad_storage, ad_user_data) tylko gdy jest konto Ads; personalizacja reklam zawsze wyłączona. */
+const grantedAds = isAdsEnabled ? ",ad_storage:'granted',ad_user_data:'granted'" : "";
+const configs = [GA_ID, isAdsEnabled ? ADS_ID : undefined].filter(Boolean).map((id) => `gtag('config','${id}');`).join("");
 
 /**
- * GA4 ładuje się dopiero po zgodzie (Consent Mode v2: wszystko „denied”, a analityka
- * przełączana na „granted”). Kliknięcia w rezerwację i telefon liczone jednym nasłuchem.
+ * GA4 i tag Google Ads ładują się dopiero po zgodzie (Consent Mode v2: wszystko „denied”, a analityka
+ * i pomiar reklam przełączane na „granted”). Kliknięcia w rezerwację i telefon liczone jednym nasłuchem.
  */
 export function Analytics() {
   const consent = useConsent();
-  const isEnabled = Boolean(GA_ID) && consent === "granted";
+  const isEnabled = Boolean(TAG_ID) && consent === "granted";
 
   useEffect(() => {
     // Wycofanie zgody w trakcie wizyty: gtag zostaje w pamięci, ale przestaje zapisywać cookies.
-    if (consent === "denied") window.gtag?.("consent", "update", { analytics_storage: "denied" });
+    if (consent !== "denied") return;
+    window.gtag?.("consent", "update", { analytics_storage: "denied", ad_storage: "denied", ad_user_data: "denied" });
   }, [consent]);
 
   useEffect(() => {
@@ -38,10 +45,10 @@ export function Analytics() {
       <Script id="ga-consent" strategy="afterInteractive">
         {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.gtag=gtag;
 gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});
-gtag('consent','update',{analytics_storage:'granted'});
-gtag('js',new Date());gtag('config','${GA_ID}');`}
+gtag('consent','update',{analytics_storage:'granted'${grantedAds}});
+gtag('js',new Date());${configs}`}
       </Script>
-      <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
+      <Script src={`https://www.googletagmanager.com/gtag/js?id=${TAG_ID}`} strategy="afterInteractive" />
     </>
   );
 }
