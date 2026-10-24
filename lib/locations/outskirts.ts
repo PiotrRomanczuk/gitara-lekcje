@@ -3,7 +3,11 @@ import { m2Minutes } from "./metro";
 import type { LocationMeta } from "./types";
 
 const price = `${site.prices.single} zł / ${site.prices.lessonMinutes} min`;
-const UPDATED = "2026-10-15";
+/**
+ * Tytuły i H1 zaczynają się od „Nauka gry na gitarze”: Keyword Planner 2026-10-24 pokazał popyt 10–100/mies.
+ * na „nauka gry na gitarze {dzielnica}”, a prawie zero na „lekcje gitary {dzielnica}”.
+ */
+const UPDATED = "2026-10-24";
 const fromWilenski = m2Minutes("Dworzec Wileński");
 
 /** Dalsze dzielnice prawego brzegu i miejscowości za granicą Warszawy. */
@@ -13,9 +17,9 @@ export const outskirtLocations = {
     group: "prawy-brzeg",
     name: "Wawer, Rembertów, Wesoła",
     served: ["Wawer", "Rembertów", "Wesoła"],
-    title: "Lekcje gitary Wawer, Rembertów, Wesoła",
+    title: "Nauka gry na gitarze Wawer, Wesoła, Rembertów",
     description: `Nauka gry na gitarze dla Wawra, Rembertowa i Wesołej: pociągiem do Warszawy Wschodniej, tramwajem do Dworca Wileńskiego i jedna stacja M2. ${price}.`,
-    h1: "Lekcje gitary dla Wawra, Rembertowa i Wesołej",
+    h1: "Nauka gry na gitarze dla Wawra, Wesołej i Rembertowa",
     lead: "To najdalsze dzielnice prawego brzegu, więc dojazd zajmie więcej niż z Targówka. Najprościej jechać pociągiem do Warszawy Wschodniej, a dalej przez Dworzec Wileński na Szwedzką.",
     areas: ["Anin", "Międzylesie", "Radość", "Falenica", "Marysin Wawerski", "Rembertów", "Wesoła", "Stara Miłosna"],
     route: [
@@ -42,9 +46,9 @@ export const outskirtLocations = {
     group: "okolice",
     name: "Marki",
     served: ["Marki"],
-    title: "Lekcje gitary Marki — dojazd metrem M2",
+    title: "Nauka gry na gitarze Marki — dojazd metrem M2",
     description: `Nauka gry na gitarze dla mieszkańców Marek: autobusem na Targówek, potem kilka minut metrem M2 do Szwedzkiej. Lekcje dla dorosłych od zera, ${price}.`,
-    h1: "Lekcje gitary dla Marek",
+    h1: "Nauka gry na gitarze dla Marek",
     lead: "Marki graniczą z Targówkiem, więc do metra M2 masz bliżej niż do centrum. Autobusem dojedziesz do jednej ze stacji na Targówku, a dalej kilka minut metrem do Szwedzkiej.",
     areas: ["Marki", "Pustelnik", "Struga"],
     route: [
@@ -74,9 +78,9 @@ export const outskirtLocations = {
     group: "okolice",
     name: "Ząbki",
     served: ["Ząbki"],
-    title: "Lekcje gitary Ząbki — pociąg i metro M2",
+    title: "Nauka gry na gitarze Ząbki — pociąg i metro M2",
     description: `Nauka gry na gitarze dla Ząbek: pociągiem KM do Warszawy Wileńskiej, potem jedna stacja metra M2 do Szwedzkiej. Lekcje dla dorosłych, ${price}.`,
-    h1: "Lekcje gitary dla Ząbek",
+    h1: "Nauka gry na gitarze dla Ząbek",
     lead: "Z Ząbek jest wygodnie: pociągi Kolei Mazowieckich ze stacji Ząbki dojeżdżają do Warszawy Wileńskiej, a ta jest przy stacji metra Dworzec Wileński. Stamtąd jedna stacja M2 do Szwedzkiej.",
     areas: ["Ząbki", "Drewnica"],
     route: [
@@ -100,9 +104,9 @@ export const outskirtLocations = {
     group: "okolice",
     name: "Zielonka, Kobyłka, Wołomin",
     served: ["Zielonka", "Kobyłka", "Wołomin"],
-    title: "Lekcje gitary Zielonka, Kobyłka, Wołomin",
+    title: "Nauka gry na gitarze Kobyłka, Wołomin, Zielonka",
     description: `Nauka gry na gitarze dla Zielonki, Kobyłki i Wołomina: pociągiem KM do Warszawy Wileńskiej, potem jedna stacja metra M2 do Szwedzkiej. ${price}.`,
-    h1: "Lekcje gitary dla Zielonki, Kobyłki i Wołomina",
+    h1: "Nauka gry na gitarze dla Kobyłki, Wołomina i Zielonki",
     lead: "Zielonka, Kobyłka i Wołomin leżą na tej samej linii kolejowej co Ząbki. Pociągiem dojeżdżasz do Warszawy Wileńskiej, a stamtąd jedna stacja metra M2 do Szwedzkiej.",
     areas: ["Zielonka", "Kobyłka", "Wołomin"],
     route: [

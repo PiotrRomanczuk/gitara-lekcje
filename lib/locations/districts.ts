@@ -3,7 +3,11 @@ import { m2Minutes } from "./metro";
 import type { LocationMeta } from "./types";
 
 const price = `${site.prices.single} zł / ${site.prices.lessonMinutes} min`;
-const UPDATED = "2026-10-15";
+/**
+ * Tytuły i H1 zaczynają się od „Nauka gry na gitarze”: Keyword Planner 2026-10-24 pokazał popyt 10–100/mies.
+ * na „nauka gry na gitarze {dzielnica}”, a prawie zero na „lekcje gitary {dzielnica}”.
+ */
+const UPDATED = "2026-10-24";
 
 /** Dzielnice prawego brzegu Wisły (Praga-Północ ma stronę główną). */
 export const districtLocations = {
@@ -12,9 +16,9 @@ export const districtLocations = {
     group: "prawy-brzeg",
     name: "Targówek, Bródno, Zacisze",
     served: ["Targówek", "Bródno"],
-    title: "Lekcje gitary Targówek i Bródno — metro M2",
+    title: "Nauka gry na gitarze Targówek, Bródno — metro M2",
     description: `Nauka gry na gitarze z Targówka, Bródna i Zacisza: metrem M2 do Szwedzkiej w ${m2Minutes("Targówek Mieszkaniowy")}–${m2Minutes("Bródno")} min, bez przesiadek. ${price}, lekcje od 18:30.`,
-    h1: "Lekcje gitary dla Targówka, Bródna i Zacisza",
+    h1: "Nauka gry na gitarze dla Targówka, Bródna i Zacisza",
     lead: "Uczę przy stacji Szwedzka, czyli na tej samej linii M2, którą jeździsz z Targówka do centrum. Z każdej stacji na Targówku dojeżdżasz bez przesiadki, więc lekcja po pracy nie wymaga planowania.",
     areas: ["Targówek Mieszkaniowy", "Bródno", "Zacisze", "Elsnerów", "Targówek Fabryczny", "Utrata"],
     route: [
@@ -48,9 +52,9 @@ export const districtLocations = {
     group: "prawy-brzeg",
     name: "Białołęka",
     served: ["Białołęka"],
-    title: "Lekcje gitary Białołęka, Tarchomin — dojazd M2",
+    title: "Nauka gry na gitarze Białołęka, Tarchomin — M2",
     description: `Nauka gry na gitarze dla mieszkańców Białołęki: autobusem do metra Bródno, potem ok. ${m2Minutes("Bródno")} min M2 do Szwedzkiej. Lekcje dla dorosłych, ${price}.`,
-    h1: "Lekcje gitary dla Białołęki — Tarchomin, Nowodwory, Żerań",
+    h1: "Nauka gry na gitarze dla Białołęki — Tarchomin, Nowodwory, Żerań",
     lead: `Na Białołęce nie ma metra, ale do linii M2 jest blisko: najbliższe stacje to Bródno i Kondratowicza. Stamtąd do Szwedzkiej jedziesz ${m2Minutes("Kondratowicza")}–${m2Minutes("Bródno")} minut bez przesiadki.`,
     areas: ["Tarchomin", "Nowodwory", "Żerań", "Choszczówka", "Białołęka Dworska", "Henryków", "Grodzisk"],
     route: [
@@ -81,9 +85,9 @@ export const districtLocations = {
     group: "prawy-brzeg",
     name: "Praga-Południe",
     served: ["Praga-Południe"],
-    title: "Lekcje gitary Praga-Południe, Saska Kępa — M2",
+    title: "Nauka gry na gitarze Praga-Południe — metro M2",
     description: `Nauka gry na gitarze z Grochowa, Saskiej Kępy i Gocławia: ze Stadionu Narodowego ok. ${m2Minutes("Stadion Narodowy")} min metrem M2 do Szwedzkiej. Lekcje dla dorosłych, ${price}.`,
-    h1: "Lekcje gitary dla Pragi-Południe — Grochów, Saska Kępa, Gocław",
+    h1: "Nauka gry na gitarze dla Pragi-Południe — Grochów, Saska Kępa, Gocław",
     lead: `Z Pragi-Południe najbliżej do stacji Stadion Narodowy i Dworzec Wileński. Stadion Narodowy to dwie stacje M2 od Szwedzkiej (ok. ${m2Minutes("Stadion Narodowy")} min).`,
     areas: ["Kamionek", "Saska Kępa", "Grochów", "Gocław", "Witolin", "Przyczółek Grochowski"],
     route: [

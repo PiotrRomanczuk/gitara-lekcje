@@ -10,7 +10,7 @@ import { breadcrumbSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: { absolute: "Dojazd na lekcje gitary — dzielnice, okolice, metro" },
+  title: { absolute: "Nauka gry na gitarze — dojazd z dzielnic, okolic i metra" },
   description: `Jak dojechać na lekcje gitary przy metrze Szwedzka: z Targówka, Białołęki, Pragi-Południe, Marek, Ząbek, Zielonki i z każdej stacji M1 i M2.`,
   alternates: { canonical: LOCATIONS_PATH },
 };

@@ -36,6 +36,13 @@ describe("strony dojazdowe", () => {
     }
   });
 
+  it("tytuł i H1 zaczynają się od frazy z popytem w Keyword Plannerze (2026-10-24)", () => {
+    for (const location of locationList) {
+      expect(location.title, location.slug).toMatch(/^Nauka gry na gitarze /);
+      expect(location.h1, location.slug).toMatch(/^Nauka gry na gitarze /);
+    }
+  });
+
   it("każda strona ma własną trasę i FAQ, a pytania nie powtarzają się między stronami", () => {
     const questions = locationList.flatMap((location) => location.faq.map((item) => item.q));
     expect(new Set(questions).size).toBe(questions.length);
