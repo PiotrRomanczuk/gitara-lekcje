@@ -3,7 +3,11 @@ import { m1Minutes, m2Minutes, TRANSFER_MINUTES } from "./metro";
 import type { LocationMeta } from "./types";
 
 const price = `${site.prices.single} zł / ${site.prices.lessonMinutes} min`;
-const UPDATED = "2026-10-15";
+/**
+ * Tytuły i H1 zaczynają się od „Nauka gry na gitarze”: Keyword Planner 2026-10-24 pokazał popyt 10–100/mies.
+ * na „nauka gry na gitarze {dzielnica}”, a prawie zero na „lekcje gitary {dzielnica}”.
+ */
+const UPDATED = "2026-10-24";
 
 /** Linie metra: pełna tabela czasów z każdej stacji zamiast osobnej strony na stację. */
 export const lineLocations = {
@@ -12,9 +16,9 @@ export const lineLocations = {
     group: "metro",
     name: "Linia metra M2",
     served: [],
-    title: "Lekcje gitary przy metrze M2 — dojazd z każdej stacji",
+    title: "Nauka gry na gitarze przy M2 — Wola, Bemowo, centrum",
     description: `Nauka gry na gitarze przy stacji Szwedzka: z całej linii M2, od Bemowa po Bródno, bez przesiadki. Czas dojazdu z każdej stacji, ${price}.`,
-    h1: "Lekcje gitary przy linii M2 — dojazd z każdej stacji",
+    h1: "Nauka gry na gitarze przy linii M2 — dojazd z każdej stacji",
     lead: "Uczę przy stacji Szwedzka, więc z całej linii M2 dojeżdżasz bez przesiadki: z Woli, Śródmieścia, Powiśla, Pragi i Targówka. Poniżej orientacyjny czas jazdy z każdej stacji.",
     areas: ["Bemowo", "Wola", "Śródmieście", "Powiśle", "Praga-Południe", "Praga-Północ", "Targówek"],
     route: [
@@ -39,9 +43,9 @@ export const lineLocations = {
     group: "metro",
     name: "Linia metra M1",
     served: [],
-    title: "Lekcje gitary z linii M1 — przesiadka Świętokrzyska",
+    title: "Nauka gry na gitarze Mokotów, Ursynów, Żoliborz — M1",
     description: `Nauka gry na gitarze dla Ursynowa, Mokotowa, Żoliborza i Bielan: M1 do Świętokrzyskiej, przesiadka na M2 do Szwedzkiej. Czas z każdej stacji, ${price}.`,
-    h1: "Lekcje gitary dla linii M1 — jedna przesiadka na Świętokrzyskiej",
+    h1: "Nauka gry na gitarze dla linii M1 — przez Świętokrzyską",
     lead: `Z M1 jedziesz do Świętokrzyskiej, przesiadasz się na M2 w stronę Bródna i po pięciu stacjach wysiadasz na Szwedzkiej. Na przesiadkę doliczam ok. ${TRANSFER_MINUTES} min.`,
     areas: ["Ursynów", "Mokotów", "Śródmieście", "Muranów", "Żoliborz", "Bielany"],
     route: [
