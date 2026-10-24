@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
+import { track } from "@/lib/analytics";
 
 const loading = () => <p className="m-0 p-6 font-mono text-sm text-ink-muted">Ładuję kalendarz…</p>;
 const CalEmbed = dynamic(() => import("./CalEmbed"), { ssr: false, loading });
@@ -24,6 +25,22 @@ export function BookingCalendar() {
         observer.disconnect();
       },
       { rootMargin: "800px 0px" },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  // Górny krok lejka (lib/cal-funnel): kalendarz faktycznie na ekranie, a nie tylko załadowany.
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        track("calendar_view", { placement: "inline" });
+        observer.disconnect();
+      },
+      { threshold: 0.5 },
     );
     observer.observe(el);
     return () => observer.disconnect();

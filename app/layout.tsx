@@ -4,6 +4,7 @@ import localFont from "next/font/local";
 import { BookingPopup } from "@/components/booking/BookingPopup";
 import { Analytics } from "@/components/consent/Analytics";
 import { AttributionCapture } from "@/components/consent/AttributionCapture";
+import { Clarity } from "@/components/consent/Clarity";
 import { CloudflareBeacon } from "@/components/consent/CloudflareBeacon";
 import { CookieBanner } from "@/components/consent/CookieBanner";
 import { Footer } from "@/components/layout/Footer";
@@ -81,6 +82,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <BookingPopup />
         <CookieBanner />
         <Analytics />
+        <Clarity />
         <AttributionCapture />
         <CloudflareBeacon />
         <Reveal />

@@ -29,7 +29,7 @@ export function CookieBanner() {
       className="fixed right-3 bottom-[88px] left-3 z-70 flex flex-col gap-3.5 border-2 border-ink bg-paper-raised p-5 text-ink shadow-card desk:right-auto desk:bottom-6 desk:left-6 desk:w-[400px]"
     >
       <p className="m-0 text-sm leading-[1.55]">
-        Używam plików cookies do statystyk, pomiaru skuteczności reklam Google i wyświetlenia mapy. Możesz je zaakceptować lub odrzucić — strona
+        Używam plików cookies do statystyk (w tym nagrań sesji bez treści formularzy), pomiaru skuteczności reklam Google i wyświetlenia mapy. Możesz je zaakceptować lub odrzucić — strona
         działa w obu przypadkach.
       </p>
       <div className="grid grid-cols-2 gap-2.5">

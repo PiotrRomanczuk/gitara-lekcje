@@ -11,8 +11,18 @@ declare global {
   }
 }
 
-/** Nazwy zdarzeń, które w GA4 oznaczysz jako konwersje (Admin → Zdarzenia kluczowe). */
-export type TrackedEvent = "booking_success" | "cta_click" | "phone_click" | "waitlist_signup";
+/**
+ * booking_success, waitlist_signup, phone_click oznaczysz w GA4 jako zdarzenia kluczowe (Admin → Zdarzenia kluczowe).
+ * calendar_* to kroki lejka kalendarza (lib/cal-funnel) — do eksploracji „Lejek”, nie konwersje.
+ */
+export type TrackedEvent =
+  | "booking_success"
+  | "cta_click"
+  | "phone_click"
+  | "waitlist_signup"
+  | "calendar_view"
+  | "calendar_interact"
+  | "calendar_close";
 
 /**
  * Bez zgody gtag nie jest załadowany, więc wywołanie jest po prostu pomijane.

@@ -3,6 +3,7 @@
 import { getCalApi } from "@calcom/embed-react";
 import { track } from "./analytics";
 import { calAttributionParams, getAttribution } from "./attribution";
+import { trackCalFunnel } from "./cal-funnel";
 
 /** Osobne przestrzenie nazw: kalendarz w treści strony i okno (modal) otwierane z przycisków „Umów”. */
 export const CAL_INLINE = "gitara-lekcja";
@@ -38,7 +39,7 @@ const calLightVars = {
 type CalApi = Awaited<ReturnType<typeof getCalApi>>;
 const ready = new Map<string, Promise<CalApi>>();
 
-/** Jedna konfiguracja na przestrzeń nazw: wygląd + zdarzenie booking_success (bez podwójnego liczenia). */
+/** Jedna konfiguracja na przestrzeń nazw: wygląd + booking_success i lejek kalendarza (bez podwójnego liczenia). */
 export function initCal(namespace: string): Promise<CalApi> {
   const existing = ready.get(namespace);
   if (existing) return existing;
@@ -46,6 +47,7 @@ export function initCal(namespace: string): Promise<CalApi> {
     // Te same zmienne dla „dark”: jeśli profil Cal.com wymusi ciemny motyw, kalendarz i tak zostaje w kolorach strony.
     cal("ui", { theme: "light", cssVarsPerTheme: { light: calLightVars, dark: calLightVars }, hideEventTypeDetails: false });
     cal("on", { action: "bookingSuccessfulV2", callback: () => track("booking_success") });
+    trackCalFunnel(cal, namespace === CAL_POPUP ? "popup" : "inline");
     return cal;
   });
   ready.set(namespace, api);
