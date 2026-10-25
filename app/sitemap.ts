@@ -14,7 +14,7 @@ const PAGE_UPDATED = {
   home: "2026-10-15",
   youth: "2026-10-02",
   terms: "2026-10-12",
-  privacy: "2026-10-03",
+  privacy: "2026-10-24",
   en: "2026-10-15",
 } as const;
 
