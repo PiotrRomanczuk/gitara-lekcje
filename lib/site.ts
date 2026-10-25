@@ -66,4 +66,7 @@ export const nav = [
   { href: "/poradnik", label: "Poradnik" },
 ] as const;
 
+/** Domyślny obrazek podglądu (Open Graph) — strony bez własnego zdjęcia. */
+export const OG_IMAGE = { url: "/images/gitara-hero.jpg", width: 960, height: 640 };
+
 export const BOOKING_HREF = "/#rezerwacja";

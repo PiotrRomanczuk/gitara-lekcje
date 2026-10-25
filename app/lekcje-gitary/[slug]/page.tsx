@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { LocationPage } from "@/components/location/LocationPage";
 import { findLocation, locationList, locationPath } from "@/lib/locations";
+import { OG_IMAGE } from "@/lib/site";
 
 /** Tylko lokalizacje z rejestru — inne adresy pod /lekcje-gitary/ dają 404. */
 export const dynamicParams = false;
@@ -18,7 +19,7 @@ export async function generateMetadata({ params }: PageProps<"/lekcje-gitary/[sl
     title: { absolute: location.title },
     description: location.description,
     alternates: { canonical: locationPath(location) },
-    openGraph: { title: location.title, description: location.description, url: locationPath(location) },
+    openGraph: { title: location.title, description: location.description, url: locationPath(location), images: [OG_IMAGE] },
   };
 }
 
