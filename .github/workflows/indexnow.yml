@@ -1,0 +1,29 @@
+# Po udanym wdrożeniu produkcji w Vercel zgłasza świeże podstrony do IndexNow (Bing, Yandex, Seznam…).
+# Ręcznie (Actions → IndexNow → Run workflow) można zgłosić wszystkie adresy z sitemapy.
+name: IndexNow
+
+on:
+  deployment_status:
+  workflow_dispatch:
+    inputs:
+      all:
+        description: "Zgłoś wszystkie adresy z sitemapy, nie tylko świeże"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/indexnow.mjs ${{ inputs.all && '--all' || '' }}

@@ -1,0 +1,26 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IndexNow po wdrożeniu</title>
+<style>body{font:16px/1.55 system-ui,sans-serif;max-width:820px;margin:0 auto;padding:24px 16px;color:#17322a;background:#f7f3ea}h2{border-bottom:2px solid #17322a;padding-bottom:4px;margin-top:28px}code,pre{background:#e2daca;padding:1px 5px}pre{padding:10px;overflow-x:auto}.meta{color:#5b6b63}</style></head><body>
+<h1>IndexNow po wdrożeniu produkcji</h1>
+<p class="meta">2026-10-25 · gałąź <code>feat/indexnow</code></p>
+<h2>Co zostało zrobione</h2>
+<ul>
+<li><b>Klucz IndexNow</b> w <code>public/42beadd176a716b8a706d6018de76988.txt</code> — publiczny z założenia (tak działa protokół; potwierdza, że zgłoszenie pochodzi od właściciela domeny).</li>
+<li><b>GitHub Action</b> <code>.github/workflows/indexnow.yml</code>: po każdym udanym wdrożeniu <i>produkcji</i> w Vercel czyta <code>sitemap.xml</code> i zgłasza do <code>api.indexnow.org</code> adresy z <code>lastmod</code> z ostatnich 3 dni. Bing (a przez niego wyszukiwarka ChatGPT), Yandex, Seznam dowiadują się o zmianie w minutach zamiast dni. Google IndexNow nie obsługuje — tam dalej sitemap + GSC.</li>
+<li>Ręcznie: Actions → IndexNow → Run workflow, opcja „all” zgłasza wszystkie adresy.</li>
+<li><code>lastmod</code> polityki prywatności poprawiony na 2026-10-24 (zmiana z PR #12).</li>
+</ul>
+<h2>Weryfikacja przed commitem</h2>
+<ul><li>lint, typecheck, 70 testów (nowe: <code>scripts/indexnow.test.ts</code>), build.</li>
+<li>Lokalny build: <code>/42beadd176a716b8a706d6018de76988.txt</code> → 200 <code>text/plain</code>, treść = klucz.</li>
+<li>Wybór adresów na żywej sitemapie (25.10): 10 stron <code>/lekcje-gitary/*</code> z nowymi tytułami z 24.10.</li></ul>
+<h2>Jak przetestować ręcznie (po merge)</h2>
+<ol>
+<li><code>curl -s https://gitarawarszawa.pl/42beadd176a716b8a706d6018de76988.txt</code> → klucz.</li>
+<li>GitHub → Actions → „IndexNow”: przebieg po wdrożeniu, w logu <code>[indexnow] HTTP 200</code> (albo 202 przy pierwszym użyciu klucza) i lista adresów. 403 = Bing nie odczytał klucza.</li>
+<li>Bing Webmaster → IndexNow (po ~1 dniu): zgłoszone adresy na liście.</li>
+<li>Kolejny deploy bez zmian treści → w logu „brak zmian w ostatnich 3 dniach”, nic nie wysłane.</li>
+</ol>
+<h2>Pamiętaj</h2>
+<p>Zmieniając treść strony, podbij datę w <code>app/sitemap.ts</code> (strony statyczne) albo <code>updated</code> w rejestrze artykułów/lokalizacji — od tej daty zależy i <code>lastmod</code> dla Google, i zgłoszenie IndexNow.</p>
+</body></html>
