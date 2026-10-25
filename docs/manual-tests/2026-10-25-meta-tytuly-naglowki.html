@@ -1,0 +1,32 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Metatagi i tytuły</title>
+<style>body{font:15px/1.5 system-ui,sans-serif;max-width:1000px;margin:0 auto;padding:24px 16px;color:#17322a;background:#f7f3ea}h2{border-bottom:2px solid #17322a;padding-bottom:4px;margin-top:28px}code{background:#e2daca;padding:1px 4px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #cfc5b0;padding:5px 7px;text-align:left;vertical-align:top}.wrap{overflow-x:auto}</style></head><body>
+<h1>Metatagi, tytuły i nagłówki</h1><p>2026-10-25 · gałąź <code>fix/meta-tytuly-naglowki</code> (na <code>feat/bez-mlodziezy</code>, PR #14) · z audytu produkcji 25.10.</p>
+<h2>Co zostało zrobione</h2><ul>
+<li><b>Podglądy przy udostępnianiu</b>: layout nie wymusza już <code>twitter:title/description/image</code> strony głównej — X/Slack/Discord dostają tytuł i zdjęcie danej podstrony. Strony dzielnic i <code>/en</code> mają <code>og:image</code> (wspólny <code>OG_IMAGE</code> w <code>lib/site.ts</code>).</li>
+<li><b>Tytuły w Google ≤ 60 znaków</b>: nowe pole <code>seoTitle</code> w rejestrze artykułów (bez dopisku „| Piotr Romańczuk”); H1 bez zmian. „Akordy bez nut” celuje teraz we frazę <i>chwyty gitarowe dla początkujących</i> (100–1 tys./mies. w Keyword Plannerze).</li>
+<li><b>Opisy ≤ 155 znaków</b>: 8 artykułów, Marki, metro M1.</li>
+<li><b>Nagłówki</b>: <code>X-Content-Type-Options: nosniff</code>, <code>Referrer-Policy: strict-origin-when-cross-origin</code>.</li>
+<li>Test <code>lib/articles.test.ts</code> pilnuje długości tytułów i opisów każdego artykułu.</li>
+<li>Pominięte: <code>alt=""</code> na kartach /poradnik — obrazek jest w linku obok tytułu, pusty alt jest tu poprawny (bez podwójnego czytania).</li></ul>
+<h2>Tytuły i opisy: przed → po</h2><div class="wrap"><table><tr><th>Artykuł</th><th>&lt;title&gt; przed</th><th>&lt;title&gt; po</th><th>Opis (znaki)</th></tr>
+<tr><td><code>ile-trwa-nauka-gry-na-gitarze</code></td><td>Ile trwa nauka gry na gitarze? Realny plan krok po kroku | Piotr Romańczuk <b>(74)</b></td><td>Ile trwa nauka gry na gitarze? Plan krok po kroku <b>(49)</b></td><td>149 → 149</td></tr>
+<tr><td><code>nauka-gry-na-gitarze-dla-doroslych</code></td><td>Nauka gry na gitarze dla dorosłych — czy po 30, 40 i 50 warto zaczynać? | Piotr Romańczuk <b>(89)</b></td><td>Nauka gry na gitarze dla dorosłych: po 30, 40 i 50 <b>(50)</b></td><td>136 → 136</td></tr>
+<tr><td><code>jaka-gitara-na-poczatek</code></td><td>Jaka gitara na początek dla dorosłego? Akustyczna, klasyczna czy elektryczna | Piotr Romańczuk <b>(94)</b></td><td>Jaka gitara na początek? Akustyczna, klasyczna, elektryk <b>(56)</b></td><td>160 → 140</td></tr>
+<tr><td><code>nauka-gry-na-gitarze-elektrycznej</code></td><td>Nauka gry na gitarze elektrycznej od zera — poradnik dla dorosłych | Piotr Romańczuk <b>(84)</b></td><td>Nauka gry na gitarze elektrycznej od zera — dla dorosłych <b>(57)</b></td><td>164 → 140</td></tr>
+<tr><td><code>latwe-piosenki-na-gitare</code></td><td>Łatwe piosenki na gitarę dla początkujących dorosłych | Piotr Romańczuk <b>(71)</b></td><td>Łatwe piosenki na gitarę dla początkujących dorosłych <b>(53)</b></td><td>146 → 146</td></tr>
+<tr><td><code>chwyt-f-na-gitarze</code></td><td>Chwyt F na gitarze: dlaczego nie wychodzi i co grać zamiast | Piotr Romańczuk <b>(77)</b></td><td>Chwyt F na gitarze: dlaczego nie wychodzi i co grać zamiast <b>(59)</b></td><td>149 → 149</td></tr>
+<tr><td><code>ile-cwiczyc-na-gitarze</code></td><td>Ile ćwiczyć na gitarze dziennie, gdy pracujesz na etacie? | Piotr Romańczuk <b>(75)</b></td><td>Ile ćwiczyć na gitarze dziennie, gdy pracujesz na etacie? <b>(57)</b></td><td>140 → 140</td></tr>
+<tr><td><code>nauka-gry-na-gitarze-samemu-czy-z-nauczycielem</code></td><td>Nauka gitary samemu czy z nauczycielem? YouTube i aplikacje kontra lekcje | Piotr Romańczuk <b>(91)</b></td><td>Nauka gry na gitarze samemu czy z nauczycielem? <b>(47)</b></td><td>166 → 139</td></tr>
+<tr><td><code>jak-grac-i-spiewac-jednoczesnie</code></td><td>Jak grać na gitarze i śpiewać jednocześnie? 6 kroków, które działają | Piotr Romańczuk <b>(86)</b></td><td>Jak grać na gitarze i śpiewać jednocześnie? 6 kroków <b>(52)</b></td><td>159 → 140</td></tr>
+<tr><td><code>gitara-czy-pianino</code></td><td>Gitara czy pianino? Co łatwiejsze dla dorosłego — uczciwe porównanie | Piotr Romańczuk <b>(86)</b></td><td>Gitara czy pianino? Co łatwiejsze dla dorosłego <b>(47)</b></td><td>176 → 144</td></tr>
+<tr><td><code>gitara-jako-hobby</code></td><td>Gitara jako hobby po 30 i 40 — dlaczego warto? | Piotr Romańczuk <b>(64)</b></td><td>Gitara jako hobby po 30 i 40 — dlaczego warto? <b>(46)</b></td><td>164 → 140</td></tr>
+<tr><td><code>powrot-do-gry-na-gitarze</code></td><td>Powrót do gry na gitarze po przerwie — jak wrócić po latach | Piotr Romańczuk <b>(77)</b></td><td>Powrót do gry na gitarze po przerwie — jak wrócić po latach <b>(59)</b></td><td>163 → 146</td></tr>
+<tr><td><code>akordy-na-gitarze-bez-znajomosci-nut</code></td><td>Akordy na gitarze bez znajomości nut — jak czytać chwyty i od czego zacząć | Piotr Romańczuk <b>(92)</b></td><td>Chwyty gitarowe dla początkujących bez znajomości nut <b>(53)</b></td><td>145 → 145</td></tr>
+<tr><td><code>bol-palcow-przy-nauce-gry-na-gitarze</code></td><td>Ból palców przy nauce gry na gitarze: ile trwa i co pomaga | Piotr Romańczuk <b>(76)</b></td><td>Ból palców przy nauce gry na gitarze: ile trwa i co pomaga <b>(58)</b></td><td>168 → 147</td></tr>
+</table></div>
+<h2>Weryfikacja</h2><ul><li>lint, typecheck, 96 testów, build.</li><li>Lokalny build: <code>/lekcje-gitary/marki</code> → <code>twitter:title</code> = „Nauka gry na gitarze Marki — dojazd metrem M2”, jest <code>og:image</code>; artykuł o chwycie F → własne zdjęcie w <code>twitter:image</code>; nagłówki obecne.</li></ul>
+<h2>Jak przetestować po wdrożeniu</h2><ol>
+<li><code>curl -s https://gitarawarszawa.pl/lekcje-gitary/targowek | grep twitter:title</code> → tytuł Targówka, nie strony głównej.</li>
+<li>Wklej link artykułu w Slacku/Discordzie lub w podglądzie X (Post composer) → tytuł i zdjęcie artykułu.</li>
+<li>GSC za 1–2 tyg.: tytuły w wynikach nieucięte; CTR artykułów vs poprzednie 28 dni.</li>
+<li><code>curl -sI https://gitarawarszawa.pl/ | grep -i -E "nosniff|referrer-policy"</code>.</li></ol></body></html>

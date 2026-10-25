@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArticleLayout } from "@/components/article/ArticleLayout";
 import { articleContent } from "@/components/article/registry";
-import { ARTICLES, articleList, articlePath, findArticleKey } from "@/lib/articles";
+import { ARTICLES, articleList, articlePath, findArticleKey, type ArticleMeta } from "@/lib/articles";
 import { articleLanguages, enTranslationOf } from "@/lib/en-articles";
 
 /** Tylko artykuły z rejestru — inne adresy pod /poradnik/ dają 404. */
@@ -15,10 +15,10 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/poradnik/[slug]">): Promise<Metadata> {
   const key = findArticleKey((await params).slug);
   if (!key) return {};
-  const article = ARTICLES[key];
+  const article: ArticleMeta = ARTICLES[key];
   const translation = enTranslationOf(key);
   return {
-    title: article.title,
+    title: article.seoTitle ? { absolute: article.seoTitle } : article.title,
     description: article.description,
     alternates: {
       canonical: articlePath(article),

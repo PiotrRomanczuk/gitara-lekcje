@@ -44,7 +44,7 @@ export const lineLocations = {
     name: "Linia metra M1",
     served: [],
     title: "Nauka gry na gitarze Mokotów, Ursynów, Żoliborz — M1",
-    description: `Nauka gry na gitarze dla Ursynowa, Mokotowa, Żoliborza i Bielan: M1 do Świętokrzyskiej, przesiadka na M2 do Szwedzkiej. Czas z każdej stacji, ${price}.`,
+    description: `Nauka gry na gitarze dla Ursynowa, Mokotowa, Żoliborza i Bielan: M1 do Świętokrzyskiej, przesiadka na M2 do Szwedzkiej. Czasy przejazdu, ${price}.`,
     h1: "Nauka gry na gitarze dla linii M1 — przez Świętokrzyską",
     lead: `Z M1 jedziesz do Świętokrzyskiej, przesiadasz się na M2 w stronę Bródna i po pięciu stacjach wysiadasz na Szwedzkiej. Na przesiadkę doliczam ok. ${TRANSFER_MINUTES} min.`,
     areas: ["Ursynów", "Mokotów", "Śródmieście", "Muranów", "Żoliborz", "Bielany"],

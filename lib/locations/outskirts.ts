@@ -47,7 +47,7 @@ export const outskirtLocations = {
     name: "Marki",
     served: ["Marki"],
     title: "Nauka gry na gitarze Marki — dojazd metrem M2",
-    description: `Nauka gry na gitarze dla mieszkańców Marek: autobusem na Targówek, potem kilka minut metrem M2 do Szwedzkiej. Lekcje dla dorosłych od zera, ${price}.`,
+    description: `Nauka gry na gitarze dla mieszkańców Marek: autobusem na Targówek, potem kilka minut metrem M2 do Szwedzkiej. Dla dorosłych od zera, ${price}.`,
     h1: "Nauka gry na gitarze dla Marek",
     lead: "Marki graniczą z Targówkiem, więc do metra M2 masz bliżej niż do centrum. Autobusem dojedziesz do jednej ze stacji na Targówku, a dalej kilka minut metrem do Szwedzkiej.",
     areas: ["Marki", "Pustelnik", "Struga"],
