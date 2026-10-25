@@ -7,12 +7,12 @@ const form = (fields: Record<string, string>) => {
   return data;
 };
 
-const valid = { name: "Ania", contact: "600 100 200", who: "Dziecko", when: "wtorki po 17", rodo: "on" };
+const valid = { name: "Ania", contact: "600 100 200", who: "Ja", when: "wtorki po 17", rodo: "on" };
 
 describe("parseWaitlist", () => {
   it("accepts a phone number with spaces", () => {
     const result = parseWaitlist(form(valid));
-    expect(result.entry).toMatchObject({ name: "Ania", contact: "600 100 200", who: "Dziecko" });
+    expect(result.entry).toMatchObject({ name: "Ania", contact: "600 100 200", who: "Ja" });
   });
 
   it("accepts an e-mail and treats an empty 'who' as not chosen", () => {

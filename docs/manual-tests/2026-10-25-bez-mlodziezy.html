@@ -1,0 +1,14 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tylko dorośli</title>
+<style>body{font:16px/1.55 system-ui,sans-serif;max-width:820px;margin:0 auto;padding:24px 16px;color:#17322a;background:#f7f3ea}h2{border-bottom:2px solid #17322a;padding-bottom:4px;margin-top:28px}code{background:#e2daca;padding:1px 5px}</style></head><body>
+<h1>Tylko dorośli — usunięty wątek młodzieżowy</h1><p>2026-10-25 · gałąź <code>feat/bez-mlodziezy</code> · decyzja Piotra: przyjmuje tylko dorosłych.</p>
+<h2>Co zostało zrobione</h2><ul>
+<li>Usunięta strona <code>/lekcje-gitary-dla-mlodziezy</code> i komponenty <code>components/youth/</code>; adres robi <b>308 → /</b> (ruch z Google nie trafia na 404).</li>
+<li>Bez linku „Lekcje dla młodzieży” w stopce, bez wpisu w sitemapie (33 adresy), bez FAQ dla rodziców i opinii o uczeniu dzieci.</li>
+<li>Dane strukturalne (Course): „dla dorosłych” zamiast „dla młodzieży i dorosłych”.</li>
+<li>Lista oczekujących: „Dla kogo?” → <i>Ja</i> / <i>Ktoś inny (dorosły)</i> (bez „Dziecko”).</li>
+<li><b>Bez zmian: regulamin</b> (§ Uczniowie niepełnoletni, „od 13 roku życia”) — zmiana regulaminu wymaga decyzji i 7-dniowego uprzedzenia uczniów z pakietem (§10).</li></ul>
+<h2>Weryfikacja</h2><ul><li>lint, typecheck, 66 testów, build.</li><li>Lokalny build: <code>/lekcje-gitary-dla-mlodziezy</code> → 308 <code>/</code>; sitemap 33 <code>&lt;loc&gt;</code>; strona główna bez „młodzież”.</li></ul>
+<h2>Jak przetestować po wdrożeniu</h2><ol>
+<li><code>curl -sI https://gitarawarszawa.pl/lekcje-gitary-dla-mlodziezy</code> → <code>308</code>, <code>location: /</code>.</li>
+<li>Stopka: w kolumnie „Informacje” nie ma linku dla młodzieży.</li>
+<li>GSC → Strony: za kilka tygodni adres przejdzie do „Strona z przekierowaniem” — to oczekiwane.</li></ol></body></html>

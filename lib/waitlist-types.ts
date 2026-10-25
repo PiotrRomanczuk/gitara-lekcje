@@ -1,5 +1,5 @@
 // Bez zod: ten plik importuje formularz w przeglądarce, a schemat (lib/waitlist.ts) zostaje tylko na serwerze.
-export const WHO_OPTIONS = ["Dziecko", "Ja (dorosły)", "Ktoś inny"] as const;
+export const WHO_OPTIONS = ["Ja", "Ktoś inny (dorosły)"] as const;
 
 export type WaitlistField = "name" | "contact" | "rodo";
 

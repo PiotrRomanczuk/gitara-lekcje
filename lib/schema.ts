@@ -48,7 +48,7 @@ export function localBusinessSchema() {
     "@type": "LocalBusiness",
     "@id": `${site.url}/#business`,
     name: BUSINESS_NAME,
-    description: `Indywidualne, stacjonarne lekcje gry na gitarze dla młodzieży i dorosłych ${site.districtLocative} (${site.address.street}), ${site.city}.`,
+    description: `Indywidualne, stacjonarne lekcje gry na gitarze dla dorosłych ${site.districtLocative} (${site.address.street}), ${site.city}.`,
     url: site.url,
     logo: LOGO_URL,
     image: `${site.url}/images/piotr-romanczuk-gitara.jpg`,

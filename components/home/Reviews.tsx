@@ -6,8 +6,6 @@ import { PlayIcon, VideoFacade } from "@/components/ui/VideoFacade";
 
 /** Nagrania uczniów pokazujemy dopiero, gdy choć jedno ma link do wideo. */
 const hasClips = studentClips.some((clip) => clip.videoUrl);
-/** Strona główna mówi do dorosłych — opinie o uczeniu młodzieży zostają poza nią. */
-const adultReviews = reviews.filter((review) => !review.isYouth);
 
 export function Reviews() {
   return (
@@ -26,7 +24,7 @@ export function Reviews() {
         )}
       </div>
       <div data-reveal-stagger className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-6">
-        {adultReviews.map((review) => (
+        {reviews.map((review) => (
           <figure key={review.name} className="motion-lift m-0 flex flex-col gap-3.5 border-2 border-ink bg-paper-raised p-6">
             <span aria-label="5 na 5 gwiazdek" className="text-xl tracking-[2px] text-accent">★★★★★</span>
             <blockquote className="m-0 text-[17px] leading-relaxed">„{review.text}”</blockquote>

@@ -67,4 +67,3 @@ export const nav = [
 ] as const;
 
 export const BOOKING_HREF = "/#rezerwacja";
-export const YOUTH_PATH = "/lekcje-gitary-dla-mlodziezy";
