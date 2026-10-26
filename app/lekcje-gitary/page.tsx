@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { LessonsOverview } from "@/components/location/LessonsOverview";
 import { LocationLinks } from "@/components/location/LocationLinks";
 import { Header } from "@/components/layout/Header";
 import { CtaBand } from "@/components/ui/CtaBand";
@@ -35,6 +36,7 @@ export default function LocationsIndexPage() {
               jedziesz, a pokażę trasę, orientacyjny czas i odpowiem na pytania o dojazd.
             </p>
           </div>
+          <LessonsOverview />
           <LocationLinks headingLevel="h2" />
         </section>
         <CtaBand />
