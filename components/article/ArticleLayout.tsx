@@ -5,6 +5,7 @@ import { Photo } from "@/components/ui/Photo";
 import { articlePath, type ArticleMeta } from "@/lib/articles";
 import { articleSchema, breadcrumbSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
+import { ArticleLocations } from "./ArticleLocations";
 import { ArticleToc, type TocEntry } from "./ArticleParts";
 import { RelatedArticles } from "./RelatedArticles";
 
@@ -59,6 +60,7 @@ export function ArticleLayout({ article, toc, children }: Props) {
           <div className="min-w-0 max-w-[700px] desk:flex-[1_1_560px]">
             {children}
             <RelatedArticles currentSlug={article.slug} />
+            <ArticleLocations />
           </div>
           <ArticleToc entries={toc} />
         </div>

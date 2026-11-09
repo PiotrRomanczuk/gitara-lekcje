@@ -5,6 +5,7 @@ import { FaqList } from "@/components/ui/FaqList";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { LOCATIONS_PATH, locationPath, type LocationMeta } from "@/lib/locations";
+import { locationServiceSchema } from "@/lib/locations/schema";
 import { breadcrumbSchema, faqSchema } from "@/lib/schema";
 import { BOOKING_HREF, site } from "@/lib/site";
 import { btn, h2, label } from "@/lib/ui";
@@ -30,6 +31,7 @@ export function LocationPage({ location }: { location: LocationMeta }) {
         ])}
       />
       <JsonLd data={faqSchema(location.faq)} />
+      <JsonLd data={locationServiceSchema(location, locationPath(location))} />
       <Header />
       <main>
         <section className="container-page flex flex-col gap-[22px] pt-[clamp(24px,4vw,48px)] pb-[clamp(32px,5vw,64px)]">

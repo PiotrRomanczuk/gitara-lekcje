@@ -11,7 +11,7 @@ import { site } from "@/lib/site";
  * Po zmianie treści strony statycznej zaktualizuj datę tutaj; artykuły biorą `updated` z rejestru.
  */
 const PAGE_UPDATED = {
-  home: "2026-10-15",
+  home: "2026-10-25",
   terms: "2026-10-12",
   privacy: "2026-10-24",
   en: "2026-10-15",

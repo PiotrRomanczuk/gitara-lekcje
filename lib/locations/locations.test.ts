@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { localBusinessSchema } from "../schema";
 import { findLocation, locationList, servedAreas } from ".";
+import { locationServiceSchema } from "./schema";
 import { m1Minutes, m1Stations, m2Minutes, m2Stations } from "./metro";
 
 describe("czasy metra", () => {
@@ -63,5 +64,21 @@ describe("strony dojazdowe", () => {
       expect(servedAreas).toContain(area);
       expect(areaServed).toContain(area);
     }
+  });
+
+  it("usługa na stronie dojazdowej wskazuje firmę ze strony głównej i ma cenę", () => {
+    const targowek = findLocation("targowek");
+    if (!targowek) throw new Error("brak strony targowek");
+    const service = locationServiceSchema(targowek, "/lekcje-gitary/targowek");
+    expect(service.provider).toEqual({ "@id": localBusinessSchema()["@id"] });
+    expect(service.url).toBe("https://gitarawarszawa.pl/lekcje-gitary/targowek");
+    expect(service.areaServed).toContain("Targówek");
+    expect(service.offers.priceCurrency).toBe("PLN");
+  });
+
+  it("linie metra nie deklarują areaServed (nie obsługują konkretnej dzielnicy)", () => {
+    const metro = locationList.find((location) => location.served.length === 0);
+    if (!metro) throw new Error("brak strony linii metra");
+    expect(locationServiceSchema(metro, "/x")).not.toHaveProperty("areaServed");
   });
 });

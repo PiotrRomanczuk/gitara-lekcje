@@ -7,7 +7,7 @@ const price = `${site.prices.single} zł / ${site.prices.lessonMinutes} min`;
  * Tytuły i H1 zaczynają się od „Nauka gry na gitarze”: Keyword Planner 2026-10-24 pokazał popyt 10–100/mies.
  * na „nauka gry na gitarze {dzielnica}”, a prawie zero na „lekcje gitary {dzielnica}”.
  */
-const UPDATED = "2026-10-24";
+const UPDATED = "2026-11-09";
 
 /** Dzielnice prawego brzegu Wisły (Praga-Północ ma stronę główną). */
 export const districtLocations = {
