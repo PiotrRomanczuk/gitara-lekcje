@@ -14,3 +14,9 @@ describe("article metadata length", () => {
     expect(article.description.length).toBeLessThanOrEqual(155);
   });
 });
+
+describe("article image", () => {
+  it.each(articleList.map((a) => [a.slug, a] as const))("%s: image has non-empty alt text", (_, article) => {
+    expect(article.image.alt.trim().length).toBeGreaterThan(0);
+  });
+});
