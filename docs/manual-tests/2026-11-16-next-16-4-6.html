@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><title>Next 16.4.6</title></head>
+<body>
+<h1>Podbicie next 16.4.6 i zod 4.6.6</h1>
+<p><em>2026-11-16</em></p>
+<h2>Co podbito</h2>
+<ul><li>next 16.3.8 → 16.4.6 (poprawka DoS przez server actions, GHSA-p3m5-59mp-jv5r, dotyczy <code>joinWaitlist</code>)</li>
+<li>eslint-config-next 16.3.8 → 16.4.6</li><li>zod ^4.6.5 → ^4.6.6</li></ul>
+<h2>Wynik</h2>
+<p><code>npm audit</code> po <code>npm audit fix</code>: found 0 vulnerabilities. Lint, typecheck, test i build przechodzą bez zmian w kodzie.</p>
+<h2>Jak sprawdzić ręcznie</h2>
+<ol><li><code>npm run build &amp;&amp; npm start</code></li>
+<li><code>/</code> — strona ładuje się, osadzony kalendarz Cal.com działa.</li>
+<li><code>/poradnik</code> i dowolny artykuł — treść, obrazy i linki do dzielnic.</li>
+<li>Formularz zapisu (lista oczekujących) — widoczny tylko przy <code>site.isScheduleFull: true</code>; wysłanie wywołuje <code>joinWaitlist</code> (bez <code>WAITLIST_WEBHOOK_URL</code> kończy się komunikatem o błędzie, jak dotąd).</li></ol>
+</body></html>
