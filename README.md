@@ -11,6 +11,8 @@ Next.js 16 (App Router, statyczne strony) · Tailwind v4 (tokeny w `app/globals.
 
 Statystyki, monitoring i comiesięczny przegląd: `docs/2026-10-03-monitoring-i-statystyki.md`. Linki UTM i kody QR: `docs/promocja/`.
 
+Blueprint (strony, przepływy, integracje, luki GL-n): `docs/BLUEPRINT.md`.
+
 ## Uruchomienie
 
 ```bash
