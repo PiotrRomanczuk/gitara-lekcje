@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { ARTICLES, articlePath } from "@/lib/articles";
 import { reviews } from "@/lib/content";
+import type { FaqItem } from "@/lib/content";
 import { site } from "@/lib/site";
+import { ArticleFaq } from "./ArticleFaq";
 import { ArticleEndCta, InlineBookingCta, articleH2, prose, type TocEntry } from "./ArticleParts";
 
 /** Prawdziwa opinia dorosłego ucznia, który bał się, że „nie da rady”. */
@@ -14,6 +16,22 @@ export const adultsToc: TocEntry[] = [
   { id: "przewagi", title: "Przewagi dorosłych" },
   { id: "trudnosci", title: "Typowe trudności" },
   { id: "pierwszy-miesiac", title: "Jak zacząć: plan na pierwszy miesiąc" },
+  { id: "pytania", title: "Najczęstsze pytania dorosłych" },
+];
+
+const adultsFaq: FaqItem[] = [
+  {
+    q: "Czy nauka gry na gitarze dla dorosłych ma sens po 40-tce?",
+    a: "Nauka gry na gitarze dla dorosłych ma sens w każdym wieku, także po czterdziestce: liczy się regularność, nie wiek. Zacznij od krótkich codziennych ćwiczeń i prostych chwytów, a pierwsze efekty usłyszysz szybciej, niż się spodziewasz.",
+  },
+  {
+    q: "Jak długo trwa nauka gry na gitarze dla dorosłych, zanim zagram pierwszą piosenkę?",
+    a: `Nauka gry na gitarze dla dorosłych do pierwszej prostej piosenki zależy głównie od tego, ile ćwiczysz. Przy ${site.practiceMinutes} minutach dziennie i lekcji raz w tygodniu to kwestia pierwszych tygodni, a dokładniejszy plan znajdziesz w tekście o tym, ile trwa nauka.`,
+  },
+  {
+    q: "Czy w nauce gry na gitarze dla dorosłych trzeba znać nuty?",
+    a: "Nauka gry na gitarze dla dorosłych nie wymaga znajomości nut. Na start wystarczą chwyty i tabulatury, a nuty możesz dołożyć później, jeśli będziesz chciał czytać z kartki.",
+  },
 ];
 
 export function AdultsArticleBody({ toc }: { toc: TocEntry[] }) {
@@ -78,6 +96,7 @@ export function AdultsArticleBody({ toc }: { toc: TocEntry[] }) {
         znajdziesz na stronie{" "}
         <Link href="/" className="underline">lekcje gitary dla dorosłych na Pradze-Północ</Link>.
       </p>
+      <ArticleFaq id={toc[5].id} title={toc[5].title} items={adultsFaq} />
       <ArticleEndCta />
     </article>
   );

@@ -58,6 +58,17 @@ export function LocationPage({ location }: { location: LocationMeta }) {
           </dl>
         </section>
 
+        {location.about ? (
+          <section className="container-page section-gap flex flex-col gap-4">
+            <h2 className={h2}>Lekcje {site.districtLocative}</h2>
+            {location.about.map((paragraph) => (
+              <p key={paragraph} className="m-0 max-w-[720px] text-[clamp(17px,1.5vw,20px)] leading-[1.6] text-ink-muted">
+                {paragraph}
+              </p>
+            ))}
+          </section>
+        ) : null}
+
         <section className="container-page section-gap flex flex-col gap-[clamp(24px,3vw,40px)]">
           <div className="flex flex-col gap-4">
             <SectionLabel num="01">Trasa</SectionLabel>

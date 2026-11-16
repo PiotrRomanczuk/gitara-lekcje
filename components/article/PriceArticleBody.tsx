@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ARTICLES, articlePath } from "@/lib/articles";
+import type { FaqItem } from "@/lib/content";
 import { site } from "@/lib/site";
+import { ArticleFaq } from "./ArticleFaq";
 import { ArticleEndCta, InlineBookingCta, articleH2, prose, type TocEntry } from "./ArticleParts";
 
 /** Dane rynkowe ze stron Superprof, BUKI i e-korepetycje — stan na październik 2026. */
@@ -26,13 +28,35 @@ export const pricesToc: TocEntry[] = [
   { id: "od-czego-zalezy", title: "Od czego zależy cena" },
   { id: "online-czy-stacjonarnie", title: "Online czy stacjonarnie?" },
   { id: "jak-nie-przeplacic", title: "Jak nie przepłacić" },
+  { id: "pytania-o-cene", title: "Pytania o cenę lekcji" },
+];
+
+const { prices } = site;
+
+const priceFaq: FaqItem[] = [
+  {
+    q: "Ile kosztuje lekcja gry na gitarze w Warszawie?",
+    a: `Lekcja gry na gitarze w Warszawie kosztuje u nauczycieli prywatnych zwykle 50–150 zł za godzinę. U mnie ${prices.single} zł za ${prices.lessonMinutes} minut, stacjonarnie ${site.districtLocative}, przy metrze Szwedzka.`,
+  },
+  {
+    q: "Ile kosztuje godzina nauki gry na gitarze i co wchodzi w cenę?",
+    a: `Godzina nauki gry na gitarze u mnie to ${prices.single} zł za pełne ${prices.lessonMinutes} minut zegarowych. Pytaj zawsze, czy cena dotyczy 45, czy ${prices.lessonMinutes} minut, bo to zmienia stawkę za minutę.`,
+  },
+  {
+    q: "Ile kosztuje nauka gry na gitarze w pakiecie miesięcznym?",
+    a: `Pakiet 4 lekcji ze stałym terminem co tydzień kosztuje ${prices.monthly} zł miesięcznie i jest płatny z góry. Pojedynczą lekcję możesz też zarezerwować osobno za ${prices.single} zł, zanim zdecydujesz się na pakiet.`,
+  },
 ];
 
 export function PriceArticleBody({ toc }: { toc: TocEntry[] }) {
   return (
     <article className={prose.article}>
       <p className={prose.p}>
-        Ceny lekcji gitary w {site.cityLocative} różnią się nawet trzykrotnie. Zależą od długości lekcji, doświadczenia
+        <strong>
+          Lekcja gitary w {site.cityLocative} kosztuje {prices.single} zł za {prices.lessonMinutes} minut
+        </strong>{" "}
+        — tyle płacisz u mnie {site.districtLocative}, a u innych nauczycieli stawki zaczynają się od ok. 50 zł i
+        dochodzą do 150 zł. Ceny lekcji gitary w {site.cityLocative} różnią się nawet trzykrotnie. Zależą od długości lekcji, doświadczenia
         nauczyciela i tego, co dostajesz poza samą godziną zajęć. Poniżej zebrałem aktualne stawki z największych
         serwisów z korepetycjami.
       </p>
@@ -97,6 +121,7 @@ export function PriceArticleBody({ toc }: { toc: TocEntry[] }) {
         <li>Zapytaj o zasady odwoływania lekcji.</li>
         <li>Przeczytaj opinie innych uczniów.</li>
       </ol>
+      <ArticleFaq id={toc[4].id} title={toc[4].title} items={priceFaq} />
       <p className="mt-8 mb-10 text-sm leading-relaxed text-ink-muted">
         Źródła (stan na październik 2026):{" "}
         {sources.map((source, i) => (
