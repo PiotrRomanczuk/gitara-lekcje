@@ -53,7 +53,7 @@ export function PriceArticleBody({ toc }: { toc: TocEntry[] }) {
     <article className={prose.article}>
       <p className={prose.p}>
         <strong>
-          Lekcja gitary w {site.cityLocative} kosztuje {prices.single} zł za {prices.lessonMinutes} minut
+          U mnie lekcja gitary w {site.cityLocative} kosztuje {prices.single} zł za {prices.lessonMinutes} minut
         </strong>{" "}
         — tyle płacisz u mnie {site.districtLocative}, a u innych nauczycieli stawki zaczynają się od ok. 50 zł i
         dochodzą do 150 zł. Ceny lekcji gitary w {site.cityLocative} różnią się nawet trzykrotnie. Zależą od długości lekcji, doświadczenia

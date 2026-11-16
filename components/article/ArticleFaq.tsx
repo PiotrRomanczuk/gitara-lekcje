@@ -12,9 +12,7 @@ export function ArticleFaq({ id, title, items }: Props) {
     <section aria-labelledby={id}>
       <JsonLd data={faqSchema(items)} />
       <h2 id={id} className={articleH2}>{title}</h2>
-      <div className="flex">
-        <FaqList items={items} />
-      </div>
+      <FaqList items={items} />
     </section>
   );
 }

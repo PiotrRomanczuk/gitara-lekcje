@@ -53,15 +53,6 @@ describe("strony dojazdowe", () => {
     }
   });
 
-  it("Praga-Północ: ≥ 300 słów własnej treści i bez metrów ani minut dojazdu", () => {
-    const page = findLocation("praga-polnoc");
-    if (!page) throw new Error("brak strony praga-polnoc");
-    const text = [page.lead, ...(page.about ?? []), ...page.route.map((s) => s.text), ...page.faq.map((f) => f.a)].join(" ");
-    expect(text.split(/\s+/).length).toBeGreaterThanOrEqual(300);
-    // Czas lekcji w cenniku („60 min”) to nie czas dojazdu.
-    expect(text.replace(/ zł \/ \d+ min/g, "")).not.toMatch(/\d+\s*(m\b|metr|min\b|minut)/i);
-  });
-
   it("slug zgadza się z kluczem, a nieznany slug nie znajduje strony", () => {
     for (const location of locationList) expect(findLocation(location.slug)).toBe(location);
     expect(findLocation("constructor")).toBeUndefined();

@@ -1,7 +1,6 @@
 import { districtLocations } from "./districts";
 import { lineLocations } from "./lines";
 import { outskirtLocations } from "./outskirts";
-import { pragaPolnocLocation } from "./praga-polnoc";
 import type { LocationGroup, LocationMeta } from "./types";
 
 export type { LocationGroup, LocationMeta, RouteStep } from "./types";
@@ -9,7 +8,6 @@ export type { LocationGroup, LocationMeta, RouteStep } from "./types";
 export const LOCATIONS_PATH = "/lekcje-gitary";
 
 export const LOCATIONS: Record<string, LocationMeta> = {
-  [pragaPolnocLocation.slug]: pragaPolnocLocation,
   ...districtLocations,
   ...outskirtLocations,
   ...lineLocations,

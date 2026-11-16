@@ -19,8 +19,6 @@ export type LocationMeta = {
   description: string;
   h1: string;
   lead: string;
-  /** Dłuższy opis pod leadem (akapity) — dla stron, które muszą mieć własną treść poza trasą i FAQ. */
-  about?: string[];
   /** Osiedla lub miejscowości, które strona obejmuje. */
   areas: string[];
   route: RouteStep[];
