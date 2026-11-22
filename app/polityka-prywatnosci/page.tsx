@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Header } from "@/components/layout/Header";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { breadcrumbSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -13,6 +15,7 @@ const h2 = "mt-10 mb-3 font-display text-3xl font-black uppercase";
 export default function PrivacyPage() {
   return (
     <>
+      <JsonLd data={breadcrumbSchema([{ name: "Strona główna", path: "/" }, { name: "Polityka prywatności", path: "/polityka-prywatnosci" }])} />
       <Header variant="article" />
       <main className="container-page max-w-[760px] pt-[clamp(24px,4vw,56px)] pb-[clamp(56px,8vw,112px)] text-[17px] leading-[1.7]">
         <h1 className="m-0 font-display text-[clamp(44px,5.6vw,80px)] leading-[0.92] font-black uppercase">

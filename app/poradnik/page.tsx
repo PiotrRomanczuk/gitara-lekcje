@@ -43,7 +43,7 @@ export default function GuidePage() {
               <Link key={article.slug} href={articlePath(article)} className={`${card} no-underline hover:text-ink`}>
                 <Photo
                   src={article.image.src}
-                  alt=""
+                  alt={article.image.alt}
                   sizes="(min-width: 1100px) 360px, (min-width: 700px) 50vw, 100vw"
                   className="-mx-7 -mt-7 mb-1 aspect-[3/2] border-b-2 border-ink"
                 />
