@@ -4,11 +4,11 @@ import { openConsentBanner, useConsent } from "@/lib/consent";
 import { site } from "@/lib/site";
 
 const grid =
-  "repeating-linear-gradient(0deg,transparent 0 47px,#D3C8B2 47px 48px),repeating-linear-gradient(90deg,#E6DFD0 0 47px,#D3C8B2 47px 48px)";
+  "bg-[image:repeating-linear-gradient(0deg,transparent_0_47px,#D3C8B2_47px_48px),repeating-linear-gradient(90deg,#E6DFD0_0_47px,#D3C8B2_47px_48px)]";
 
 const copy = {
-  pl: { title: "Mapa dojazdu", needsConsent: "MAPA: wymaga zgody na cookies", show: "Pokaż" },
-  en: { title: "Map", needsConsent: "MAP: needs cookie consent", show: "Show" },
+  pl: { title: "Mapa dojazdu", needsConsent: "MAPA: wymaga zgody na cookies", show: "Pokaż mapę" },
+  en: { title: "Map", needsConsent: "MAP: needs cookie consent", show: "Show map" },
 };
 
 /** Mapa Google tylko po zgodzie na cookies; wcześniej rysunek planu z przyciskiem zgody. */
@@ -30,25 +30,25 @@ export function MapEmbed({ isEnglish = false }: { isEnglish?: boolean }) {
   }
 
   return (
-    <div
-      role="img"
-      aria-label={text.title}
-      style={{ background: grid }}
-      className="relative flex min-h-[360px] items-center justify-center border-2 border-ink"
-    >
-      <span className="size-5 rotate-45 border-[3px] border-ink bg-accent" />
-      <span className="absolute bottom-4 left-4 flex flex-wrap items-center gap-2 bg-paper px-2.5 py-1.5 font-mono text-xs font-medium">
+    <div className="relative flex min-h-[360px] items-center justify-center border-2 border-ink">
+      <div role="img" aria-label={text.title} className={`absolute inset-0 ${grid}`} />
+      <span aria-hidden="true" className="relative size-5 rotate-45 border-[3px] border-ink bg-accent" />
+      <p className="absolute bottom-4 left-4 m-0 flex flex-wrap items-center gap-2 bg-paper px-2.5 py-1.5 font-mono text-xs font-medium">
         {site.mapsEmbedUrl ? (
           <>
             {text.needsConsent}
-            <button type="button" onClick={openConsentBanner} className="cursor-pointer border-0 bg-transparent p-0 font-mono text-xs font-semibold underline">
+            <button
+              type="button"
+              onClick={openConsentBanner}
+              className="inline-flex min-h-11 cursor-pointer items-center border-0 bg-transparent px-2 font-mono text-xs font-semibold underline"
+            >
               {text.show}
             </button>
           </>
         ) : (
           "MAPA: osadzenie Google Maps po zgodzie cookies"
         )}
-      </span>
+      </p>
     </div>
   );
 }

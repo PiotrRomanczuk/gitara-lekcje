@@ -1,3 +1,5 @@
+import { ScrollRegion } from "@/components/ui/ScrollRegion";
+
 const th = "px-3 py-2.5 font-mono text-[13px] font-medium uppercase first:pl-0 last:pr-0";
 
 type Props = { head: string[]; rows: string[][]; caption?: string };
@@ -5,7 +7,7 @@ type Props = { head: string[]; rows: string[][]; caption?: string };
 /** Prosta tabela porównawcza w treści artykułu; pierwsza kolumna pogrubiona, na wąskich ekranach przewijana w bok. */
 export function ArticleTable({ head, rows, caption }: Props) {
   return (
-    <div className="mb-6 overflow-x-auto">
+    <ScrollRegion label={caption ?? head.filter(Boolean).join(", ")}>
       <table className="w-full min-w-[520px] border-collapse text-base leading-[1.5]">
         {caption && <caption className="mb-2 text-left font-mono text-[13px] text-ink-muted">{caption}</caption>}
         <thead>
@@ -25,6 +27,6 @@ export function ArticleTable({ head, rows, caption }: Props) {
           ))}
         </tbody>
       </table>
-    </div>
+    </ScrollRegion>
   );
 }

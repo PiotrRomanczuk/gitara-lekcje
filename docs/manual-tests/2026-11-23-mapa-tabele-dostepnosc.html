@@ -1,0 +1,28 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mapa i tabele: dostępność — 2026-11-23</title>
+<style>body{font:16px/1.55 system-ui,sans-serif;max-width:900px;margin:0 auto;padding:24px 16px;color:#17322a;background:#f7f3ea}h2{border-bottom:2px solid #17322a;padding-bottom:4px;margin-top:28px}code{background:#e2daca;padding:1px 5px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #17322a;padding:4px 10px;text-align:left;vertical-align:top}img{max-width:100%;border:1px solid #17322a}.shots{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}</style></head><body>
+<h1>Mapa dojazdu i tabele: dostępność</h1>
+<p><em>2026-11-23</em> · znaleziska #1, #2, #14 z audytu <code>2026-11-17-vd-gitara-dostepnosc</code></p>
+
+<h2>Co zmieniono</h2>
+<ul>
+<li><code>MapEmbed</code>: przycisk „Pokaż mapę” / „Show map” leży poza elementem <code>role="img"</code> (rysunek planu jest osobną warstwą), ma <code>min-h-11</code> (44 px). Tło siatki jako klasa Tailwind zamiast <code>style</code>. Po zgodzie <code>iframe</code> ma <code>title</code> (bez zmian).</li>
+<li>Nowy <code>ScrollRegion</code>: przewijany kontener tabeli z <code>role="region"</code>, <code>tabIndex=0</code> i <code>aria-label</code> (podpis tabeli albo nagłówki). Użyty w <code>ArticleTable</code> oraz tabelach w <code>PriceArticleBody</code> i <code>DurationArticleBody</code>.</li>
+<li>Pusty nagłówek w porównaniu gitara/pianino: „Cecha”.</li>
+<li>Bez zmian treści oferty i tekstów prawnych.</li>
+</ul>
+
+<h2>Wynik axe (390 px, 34 trasy z sitemap, liczba węzłów)</h2>
+<table><tr><th>Reguła</th><th>Przed</th><th>Po</th></tr>
+<tr><td><code>nested-interactive</code></td><td>2 (<code>/</code>, <code>/en</code>)</td><td>0</td></tr>
+<tr><td><code>scrollable-region-focusable</code></td><td>17</td><td>0</td></tr>
+<tr><td><code>empty-table-header</code></td><td>1</td><td>0</td></tr></table>
+<p>Pełne wyniki: <code>~/.local/state/home-ops/sprint/results/code-gl-mapa-tabele/axe-{przed,po}.json</code>. Liczba wszystkich naruszeń na trasach spadła z 50 do 35, nowych nie przybyło.</p>
+
+<h2>Jak sprawdzić ręcznie</h2>
+<ol><li>390 px, <code>/</code>, bez zgody na cookies: przycisk „Pokaż mapę” ma co najmniej 44 px wysokości; VoiceOver ogłasza go jako przycisk, mapę jako obraz.</li>
+<li><code>/poradnik/ile-kosztuja-lekcje-gitary</code>: Tab dochodzi do tabeli (widoczny fokus), strzałki przewijają ją w bok.</li></ol>
+
+<h2>Zrzuty 390 px</h2>
+<div class="shots"><div><p>Mapa przed</p><img src="img/2026-11-23-mapa-tabele-mapa-przed.png" alt="Mapa przed"></div><div><p>Mapa po</p><img src="img/2026-11-23-mapa-tabele-mapa-po.png" alt="Mapa po"></div>
+<div><p>Tabela przed</p><img src="img/2026-11-23-mapa-tabele-tabela-przed.png" alt="Tabela przed"></div><div><p>Tabela po (wygląd bez zmian; fokus klawiatury sprawdzany przez axe)</p><img src="img/2026-11-23-mapa-tabele-tabela-po.png" alt="Tabela po"></div></div>
+</body></html>
