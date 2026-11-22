@@ -23,7 +23,7 @@ export const ARTICLES = {
     title: "Ile kosztują lekcje gitary w Warszawie?",
     description:
       "Aktualne ceny lekcji gitary w Warszawie (2026): nauczyciele prywatni, korepetytorzy i kursy online — i na co zwrócić uwagę poza ceną.",
-    updated: "2026-10-02",
+    updated: "2026-11-16",
     readMinutes: 4,
     image: img("gitara-les-paul", "Gitara elektryczna typu Les Paul w kolorze miodowym"),
   },
@@ -43,7 +43,7 @@ export const ARTICLES = {
     seoTitle: "Nauka gry na gitarze dla dorosłych: po 30, 40 i 50",
     description:
       "Czy w wieku 30, 40 albo 50 lat można nauczyć się grać na gitarze? Przewagi dorosłych, typowe trudności i plan na pierwszy miesiąc nauki.",
-    updated: "2026-10-03",
+    updated: "2026-11-16",
     readMinutes: 6,
     image: img("gitara-akustyczna-dorosly", "Dorosły mężczyzna gra na gitarze akustycznej"),
   },

@@ -1,0 +1,41 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SEO auto — 2026-11-16</title>
+<style>body{font:16px/1.55 system-ui,sans-serif;max-width:900px;margin:0 auto;padding:24px 16px;color:#17322a;background:#f7f3ea}h2{border-bottom:2px solid #17322a;padding-bottom:4px;margin-top:28px}code{background:#e2daca;padding:1px 5px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #17322a;padding:4px 10px;text-align:left;vertical-align:top}</style></head><body>
+<h1>SEO auto: hipotezy #5, #14 (#13 wydzielone)</h1>
+<p><em>2026-11-16</em> · brief tygodniowy do 2026-11-13 (GSC). Liczby w briefie to kilka wyświetleń, więc to test hipotez, nie dowód.</p>
+
+<h2>Raport zmian (hipoteza → pliki → fraza → sygnał w GSC → kiedy sprawdzić)</h2>
+<table>
+<tr><th>Hipoteza</th><th>Pliki</th><th>Fraza</th><th>Sygnał w GSC</th><th>Kiedy</th></tr>
+<tr><td>#5 akapit z ceną + FAQ na artykule o kosztach</td>
+<td><code>components/article/PriceArticleBody.tsx</code>, <code>components/article/ArticleFaq.tsx</code> (nowy), <code>lib/articles.ts</code> (data aktualizacji)</td>
+<td>ile kosztuje lekcja gry na gitarze; ile kosztuje godzina nauki gry na gitarze; ile kosztuje nauka gry na gitarze (pakiet)</td>
+<td>Position fraz <code>/ile kosztuj(e|ą).*(nauka|lekcj)/</code> dla strony <code>/poradnik/ile-kosztuja-lekcje-gitary</code>; baseline: poz. 14,7 (lekcja), 10,0 (godzina nauki).</td>
+<td>Po 14 dniach (2026-11-30) i 28 dniach (2026-12-14).</td></tr>
+<tr><td>#14 FAQ na artykule dla dorosłych</td>
+<td><code>components/article/AdultsArticleBody.tsx</code>, <code>components/article/ArticleFaq.tsx</code>, <code>lib/articles.ts</code> (data aktualizacji)</td>
+<td>nauka gry na gitarze dla dorosłych</td>
+<td>Position fraz <code>/nauka gry na gitarze dla doros[łl]ych/</code> dla strony <code>/poradnik/nauka-gry-na-gitarze-dla-doroslych</code>; baseline: poz. ok. 8,0–20,0 przy 2–5 wyświetleniach.</td>
+<td>Po 14 i 28 dniach (2026-11-30, 2026-12-14).</td></tr>
+</table>
+<p>Nie zmieniono: title i linków w artykule dla dorosłych (#14), cen, godzin, adresu, telefonu, polityki prywatności.</p>
+<p><strong>Poprawki r1 (2026-11-16):</strong> hipoteza #13 (strona <code>/lekcje-gitary/praga-polnoc</code>) usunięta z tego PR-a do czasu decyzji o kanibalizacji ze stroną główną; kod czeka na branchu <code>seo/praga-polnoc-strona</code>. Pogrubione zdanie w artykule o cenach zaczyna się od „U mnie”. Usunięto pusty wrapper <code>div.flex</code> w <code>ArticleFaq</code>.</p>
+
+<h2>Co zmieniono</h2>
+<ul>
+<li><strong>#5</strong> Na początku artykułu o cenach pogrubione zdanie „U mnie lekcja gitary w Warszawie kosztuje 120 zł za 60 minut” (wartości z <code>site.prices</code>) oraz sekcja FAQ z 3 pytaniami (lekcja, godzina nauki, pakiet miesięczny) i FAQPage JSON-LD.</li>
+<li><strong>#14</strong> W artykule dla dorosłych sekcja FAQ z 3 pytaniami (po 40-tce, czas nauki, brak nut); każda odpowiedź zaczyna się od „Nauka gry na gitarze dla dorosłych”. FAQPage JSON-LD.</li>
+</ul>
+
+<h2>Jak sprawdzić ręcznie</h2>
+<ol>
+<li><code>npm run build &amp;&amp; PORT=3111 npm start</code></li>
+<li><code>/poradnik/ile-kosztuja-lekcje-gitary</code>: pogrubione zdanie na górze, na dole sekcja „Pytania o cenę lekcji”, pozycja w spisie treści.</li>
+<li><code>/poradnik/nauka-gry-na-gitarze-dla-doroslych</code>: sekcja „Najczęstsze pytania dorosłych”.</li>
+<li>Test Rich Results (search.google.com/test/rich-results) dla trzech adresów: FAQ bez błędów.</li>
+</ol>
+
+<h2>Uwagi</h2>
+<ul>
+<li>Wyniki lint, typecheck i testów: czyste (103 testy przechodzą).</li>
+</ul>
+</body></html>
