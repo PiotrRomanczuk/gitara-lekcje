@@ -1,0 +1,34 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lista oczekujących — bezpiecznik i dostępność — 2026-11-23</title>
+<style>body{font:16px/1.55 system-ui,sans-serif;max-width:900px;margin:0 auto;padding:24px 16px;color:#17322a;background:#f7f3ea}h2{border-bottom:2px solid #173}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:6px 8px;text-align:left;vertical-align:top}code,pre{background:#e9e4d6;padding:1px 4px}pre{padding:8px;overflow:auto}</style></head><body>
+<h1>Lista oczekujących gotowa na pełny grafik</h1>
+<p><em>2026-11-23</em> · zadania z „Now” notatki gitara-lekcje: LG1 (bezpiecznik) i #3 (formularz dostępny) · analizy: vault <code>3-Zasoby/analysis/2026-11-18-vd-gl-leady.md</code>, <code>2026-11-17-vd-gitara-dostepnosc.md</code></p>
+
+<h2>Co zmieniono</h2>
+<ul>
+<li><b>LG1.</b> Nowa funkcja <code>assertWaitlistDeliverable</code> (<code>lib/waitlist-guard.ts</code>) rzuca błąd, gdy <code>site.isScheduleFull === true</code>, a <code>WAITLIST_WEBHOOK_URL</code> jest pusty albo nie jest poprawnym adresem <code>https://</code>. Jest wywoływana na początku <code>next.config.ts</code>, więc <code>next build</code> pada z czytelnym komunikatem, zamiast puścić na produkcję formularz, którego wpisy przepadają (<code>app/actions/waitlist.ts</code> bez adresu tylko loguje błąd). Przy <code>isScheduleFull: false</code> nic się nie zmienia.</li>
+<li><b>#3.</b> <code>WaitlistForm.tsx</code>: po nieudanej walidacji fokus trafia na pierwsze błędne pole (imię, kontakt, zgoda); każde błędne pole ma <code>aria-invalid="true"</code> i <code>aria-describedby</code> wskazujące <code>id</code> tekstu błędu; komunikat sukcesu jest w kontenerze <code>role="status"</code>, który jest w DOM od początku i pusty do momentu sukcesu.</li>
+<li>devDependencies: <code>@testing-library/react</code>, <code>@testing-library/dom</code>, <code>jsdom</code> (środowisko testu ustawione komentarzem <code>// @vitest-environment jsdom</code> w pliku testu, bez zmiany <code>vitest.config.ts</code>).</li>
+</ul>
+<p>Nie zmieniono: cen, godzin, adresu, obietnic, tekstów prawnych ani żadnych tekstów formularza. Lista <b>dalej jest wyłączona</b> (<code>isScheduleFull: false</code>) do decyzji Piotra o <code>WAITLIST_WEBHOOK_URL</code>.</p>
+
+<h2>Sprawdzone automatycznie</h2>
+<table>
+<tr><th>Co</th><th>Wynik</th></tr>
+<tr><td><code>npm run lint</code>, <code>npm run typecheck</code></td><td>bez błędów</td></tr>
+<tr><td><code>npm test</code></td><td>125 / 125 (w tym 4 testy bezpiecznika: pełny + brak / pełny + http i śmieci / pełny + https / niepełny; 3 testy formularza: pusty <code>role="status"</code>, fokus + <code>aria-*</code>, sukces w tym samym kontenerze)</td></tr>
+<tr><td><code>npm run build</code>, <code>isScheduleFull: false</code>, bez zmiennej</td><td>exit 0 (dzisiejsza produkcja buduje się jak dotąd)</td></tr>
+<tr><td><code>isScheduleFull: true</code>, bez zmiennej</td><td>exit 1: „site.isScheduleFull jest true, ale WAITLIST_WEBHOOK_URL jest pusty: wpisy z listy oczekujących przepadłyby. Ustaw WAITLIST_WEBHOOK_URL na adres https:// albo przywróć isScheduleFull: false w lib/site.ts.”</td></tr>
+<tr><td><code>isScheduleFull: true</code>, <code>WAITLIST_WEBHOOK_URL=http://example.com/hook</code></td><td>exit 1: „…nie jest poprawnym adresem https://…”</td></tr>
+<tr><td><code>isScheduleFull: true</code>, <code>WAITLIST_WEBHOOK_URL=https://example.com/hook</code></td><td>exit 0, strony wygenerowane</td></tr>
+</table>
+<p>Po sprawdzeniu <code>isScheduleFull</code> przywrócono na <code>false</code> (<code>lib/site.ts</code> nie ma w diffie). Test formularza działa w jsdom; sesji przeglądarki z czytnikiem ekranu nie było, więc zrzutów brak.</p>
+
+<h2>Jak sprawdzić ręcznie</h2>
+<ol>
+<li><b>Bezpiecznik.</b> W <code>lib/site.ts</code> ustaw <code>isScheduleFull: true</code>. <code>npm run build</code> bez zmiennej ma paść z komunikatem wyżej. <code>WAITLIST_WEBHOOK_URL=http://x npm run build</code> też pada. <code>WAITLIST_WEBHOOK_URL=https://example.com/hook npm run build</code> przechodzi. Potem przywróć <code>false</code>.</li>
+<li><b>Formularz.</b> Z <code>isScheduleFull: true</code> i zmienną uruchom <code>WAITLIST_WEBHOOK_URL=https://example.com/hook npm run dev</code>, otwórz stronę główną, sekcja rezerwacji.</li>
+<li>Kliknij „Zapisz mnie na listę” z pustymi polami: fokus ma wylądować w polu „Imię”; wpisz imię i zostaw kontakt pusty — fokus w „Telefon lub e-mail”; uzupełnij kontakt bez zgody — fokus na polu wyboru zgody.</li>
+<li>W narzędziach deweloperskich sprawdź, że błędne pole ma <code>aria-invalid="true"</code> i <code>aria-describedby</code> równe <code>id</code> tekstu błędu (<code>waitlist-name-error</code>, <code>waitlist-contact-error</code>, <code>waitlist-rodo-error</code>); poprawne pola nie mają tych atrybutów.</li>
+<li>Element <code>&lt;div role="status"&gt;</code> jest w DOM już przy załadowaniu i pusty; po udanym zapisie (prawdziwy adres odbiorcy) pojawia się w nim „Jesteś na liście”. Z VoiceOver (Cmd+F5) komunikat powinien zostać odczytany.</li>
+</ol>
+</body></html>

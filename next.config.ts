@@ -1,4 +1,9 @@
 import type { NextConfig } from "next";
+import { site } from "./lib/site";
+import { assertWaitlistDeliverable } from "./lib/waitlist-guard";
+
+// Pełny grafik bez adresu odbiorcy listy oczekujących = wpisy przepadają; wtedy `next build` ma paść.
+assertWaitlistDeliverable({ isScheduleFull: site.isScheduleFull, webhookUrl: process.env.WAITLIST_WEBHOOK_URL });
 
 const nextConfig: NextConfig = {
   async headers() {
