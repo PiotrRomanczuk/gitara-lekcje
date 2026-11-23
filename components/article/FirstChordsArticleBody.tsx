@@ -83,7 +83,7 @@ export function FirstChordsArticleBody({ toc }: { toc: TocEntry[] }) {
         </li>
       </ol>
       <p className={prose.p}>
-        Przez pierwsze dni opuszki mogą boleć — to normalne i mija po kilku tygodniach; więcej w tekście{" "}
+        Przez pierwsze dni opuszki mogą boleć — to normalne: bolą najmocniej przez pierwsze 2–3 tygodnie, a po 4–6 tygodniach regularnego grania ból zwykle znika; więcej w tekście{" "}
         <Link href={articlePath(ARTICLES.fingerPain)} className="underline">ból palców przy nauce gitary</Link>. Gotowe
         piosenki na te chwyty znajdziesz w artykule{" "}
         <Link href={articlePath(ARTICLES.songs)} className="underline">łatwe piosenki na gitarę</Link>.

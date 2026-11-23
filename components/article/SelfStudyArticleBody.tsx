@@ -37,8 +37,8 @@ export function SelfStudyArticleBody({ toc }: { toc: TocEntry[] }) {
       </ul>
       <h2 id={toc[2].id} className={articleH2}>{toc[2].title}</h2>
       <p className={prose.p}>
-        <strong>Aplikacje</strong> (np. Yousician, Fender Play, Simply Guitar) słuchają przez mikrofon, czy trafiasz w
-        dźwięki, i prowadzą krok po kroku. To dobry sposób na pierwsze tygodnie i na regularność. Nie zobaczą jednak,
+        <strong>Aplikacje</strong> takie jak Yousician czy Simply Guitar słuchają przez mikrofon, czy trafiasz w
+        dźwięki, i prowadzą krok po kroku; Fender Play to przede wszystkim kurs wideo. To dobry sposób na pierwsze tygodnie i na regularność. Nie zobaczą jednak,
         że trzymasz kciuk za wysoko albo spinasz ramię — a to są błędy, które później blokują postępy.
       </p>
       <p className={prose.p}>

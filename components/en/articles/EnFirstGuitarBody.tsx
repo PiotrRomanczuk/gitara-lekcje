@@ -41,7 +41,7 @@ export function EnFirstGuitarBody({ toc }: { toc: TocEntry[] }) {
       <h2 id={toc[1].id} className={articleH2}>{toc[1].title}</h2>
       <ul className={prose.ul}>
         <li><strong>You want to sing along and play songs</strong> — acoustic.</li>
-        <li><strong>You listen to rock, blues or metal</strong> — electric. It is also the easiest on your fingers.</li>
+        <li><strong>You listen to rock, blues or metal</strong> — electric. Thin strings set low over the neck are the easiest to press down.</li>
         <li><strong>You like a classical sound or want to play with your fingers</strong> — classical.</li>
         <li><strong>You don&apos;t know yet</strong> — acoustic, the most versatile choice to start with.</li>
       </ul>

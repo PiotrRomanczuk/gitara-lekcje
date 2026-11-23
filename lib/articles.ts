@@ -33,7 +33,7 @@ export const ARTICLES = {
     seoTitle: "Ile trwa nauka gry na gitarze? Plan krok po kroku",
     description:
       "Ile trwa nauka gry na gitarze od zera: pierwsza piosenka, chwyty barré, granie ze słuchu. Orientacyjny plan na rok i co naprawdę przyspiesza postępy.",
-    updated: "2026-10-02",
+    updated: "2026-11-24",
     readMinutes: 6,
     image: img("glowka-gitary-strojenie", "Dłoń stroi gitarę akustyczną przy główce gryfu"),
   },
@@ -53,7 +53,7 @@ export const ARTICLES = {
     seoTitle: "Jaka gitara na początek? Akustyczna, klasyczna, elektryk",
     description:
       "Jaka gitara na początek dla dorosłego: akustyczna, klasyczna czy elektryczna, ile wydać na pierwszy instrument i jak sprawdzić go w sklepie.",
-    updated: "2026-10-03",
+    updated: "2026-11-24",
     readMinutes: 7,
     image: img("sklep-z-gitarami", "Gitary akustyczne zawieszone na ścianie w sklepie muzycznym"),
   },
@@ -73,7 +73,7 @@ export const ARTICLES = {
     seoTitle: "Łatwe piosenki na gitarę dla początkujących dorosłych",
     description:
       "Łatwe piosenki na gitarę z chwytami: utwory na 2, 3 i 4 akordy, polskie piosenki na ognisko i rockowe klasyki, które dorośli naprawdę chcą zagrać.",
-    updated: "2026-10-03",
+    updated: "2026-11-24",
     readMinutes: 6,
     image: img("spiewanie-z-gitara-plener", "Dwie kobiety śpiewają i grają na gitarze w plenerze"),
   },
@@ -83,7 +83,7 @@ export const ARTICLES = {
     seoTitle: "Chwyt F na gitarze: dlaczego nie wychodzi i co grać zamiast",
     description:
       "Chwyt F (barré) to moment, w którym wielu dorosłych rzuca gitarę. Uproszczone wersje F, typowe błędy i ćwiczenia, które pozwalają zagrać pełne barré.",
-    updated: "2026-10-03",
+    updated: "2026-11-24",
     readMinutes: 5,
     image: img("chwyt-na-gryfie", "Palce dociskają struny na gryfie gitary"),
   },
@@ -93,7 +93,7 @@ export const ARTICLES = {
     seoTitle: "Ile ćwiczyć na gitarze dziennie, gdy pracujesz na etacie?",
     description:
       "Ile ćwiczyć na gitarze dziennie, żeby robić postępy przy pracy na etacie: plan na 15–20 minut, jak go rozłożyć w tygodniu i czego nie robić.",
-    updated: "2026-10-03",
+    updated: "2026-11-24",
     readMinutes: 5,
     image: img("cwiczenie-na-trawie", "Mężczyzna ćwiczy na gitarze akustycznej, siedząc na trawie"),
   },
@@ -103,7 +103,7 @@ export const ARTICLES = {
     seoTitle: "Nauka gry na gitarze samemu czy z nauczycielem?",
     description:
       "Co opanujesz sam z YouTube i aplikacji, a gdzie bez nauczyciela tracisz miesiące: postawa, rytm, barré. Uczciwe porównanie i tania hybryda.",
-    updated: "2026-10-03",
+    updated: "2026-11-24",
     readMinutes: 6,
     image: img("nauka-we-dwoje", "Mężczyzna pokazuje kobiecie, jak trzymać gitarę"),
   },
@@ -133,7 +133,7 @@ export const ARTICLES = {
     seoTitle: "Gitara jako hobby po 30 i 40 — dlaczego warto?",
     description:
       "Szukasz hobby po 30 albo 40? Gitara: ile kosztuje na start, ile wymaga czasu, co daje głowie po pracy i jak zacząć, żeby nie zbierała kurzu.",
-    updated: "2026-10-03",
+    updated: "2026-11-24",
     readMinutes: 5,
     image: img("gitara-hobby-para", "Para po czterdziestce na kanapie, mężczyzna gra na gitarze"),
   },
@@ -153,7 +153,7 @@ export const ARTICLES = {
     seoTitle: "Chwyty gitarowe dla początkujących bez znajomości nut",
     description:
       "Czy do gitary potrzebne są nuty? Jak czytać diagram chwytu i tabulaturę, 5 pierwszych akordów (Em, Am, C, G, D) i plan na pierwszy tydzień nauki.",
-    updated: "2026-10-14",
+    updated: "2026-11-24",
     readMinutes: 5,
     image: img("akord-na-gitarze-akustycznej", "Dłoń układa akord na gryfie gitary akustycznej"),
   },
