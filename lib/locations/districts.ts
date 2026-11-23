@@ -15,11 +15,17 @@ export const districtLocations = {
     slug: "targowek",
     group: "prawy-brzeg",
     name: "Targówek, Bródno, Zacisze",
-    served: ["Targówek", "Bródno"],
-    title: "Nauka gry na gitarze Targówek, Bródno — metro M2",
-    description: `Nauka gry na gitarze z Targówka, Bródna i Zacisza: metrem M2 do Szwedzkiej w ${m2Minutes("Targówek Mieszkaniowy")}–${m2Minutes("Bródno")} min, bez przesiadek. ${price}, lekcje od 18:30.`,
-    h1: "Nauka gry na gitarze dla Targówka, Bródna i Zacisza",
-    lead: "Uczę przy stacji Szwedzka, czyli na tej samej linii M2, którą jeździsz z Targówka do centrum. Z każdej stacji na Targówku dojeżdżasz bez przesiadki, więc lekcja po pracy nie wymaga planowania.",
+    served: ["Targówek", "Bródno", "Zacisze"],
+    title: "Nauka gry na gitarze Targówek, Bródno, Zacisze — M2",
+    description: `Nauka gry na gitarze dla dorosłych z Targówka, Bródna i Zacisza: metrem M2 do Szwedzkiej w ${m2Minutes("Targówek Mieszkaniowy")}–${m2Minutes("Bródno")} min. ${price}, od 18:30.`,
+    h1: "Nauka gry na gitarze dla dorosłych, Targówek, Bródno, Zacisze",
+    lead: "Mieszkasz na Targówku, Bródnie albo Zaciszu i szukasz nauki gry na gitarze po pracy? Uczę przy stacji Szwedzka, na tej samej linii M2, którą i tak jeździsz do centrum. Z każdej stacji na Targówku dojeżdżasz bez przesiadki.",
+    about: [
+      "Lekcje prowadzę indywidualnie, dla dorosłych: od zera, po latach przerwy albo dla osób, które grają i chcą uporządkować technikę. Uczę przy ul. Szwedzkiej, tuż przy wyjściu ze stacji Szwedzka, więc po pracy nie szukasz miejsca ani nie przesiadasz się z linii na linię.",
+      "Stacje M2 na wschód od Szwedzkiej to po kolei: Targówek Mieszkaniowy, Trocka, Zacisze, Kondratowicza i Bródno, na którym linia się kończy. Z każdej z nich jedziesz w stronę centrum, a Szwedzka jest pierwszą stacją za Targówkiem Mieszkaniowym. Jeśli wracasz z centrum, wysiadasz na Szwedzkiej, grasz lekcję i jedziesz dalej tą samą linią.",
+      "Z osiedli bez stacji, takich jak Targówek Fabryczny, Elsnerów czy Utrata, najpierw dojedziesz autobusem do najbliższej stacji M2. Konkretną linię sprawdź w aplikacji z rozkładem, bo zależy od ulicy, z której ruszasz.",
+      `Lekcje odbywają się w dni powszednie od 18:30, więc pasują do pracy na etacie. Cena to ${price}, a pakiet 4 lekcji ze stałym terminem kosztuje ${site.prices.monthly} zł miesięcznie. Pierwsza lekcja to rozmowa o tym, co chcesz grać, krótkie sprawdzenie, jak trzymasz gitarę, i pierwsze chwyty. Nie musisz znać nut. Pełny cennik jest na stronie głównej, a termin zarezerwujesz w kalendarzu.`,
+    ],
     areas: ["Targówek Mieszkaniowy", "Bródno", "Zacisze", "Elsnerów", "Targówek Fabryczny", "Utrata"],
     route: [
       {
@@ -28,7 +34,7 @@ export const districtLocations = {
       },
       {
         title: "Wysiadasz na Szwedzkiej",
-        text: `Sala jest przy ${site.address.street}, kilka kroków od wyjścia z metra.`,
+        text: `Uczę przy ${site.address.street}, kilka kroków od wyjścia z metra.`,
       },
       {
         title: "Z Targówka Fabrycznego i Elsnerowa",
@@ -44,8 +50,16 @@ export const districtLocations = {
         q: "Czy zdążę na lekcję, wracając z pracy na Targówek?",
         a: "Tak. Lekcje są w dni powszednie od 18:30, a Szwedzka leży na linii, którą i tak wracasz z centrum. Wysiadasz kilka stacji wcześniej, grasz lekcję i po kilku minutach jesteś w domu.",
       },
+      {
+        q: "Czy lekcje gitary dla dorosłych na Targówku są też dla początkujących?",
+        a: "Tak. Uczę dorosłych od zera, ale też osoby wracające do gitary po latach. Plan lekcji ustalamy na pierwszym spotkaniu, a ćwiczenia układam tak, żeby mieściły się w Twoim grafiku.",
+      },
+      {
+        q: "Jak zapisać się na lekcje gitary z Zacisza i Bródna?",
+        a: "Wybierz wolny termin w kalendarzu rezerwacji na stronie głównej. Cennik jest tuż obok, więc przed pierwszą lekcją wiesz, ile zapłacisz.",
+      },
     ],
-    updated: UPDATED,
+    updated: "2026-11-23",
   },
   bialoleka: {
     slug: "bialoleka",

@@ -62,6 +62,15 @@ describe("strony dojazdowe", () => {
     expect(text.replace(/ zł \/ \d+ min/g, "")).not.toMatch(/\d+\s*(m\b|metr|min\b|minut)/i);
   });
 
+  it("Targówek i linia M2: ≥ 300 słów własnej treści (bramka stron lokalnych)", () => {
+    for (const slug of ["targowek", "metro-m2"]) {
+      const page = findLocation(slug);
+      if (!page) throw new Error(`brak strony ${slug}`);
+      const text = [page.lead, ...(page.about ?? []), ...page.route.map((s) => s.text), ...page.faq.map((f) => f.a)].join(" ");
+      expect(text.split(/\s+/).length, slug).toBeGreaterThanOrEqual(300);
+    }
+  });
+
   it("slug zgadza się z kluczem, a nieznany slug nie znajduje strony", () => {
     for (const location of locationList) expect(findLocation(location.slug)).toBe(location);
     expect(findLocation("constructor")).toBeUndefined();
