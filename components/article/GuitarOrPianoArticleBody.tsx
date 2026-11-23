@@ -24,7 +24,7 @@ export function GuitarOrPianoArticleBody({ toc }: { toc: TocEntry[] }) {
         Uczę gry na gitarze, ale postaram się odpowiedzieć uczciwie: żaden z tych instrumentów nie jest obiektywnie
         łatwiejszy. Każdy jest łatwiejszy w czym innym — a dorosłemu, który ma ograniczony czas, warto wiedzieć w czym.
       </p>
-      <ArticleTable head={["", "Gitara", "Pianino"]} rows={comparison} />
+      <ArticleTable head={["Cecha", "Gitara", "Pianino"]} rows={comparison} />
       <h2 id={toc[0].id} className={articleH2}>{toc[0].title}</h2>
       <p className={prose.p}>
         <strong>Pierwsze dni są łatwiejsze na pianinie.</strong> Dźwięki leżą w rzędzie, każdy klawisz brzmi czysto, nic

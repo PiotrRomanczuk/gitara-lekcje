@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ARTICLES, articlePath } from "@/lib/articles";
+import { ScrollRegion } from "@/components/ui/ScrollRegion";
 import { ArticleEndCta, InlineBookingCta, articleH2, prose, type TocEntry } from "./ArticleParts";
 
 /** Orientacyjne etapy przy regularnych ćwiczeniach 15–20 minut dziennie. */
@@ -34,7 +35,7 @@ export function DurationArticleBody({ toc }: { toc: TocEntry[] }) {
         Poniższe etapy są orientacyjne i zakładają ćwiczenie 15–20 minut dziennie. Przy ćwiczeniu raz w tygodniu każdy
         etap potrwa dwa–trzy razy dłużej.
       </p>
-      <div className="mb-6 overflow-x-auto">
+      <ScrollRegion label="Etapy nauki gry na gitarze">
         <table className="w-full min-w-[460px] border-collapse text-base leading-[1.5]">
           <thead>
             <tr className="border-b-2 border-ink text-left">
@@ -51,7 +52,7 @@ export function DurationArticleBody({ toc }: { toc: TocEntry[] }) {
             ))}
           </tbody>
         </table>
-      </div>
+      </ScrollRegion>
       <h2 id={toc[1].id} className={articleH2}>{toc[1].title}</h2>
       <ul className={prose.ul}>
         <li>

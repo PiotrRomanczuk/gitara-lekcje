@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ARTICLES, articlePath } from "@/lib/articles";
 import type { FaqItem } from "@/lib/content";
+import { ScrollRegion } from "@/components/ui/ScrollRegion";
 import { site } from "@/lib/site";
 import { ArticleFaq } from "./ArticleFaq";
 import { ArticleEndCta, InlineBookingCta, articleH2, prose, type TocEntry } from "./ArticleParts";
@@ -61,7 +62,7 @@ export function PriceArticleBody({ toc }: { toc: TocEntry[] }) {
         serwisów z korepetycjami.
       </p>
       <h2 id={toc[0].id} className={articleH2}>{toc[0].title}</h2>
-      <div className="mb-4 overflow-x-auto">
+      <ScrollRegion label="Ceny lekcji gitary w Warszawie" className="mb-4">
         <table className="w-full min-w-[460px] border-collapse text-base leading-[1.4]">
           <thead>
             <tr className="border-b-2 border-ink text-left">
@@ -80,7 +81,7 @@ export function PriceArticleBody({ toc }: { toc: TocEntry[] }) {
             ))}
           </tbody>
         </table>
-      </div>
+      </ScrollRegion>
       <p className={prose.p}>
         Średnie stawki w Warszawie podawane przez Superprof i BUKI mieszczą się zwykle w przedziale 60–95 zł za
         godzinę; na BUKI ponad 60% uczniów wybiera lekcje za ok. 90 zł. Lekcje gitary basowej są zwykle nieco droższe.
