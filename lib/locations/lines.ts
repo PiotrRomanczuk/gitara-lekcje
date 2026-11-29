@@ -16,16 +16,30 @@ export const lineLocations = {
     group: "metro",
     name: "Linia metra M2",
     served: [],
-    title: "Nauka gry na gitarze przy M2 — Wola, Bemowo, centrum",
-    description: `Nauka gry na gitarze przy stacji Szwedzka: z całej linii M2, od Bemowa po Bródno, bez przesiadki. Czas dojazdu z każdej stacji, ${price}.`,
-    h1: "Nauka gry na gitarze przy linii M2 — dojazd z każdej stacji",
+    title: "Nauka gry na gitarze Wola, Śródmieście — Rondo ONZ, M2",
+    description: `Nauka gry na gitarze z Woli, Śródmieścia i Bemowa: metrem M2 z Ronda Daszyńskiego, Ronda ONZ i Świętokrzyskiej do Szwedzkiej, bez przesiadki. ${price}.`,
+    h1: "Nauka gry na gitarze dla Woli i Śródmieścia — M2: Rondo Daszyńskiego, Rondo ONZ, Świętokrzyska",
     lead: "Uczę przy stacji Szwedzka, więc z całej linii M2 dojeżdżasz bez przesiadki: z Woli, Śródmieścia, Powiśla, Pragi i Targówka. Poniżej orientacyjny czas jazdy z każdej stacji.",
-    areas: ["Bemowo", "Wola", "Śródmieście", "Powiśle", "Praga-Południe", "Praga-Północ", "Targówek"],
+    about: [
+      "Lekcje prowadzę indywidualnie, dla dorosłych: od zera, po przerwie albo dla osób, które grają i chcą uporządkować technikę. Uczę przy ul. Szwedzkiej, tuż przy wyjściu ze stacji Szwedzka, na linii M2, która łączy Wolę i Śródmieście z Pragą.",
+      "Z Woli jedziesz z Ronda Daszyńskiego, z Płockiej, Młynowa, Księcia Janusza albo Ulrychowa. Ze Śródmieścia z Ronda ONZ, ze Świętokrzyskiej albo z Nowego Światu-Uniwersytetu. Wszystkie te stacje leżą na zachód od Szwedzkiej, a po drodze mijasz Centrum Nauki Kopernik, Stadion Narodowy i Dworzec Wileński. Jedziesz w stronę Bródna i wysiadasz na Szwedzkiej, bez przesiadki.",
+      "Lekcje są w dni powszednie od 18:30, więc z biura na Woli lub w Śródmieściu możesz wsiąść do metra prosto po pracy. Na Świętokrzyskiej przesiadają się osoby jadące linią M1. Jeśli mieszkasz przy M1, zobacz osobną stronę o dojeździe z M1.",
+      `Cena to ${price}, a pakiet 4 lekcji ze stałym terminem kosztuje ${site.prices.monthly} zł miesięcznie. Pierwsza lekcja to rozmowa o tym, co chcesz grać, krótkie sprawdzenie, jak trzymasz gitarę, i pierwsze chwyty. Nie musisz znać nut. Pełny cennik jest na stronie głównej, a termin zarezerwujesz w kalendarzu.`,
+    ],
+    areas: ["Wola", "Śródmieście", "Bemowo", "Powiśle", "Praga-Południe", "Praga-Północ", "Targówek"],
     route: [
       { title: "Wsiadasz na dowolnej stacji M2", text: "Jedziesz w stronę Szwedzkiej: z zachodu w kierunku Bródna, z Targówka w kierunku centrum." },
-      { title: "Wysiadasz na Szwedzkiej", text: `Sala jest przy ${site.address.street}, kilka kroków od wyjścia z metra.` },
+      { title: "Wysiadasz na Szwedzkiej", text: `Uczę przy ${site.address.street}, kilka kroków od wyjścia z metra.` },
     ],
     faq: [
+      {
+        q: "Czy z Ronda ONZ na lekcję gitary jedzie się bez przesiadki?",
+        a: `Tak. Rondo ONZ leży na linii M2, więc jedziesz w stronę Bródna ok. ${m2Minutes("Rondo ONZ")} min i wysiadasz na Szwedzkiej.`,
+      },
+      {
+        q: "Czy lekcje gitary dla dorosłych z Woli to też nauka od zera?",
+        a: "Tak. Uczę dorosłych od zera, po przerwie i tych, którzy grają i chcą poprawić technikę. Plan ustalamy na pierwszej lekcji.",
+      },
       {
         q: "Ile jedzie się na lekcję gitary z Woli?",
         a: `Z Ronda Daszyńskiego ok. ${m2Minutes("Rondo Daszyńskiego")} min, z Płockiej ok. ${m2Minutes("Płocka")} min, z Bemowa ok. ${m2Minutes("Bemowo")} min, zawsze bez przesiadki.`,
@@ -36,7 +50,7 @@ export const lineLocations = {
       },
     ],
     line: "M2",
-    updated: UPDATED,
+    updated: "2026-11-23",
   },
   "metro-m1": {
     slug: "metro-m1",

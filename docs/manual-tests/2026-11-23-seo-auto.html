@@ -1,0 +1,43 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SEO auto — 2026-11-23</title>
+<style>body{font:16px/1.55 system-ui,sans-serif;max-width:900px;margin:0 auto;padding:24px 16px;color:#17322a;background:#f7f3ea}h2{border-bottom:2px solid #17322a;padding-bottom:4px;margin-top:28px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #17322a55;padding:6px 8px;text-align:left;vertical-align:top}code{background:#0001;padding:0 3px}</style></head><body>
+<h1>SEO auto: Targówek/Bródno/Zacisze i M2 dla Woli/Śródmieścia</h1>
+<p><em>2026-11-23</em> · brief tygodnia do 2026-11-23 · hipotezy #15 i #16 (status ready)</p>
+
+<h2>Linie raportu</h2>
+<table>
+<tr><th>Hipoteza → pliki</th><th>Fraza</th><th>Sygnał w GSC</th><th>Kiedy sprawdzić</th></tr>
+<tr><td><b>#15</b> → <code>lib/locations/districts.ts</code> (wpis <code>targowek</code>), <code>lib/locations/locations.test.ts</code></td><td>nauka gry na gitarze targówek / bródno / zacisze</td><td>Impressions dla fraz <code>/targ[oó]wek|br[oó]dno|zacisze/</code> i dla strony <code>/lekcje-gitary/targowek</code> (dziś 0)</td><td>14 dni po wdrożeniu (ok. 2026-12-08 + 2–3 dni opóźnienia GSC); werdykt wraz z oknem 9.12</td></tr>
+<tr><td><b>#16</b> → <code>lib/locations/lines.ts</code> (wpis <code>metro-m2</code>), <code>lib/locations/locations.test.ts</code></td><td>nauka gry na gitarze wola / śródmieście / rondo daszyńskiego / rondo onz / świętokrzyska</td><td>Impressions dla fraz <code>/wola|[śs]r[oó]dmie[śs]cie|rondo (daszy[nń]skiego|onz)|[śs]wi[ęe]tokrzyska/</code> na <code>/lekcje-gitary/metro-m2</code> (baseline: 3 wyśw. na „bemowo”, poz. ok. 70)</td><td>14 dni po wdrożeniu; uwaga: fraza „bemowo” zostaje w opisie i treści, więc jej wyświetlenia nie powinny spaść</td></tr>
+</table>
+
+<h2>Co zmieniono</h2>
+<ul>
+<li><b>/lekcje-gitary/targowek</b> istniała, ale jako cienka strona (lead, trasa, 2 pytania FAQ, bez oferty dla dorosłych). Nie tworzyłem nowej strony, tylko ją rozbudowałem: title „Nauka gry na gitarze Targówek, Bródno, Zacisze — M2”, H1 „Nauka gry na gitarze dla dorosłych, Targówek, Bródno, Zacisze”, nowy lead, sekcja „about” (4 akapity: dla kogo, kolejne stacje M2 na wschód od Szwedzkiej, dojazd z osiedli bez stacji, godziny/cena/pierwsza lekcja), 4 pytania FAQ (2 nowe). <code>areaServed</code> rozszerzone o Zacisze. Strona ma ≥ 300 słów, cennik i rezerwację (przyciski w szablonie), JSON-LD (Service, FAQ, breadcrumb). Link ze strony głównej już jest (sekcja dojazdu czyta rejestr lokalizacji), a także ze stopki i z /lekcje-gitary.</li>
+<li><b>/lekcje-gitary/metro-m2</b>: nowy title „Nauka gry na gitarze Wola, Śródmieście — Rondo ONZ, M2”, H1 ze stacjami Rondo Daszyńskiego, Rondo ONZ, Świętokrzyska, nowy opis (Bemowo zostaje), 4 akapity „about” o dojeździe do Szwedzkiej, 2 nowe pytania FAQ (Rondo ONZ bez przesiadki; nauka od zera dla dorosłych z Woli). Link do M1 w treści opisowo, bez zmiany struktury.</li>
+<li>W obu stronach „Sala jest przy…” zamienione na „Uczę przy…” (spójnie ze stroną Praga-Północ, lekcje nie są w sali).</li>
+<li>Test: ≥ 300 słów własnej treści dla <code>targowek</code> i <code>metro-m2</code>.</li>
+</ul>
+<p>Liczby dojazdu tylko „ok. X min” z reguły 2 min na stację (<code>m2Minutes</code>), bez liczby przystanków i bez metrów/minut pieszo. Nie zmieniono cen, godzin, adresu, telefonu ani polityki prywatności.</p>
+
+<h2>Co pominięto</h2>
+<ul>
+<li>Hipotezy poza „ready” (#17, #12 itd.) nie ruszane; #17 dopiero po 9.12.</li>
+<li>Rekomendacja GA4 (zdarzenia telefon/mail/formularz) nie jest zmianą SEO tej serii.</li>
+<li>Do sprawdzenia ręcznie z briefu: „Szwedzka, 100 m” na stronie głównej (nie dotykałem strony głównej, bo hipotezy 2, 7, 8 mierzą ją do 21.11, a okno nadal trwa dla #10).</li>
+</ul>
+
+<h2>Sprawdzone automatycznie</h2>
+<table>
+<tr><td><code>npm run lint</code>, <code>npm run typecheck</code></td><td>bez błędów</td></tr>
+<tr><td><code>npm test</code></td><td>119 / 119</td></tr>
+</table>
+
+<h2>Jak sprawdzić ręcznie</h2>
+<ol>
+<li><code>npm run build &amp;&amp; npm start</code>, otwórz <code>/lekcje-gitary/targowek</code> i <code>/lekcje-gitary/metro-m2</code>: poprawny title (≤ 60 znaków), H1, sekcja „Lekcje …” z akapitami, FAQ otwiera się, brak „sali”.</li>
+<li>Źródło strony: trzy bloki JSON-LD (BreadcrumbList, FAQPage, Service), canonical na właściwy adres.</li>
+<li><code>/sitemap.xml</code>: obie strony z lastmod 2026-11-23.</li>
+<li>Search Console → Inspekcja URL obu adresów → „Poproś o zindeksowanie”.</li>
+<li>Po 14 dniach: GSC → Skuteczność → filtr strony i regex fraz z tabeli powyżej; porównaj z zerem (targówek) i 3 wyświetleniami (metro-m2). Przy kilku wyświetleniach liczy się tylko pojawienie się fraz, nie pozycja.</li>
+</ol>
+</body></html>
