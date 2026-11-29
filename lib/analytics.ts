@@ -13,7 +13,8 @@ declare global {
 
 /**
  * booking_success, waitlist_signup, phone_click oznaczysz w GA4 jako zdarzenia kluczowe (Admin → Zdarzenia kluczowe).
- * calendar_* to kroki lejka kalendarza (lib/cal-funnel) — do eksploracji „Lejek”, nie konwersje.
+ * calendar_* to kroki lejka kalendarza (lib/cal-funnel) — do eksploracji „Lejek”, nie konwersje;
+ * calendar_error = kalendarz nie wczytał się w czasie (zapasowy blok z telefonem i linkiem).
  */
 export type TrackedEvent =
   | "booking_success"
@@ -22,7 +23,8 @@ export type TrackedEvent =
   | "waitlist_signup"
   | "calendar_view"
   | "calendar_interact"
-  | "calendar_close";
+  | "calendar_close"
+  | "calendar_error";
 
 /**
  * Bez zgody gtag nie jest załadowany, więc wywołanie jest po prostu pomijane.

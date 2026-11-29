@@ -1,0 +1,29 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zapasowy blok kalendarza — 2026-11-29</title>
+<style>body{font:16px/1.55 system-ui,sans-serif;max-width:900px;margin:0 auto;padding:24px 16px;color:#17322a;background:#f7f3ea}h2{border-bottom:2px solid #173}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:6px 8px;text-align:left;vertical-align:top}code,pre{background:#e9e4d6;padding:1px 4px}img{max-width:100%;border:1px solid #bbb}</style></head><body>
+<h1>Zapasowy blok, gdy kalendarz Cal.com się nie wczyta</h1>
+<p><em>2026-11-29</em> · zadanie LG4 z „Now” notatki gitara-lekcje · analiza: vault <code>3-Zasoby/analysis/2026-11-18-vd-gl-leady.md</code></p>
+<h2>Co zmieniono</h2>
+<ul>
+<li><code>components/booking/CalEmbed.tsx</code>: jeśli w ciągu 8 s iframe Cal.com nie wyśle żadnego zdarzenia (<code>cal("on", {action:"*"})</code>), pokazuje się <code>CalFallback</code> i leci zdarzenie <code>calendar_error</code> (<code>track()</code> z <code>lib/analytics.ts</code>, ten sam mechanizm co <code>calendar_view</code>). Po porażce zamiast pustego iframe (min. 600 px) renderowany jest tylko blok.</li>
+<li><code>components/booking/CalFallback.tsx</code>: zdanie „Kalendarz się nie wczytał — zarezerwuj na cal.com albo zadzwoń.”, link <code>https://cal.com/{site.calLink}</code> i link <code>site.phoneHref</code> (numer z <code>lib/site.ts</code>). Telefon liczy się też jako <code>phone_click</code> (delegacja w <code>components/consent/Analytics.tsx</code>).</li>
+<li>Dodano <code>@playwright/test</code> (devDependency), <code>playwright.config.ts</code>, <code>e2e/calendar-fallback.spec.ts</code>, skrypt <code>npm run test:e2e</code>; <code>vitest.config.ts</code> pomija <code>e2e/</code>.</li>
+</ul>
+<p>Nie dodano: nowych cen, godzin, numerów ani obietnic.</p>
+<h2>Sprawdzone automatycznie</h2>
+<table>
+<tr><th>Co</th><th>Wynik</th></tr>
+<tr><td><code>npm run lint</code>, <code>npm run typecheck</code>, <code>npm run build</code></td><td>bez błędów</td></tr>
+<tr><td><code>npm test</code></td><td>132 / 132 (w tym 2 nowe: brak sygnału → blok z <code>https://cal.com/</code>, <code>tel:</code> i <code>calendar_error</code>; zamockowany szybki sygnał → bloku nie ma, brak <code>calendar_error</code>)</td></tr>
+<tr><td><code>npm run test:e2e</code> (po <code>npm run build</code>), <code>app.cal.com</code> zablokowany</td><td>blok widoczny po ok. 9 s (limit 10 s) z oboma linkami</td></tr>
+</table>
+<h2>Jak sprawdzić ręcznie</h2>
+<ol>
+<li><code>npm run build &amp;&amp; npm run test:e2e</code> (serwer startuje na :3411).</li>
+<li>Albo w przeglądarce: DevTools → Network → zablokuj <code>app.cal.com</code>, odśwież stronę główną, przewiń do „Rezerwacja”, odczekaj 8 s.</li>
+<li>Bez blokady kalendarz ładuje się normalnie, a blok się nie pojawia.</li>
+</ol>
+<h2>Zrzut (zablokowany app.cal.com, po 8 s, baner cookies odrzucony)</h2>
+<img src="img/2026-11-29-kalendarz-zapas.png" alt="Sekcja rezerwacji z zapasowym blokiem: zdanie, link do cal.com i telefon">
+<h2>Uwaga</h2>
+<p>Sygnałem „załadowano” jest dowolne zdarzenie z iframe Cal.com. Jeśli kalendarz wczyta się wolniej niż 8 s, zostanie zastąpiony blokiem i wyśle <code>calendar_error</code>; strona nie wraca sama do kalendarza (odświeżenie pomaga).</p>
+</body></html>

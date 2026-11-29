@@ -2,16 +2,43 @@
 
 import Cal from "@calcom/embed-react";
 import { useEffect, useState } from "react";
+import { track } from "@/lib/analytics";
 import { bookingConfig, CAL_INLINE, initCal } from "@/lib/cal";
 import { site } from "@/lib/site";
+import { CalFallback } from "./CalFallback";
+
+/** Po tylu ms bez żadnego zdarzenia z iframe Cal.com pokazujemy zapasowy blok. */
+export const CAL_LOAD_TIMEOUT_MS = 8000;
 
 /** Cal.com inline; udana rezerwacja → zdarzenie booking_success (główna konwersja w GA4), źródło wizyty w metadanych. */
 export default function CalEmbed() {
   const [config] = useState(bookingConfig);
+  const [isFailed, setIsFailed] = useState(false);
+
   useEffect(() => {
-    initCal(CAL_INLINE);
+    let isLoaded = false;
+    const timer = setTimeout(() => {
+      if (isLoaded) return;
+      setIsFailed(true);
+      track("calendar_error", { placement: "inline" });
+    }, CAL_LOAD_TIMEOUT_MS);
+    // Dowolne zdarzenie z iframe = kalendarz żyje. Zablokowany app.cal.com nie wyśle żadnego.
+    initCal(CAL_INLINE)
+      .then((cal) => {
+        cal("on", {
+          action: "*",
+          callback: () => {
+            isLoaded = true;
+            clearTimeout(timer);
+          },
+        });
+      })
+      .catch(() => {});
+    return () => clearTimeout(timer);
   }, []);
 
+  // Po porażce kalendarz znika: pusty iframe (min. 600 px) wypychałby blok poza ekran.
+  if (isFailed) return <CalFallback />;
   return (
     <Cal
       namespace={CAL_INLINE}
