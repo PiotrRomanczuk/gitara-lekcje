@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>2026-11-30 — „sala” → neutralnie + artykuł o cenach (title i opis)</title>
+<style>
+body{font:16px/1.55 system-ui,sans-serif;max-width:980px;margin:2rem auto;padding:0 1rem;color:#1a1a1a}
+h1{font-size:1.6rem}h2{margin-top:2rem;border-bottom:2px solid #1a1a1a;padding-bottom:.2rem}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid #bbb;padding:6px 8px;vertical-align:top;text-align:left}
+th{background:#eee}code{background:#f2f2f2;padding:1px 4px}.del{background:#fde8e8}.ins{background:#e6f6e6}
+</style>
+</head>
+<body>
+<h1>„Sala” → neutralnie + artykuł o cenach: title i opis</h1>
+<p><em>2026-11-30 · gałąź <code>sprint/gl-sala-cennik</code> (bez pushu, łatka) · baza <code>origin/main</code> b39e50e</em></p>
+
+<h2>Co zrobiono</h2>
+<ul>
+<li><strong>Commit 1.</strong> Lekcje odbywają się w prywatnym mieszkaniu przy ul. Szwedzkiej, więc słowo „sala” zniknęło ze stron dojazdowych (<code>lib/locations/*</code>) i z <code>lib/transit.ts</code>. Samo przeredagowanie, bez nowych faktów o ofercie (czy gitara jest na miejscu — decyzja Piotra).</li>
+<li><strong>Commit 2.</strong> Artykuł o cenach (<code>/poradnik/ile-kosztuja-lekcje-gitary</code> i <code>/en/guitar-lesson-prices-warsaw</code>) dostał <code>seoTitle</code> z kwotą i nowy opis, w którego pierwszym zdaniu jest odpowiedź. Kwota 120 zł pochodzi z <code>site.prices</code>; „50–150 zł” jest już w tabeli artykułu (PL i EN). H1 bez zmian.</li>
+</ul>
+
+<h2>Przed / po — zmienione zdania</h2>
+<table>
+<tr><th>Plik</th><th>Przed</th><th>Po</th></tr>
+<tr><td><code>lib/transit.ts</code> (opis dojazdu metrem M2)</td><td class="del">…Od wyjścia z metra do mojej sali na ul. Szwedzkiej to kilka kroków, więc po pracy zdążysz na lekcję od 18:30.</td><td class="ins">…Od wyjścia z metra na lekcję przy ul. Szwedzkiej to kilka kroków, więc po pracy zdążysz na lekcję od 18:30.</td></tr>
+<tr><td><code>lib/locations/districts.ts</code> (Białołęka, tytuł)</td><td class="del">Kilka kroków do sali</td><td class="ins">Kilka kroków od metra</td></tr>
+<tr><td><code>lib/locations/districts.ts</code> (Białołęka, tekst)</td><td class="del">${site.address.street}, tuż przy wyjściu z metra Szwedzka. (czyli „ul. Szwedzka, tuż przy…”)</td><td class="ins">Lekcje są przy ul. Szwedzkiej, tuż przy wyjściu z metra Szwedzka.</td></tr>
+<tr><td><code>lib/locations/districts.ts</code> (Praga-Południe, „Wysiadasz na Szwedzkiej”)</td><td class="del">Sala jest przy ul. Szwedzka, kilka kroków od wyjścia.</td><td class="ins">Uczę przy ul. Szwedzkiej, kilka kroków od wyjścia.</td></tr>
+<tr><td><code>lib/locations/lines.ts</code> (metro M1, „Szwedzka”)</td><td class="del">Po ok. N min wysiadasz na Szwedzkiej, sala jest kilka kroków od wyjścia.</td><td class="ins">Po ok. N min wysiadasz na Szwedzkiej, a lekcja jest kilka kroków od wyjścia.</td></tr>
+<tr><td><code>lib/locations/outskirts.ts</code> (Marki, samochód)</td><td class="del">O parkowanie przy sali zapytaj przy rezerwacji.</td><td class="ins">O parkowanie przy ul. Szwedzkiej zapytaj przy rezerwacji.</td></tr>
+<tr><td><code>lib/locations/outskirts.ts</code> (Ząbki i Zielonka, „Szwedzka”)</td><td class="del">Sala jest przy ul. Szwedzka, kilka kroków od wyjścia z metra.</td><td class="ins">Uczę przy ul. Szwedzkiej, kilka kroków od wyjścia z metra.</td></tr>
+</table>
+
+<h2>Artykuł o cenach — nowe metadane</h2>
+<table>
+<tr><th></th><th>Przed</th><th>Po</th><th>Znaki</th></tr>
+<tr><td>PL <code>&lt;title&gt;</code></td><td class="del">Ile kosztują lekcje gitary w Warszawie? | Piotr Romańczuk</td><td class="ins">Ile kosztuje lekcja gitary w Warszawie? 120 zł za 60 min</td><td>56 (limit 60)</td></tr>
+<tr><td>PL description</td><td class="del">Aktualne ceny lekcji gitary w Warszawie (2026): nauczyciele prywatni, korepetytorzy i kursy online — i na co zwrócić uwagę poza ceną.</td><td class="ins">Lekcja gitary w Warszawie kosztuje zwykle 50–150 zł za godzinę, u mnie 120 zł. Porównanie cen nauczycieli i kursów online oraz na co patrzeć poza stawką.</td><td>153 (limit 155)</td></tr>
+<tr><td>EN <code>&lt;title&gt;</code></td><td class="del">How Much Do Guitar Lessons Cost in Warsaw? (2026)</td><td class="ins">Guitar Lessons in Warsaw: 120 PLN for 60 min</td><td>44</td></tr>
+<tr><td>EN description</td><td class="del">Guitar lesson prices in Warsaw in 2026: private teachers, tutoring sites and online courses, what changes the price, and how to compare offers fairly.</td><td class="ins">Guitar lessons in Warsaw cost about 50–150 PLN per hour; mine are 120 PLN. Compare teachers and online courses, and what changes the price.</td><td>139</td></tr>
+<tr><td><code>og:description</code> (PL i EN)</td><td colspan="2">Bierze się z tego samego pola <code>description</code>, więc zmienia się razem z opisem.</td><td></td></tr>
+<tr><td><code>og:title</code> (PL i EN)</td><td colspan="2">Ustawiany osobno, z <code>article.title</code> (H1): bez zmian — „Ile kosztują lekcje gitary w Warszawie?” / „How Much Do Guitar Lessons Cost in Warsaw? (2026)”. Tak samo działają inne artykuły z <code>seoTitle</code>.</td><td></td></tr>
+</table>
+<p>EN: strona <code>app/en/[slug]/page.tsx</code> korzysta teraz z <code>seoTitle ?? title</code> (jak wersja PL).</p>
+
+<h2>Jak sprawdzić ręcznie</h2>
+<ol>
+<li><code>npm run build &amp;&amp; npm start</code>, otwórz <code>/poradnik/ile-kosztuja-lekcje-gitary</code> → źródło strony: <code>&lt;title&gt;</code> i <code>meta description</code> jak w tabeli; H1 bez zmian.</li>
+<li>To samo dla <code>/en/guitar-lesson-prices-warsaw</code>.</li>
+<li>Strony dojazdowe (<code>/lekcje-gitary/bialoleka</code>, <code>/lekcje-gitary/praga-polnoc</code>, <code>/lekcje-gitary/marki</code>, strony linii M2 i stacji kolejowych): brak słowa „sala/sali/salę”; „przy ul. Szwedzkiej” w poprawnej odmianie.</li>
+<li><code>grep -rniE "\bsal(a|i|ę|ą)\b" lib/ components/ app/</code> → pusto.</li>
+</ol>
+
+<h2>Wyniki automatyczne</h2>
+<ul>
+<li><code>npm run lint</code>, <code>npm run typecheck</code>, <code>npm test</code> (134 testy, w tym nowy <code>lib/price-article-meta.test.ts</code>), <code>npm run build</code>: zielone.</li>
+<li>Zbudowany HTML (<code>.next/server/app</code>) potwierdza <code>&lt;title&gt;</code>, <code>description</code> i <code>og:*</code> z tabeli. Przeglądarki nie użyto, więc bez zrzutów ekranu.</li>
+</ul>
+</body>
+</html>

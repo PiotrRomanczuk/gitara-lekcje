@@ -2,6 +2,8 @@
  * Rejestr artykułów poradnika — jedno źródło dla stron, listy /poradnik, sitemap i linków wewnętrznych.
  * Frazy docelowe: docs/2026-10-02-analiza-fraz-i-domen.md i docs/2026-10-03-tematy-poradnika-dorosli.md.
  */
+import { site } from "./site";
+
 export type ArticleImage = { src: string; alt: string };
 
 export type ArticleMeta = {
@@ -21,8 +23,8 @@ export const ARTICLES = {
   prices: {
     slug: "ile-kosztuja-lekcje-gitary",
     title: "Ile kosztują lekcje gitary w Warszawie?",
-    description:
-      "Aktualne ceny lekcji gitary w Warszawie (2026): nauczyciele prywatni, korepetytorzy i kursy online — i na co zwrócić uwagę poza ceną.",
+    seoTitle: `Ile kosztuje lekcja gitary w Warszawie? ${site.prices.single} zł za ${site.prices.lessonMinutes} min`,
+    description: `Lekcja gitary w Warszawie kosztuje zwykle 50–150 zł za godzinę, u mnie ${site.prices.single} zł. Porównanie cen nauczycieli i kursów online oraz na co patrzeć poza stawką.`,
     updated: "2026-11-16",
     readMinutes: 4,
     image: img("gitara-les-paul", "Gitara elektryczna typu Les Paul w kolorze miodowym"),

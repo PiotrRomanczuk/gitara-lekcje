@@ -1,5 +1,6 @@
 import { ARTICLES, articlePath, type ArticleKey, type ArticleMeta } from "./articles";
 import { EN_PATH } from "./en";
+import { site } from "./site";
 
 /**
  * Angielskie wersje wybranych artykułów — tylko tematy z lokalnym kontekstem (Warszawa), gdzie po angielsku
@@ -14,8 +15,8 @@ export const EN_ARTICLES = {
     plKey: "prices",
     slug: "guitar-lesson-prices-warsaw",
     title: "How Much Do Guitar Lessons Cost in Warsaw? (2026)",
-    description:
-      "Guitar lesson prices in Warsaw in 2026: private teachers, tutoring sites and online courses, what changes the price, and how to compare offers fairly.",
+    seoTitle: `Guitar Lessons in Warsaw: ${site.prices.single} PLN for ${site.prices.lessonMinutes} min`,
+    description: `Guitar lessons in Warsaw cost about 50–150 PLN per hour; mine are ${site.prices.single} PLN. Compare teachers and online courses, and what changes the price.`,
     updated: "2026-10-15",
     readMinutes: 4,
     image: imageOf("prices", "Honey-coloured Les Paul style electric guitar"),
