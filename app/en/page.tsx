@@ -10,14 +10,14 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 import { EN_PATH, enFaq, enMeta } from "@/lib/en";
 import { enArticleList, enArticlePath } from "@/lib/en-articles";
 import { faqSchema, localBusinessSchema } from "@/lib/schema";
-import { OG_IMAGE, site } from "@/lib/site";
+import { site } from "@/lib/site";
 import { h2, label } from "@/lib/ui";
 
 export const metadata: Metadata = {
   title: { absolute: enMeta.title },
   description: enMeta.description,
   alternates: { canonical: EN_PATH, languages: { pl: "/", en: EN_PATH, "x-default": "/" } },
-  openGraph: { locale: "en_GB", title: enMeta.title, description: enMeta.description, url: EN_PATH, images: [OG_IMAGE] },
+  openGraph: { locale: "en_GB", title: enMeta.title, description: enMeta.description, url: EN_PATH },
 };
 
 /** Strona dla obcokrajowców: <html lang> jest w layoucie (pl), więc treść ma własne lang="en". */
