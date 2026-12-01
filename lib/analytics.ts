@@ -21,6 +21,7 @@ export type TrackedEvent =
   | "cta_click"
   | "phone_click"
   | "waitlist_signup"
+  | "waitlist_failed"
   | "calendar_view"
   | "calendar_interact"
   | "calendar_close"
