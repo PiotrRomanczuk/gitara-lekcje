@@ -45,7 +45,7 @@ export function FirstGuitarArticleBody({ toc }: { toc: TocEntry[] }) {
       </p>
       <ul className={prose.ul}>
         <li><strong>Chcesz akompaniować do śpiewu, grać polskie i zagraniczne piosenki</strong> — gitara akustyczna.</li>
-        <li><strong>Słuchasz rocka, bluesa, metalu</strong> — gitara elektryczna. Jest najłatwiejsza dla palców.</li>
+        <li><strong>Słuchasz rocka, bluesa, metalu</strong> — gitara elektryczna. Cienkie struny nisko nad gryfem najłatwiej docisnąć.</li>
         <li><strong>Lubisz brzmienie klasyczne, chcesz grać palcami</strong> albo boisz się bólu palców — gitara klasyczna.</li>
         <li><strong>Nie wiesz</strong> — wybierz akustyczną. To najbardziej uniwersalny instrument na start.</li>
       </ul>

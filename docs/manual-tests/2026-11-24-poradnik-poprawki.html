@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><title>Poradnik: poprawki merytoryczne (2026-11-24)</title></head><body>
+<h1>Poradnik: poprawki merytoryczne z audytu treści</h1>
+<p><em>2026-11-24</em> · zmiany tylko w tekstach (PL i EN), bez nowych faktów o ofercie. Bez zrzutów ekranu (przeglądarka nie była uruchamiana).</p>
+<h2>Co zmieniono</h2>
+<ul>
+<li>Chwyt F: przy 1. progu struna stawia największy opór, nie „stoi najwyżej”.</li>
+<li>Piosenki: Wonderwall z Cadd9; Wild Thing w tabeli 4 akordów (A, D, E, G); kapodaster do Stand by Me (2. próg) i I’m Yours (4. próg); nagłówek „Piosenki na 4–5 akordów”.</li>
+<li>Pierwsza gitara (PL + EN): elektryczna „najłatwiejsza do dociśnięcia”, bez sprzeczności z tabelą.</li>
+<li>Ból opuszków (Duration, Hobby, Practice, FirstChords): 2–3 tyg. najmocniej, 4–6 tyg. znika.</li>
+<li>Samemu czy z nauczycielem: Fender Play jako kurs wideo.</li>
+<li>Pole <code>updated</code> podbite na 2026-11-24 w <code>lib/articles.ts</code> i <code>lib/en-articles.ts</code>.</li>
+</ul>
+<h2>Jak sprawdzić na podglądzie Vercel</h2>
+<ol>
+<li>Otwórz poradniki: chwyt F, łatwe piosenki, pierwsza gitara (PL i EN), jak długo trwa nauka, hobby, ćwiczenie, pierwsze akordy, samemu czy z nauczycielem.</li>
+<li>Sprawdź, że zdania z listy powyżej są obecne, a „stoją najwyżej” i „stopniowo, bez bólu” nie występują.</li>
+<li>Spis treści w „Piosenki na 4–5 akordów” nadal przewija do sekcji (id <code>4-akordy</code>).</li>
+</ol>
+<h2>Bramki</h2>
+<p>lint, typecheck, test (129/129), build: zielone. <code>git grep -n "stoją najwyżej\|stopniowo, bez bólu" components/</code>: pusty.</p>
+</body></html>

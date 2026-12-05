@@ -53,7 +53,7 @@ export function HobbyArticleBody({ toc }: { toc: TocEntry[] }) {
         <li><strong>Postaw gitarę na statywie</strong> w miejscu, przez które codziennie przechodzisz.</li>
         <li><strong>Umów stały termin</strong> — lekcji albo własnej sesji ćwiczeń, tak jak trening na siłowni.</li>
         <li>
-          <strong>Przetrwaj pierwsze 3–4 tygodnie.</strong> Wtedy bolą opuszki i wszystko idzie wolno. Potem robi się
+          <strong>Przetrwaj pierwsze 2–3 tygodnie.</strong> Wtedy opuszki bolą najmocniej i wszystko idzie wolno; po 4–6 tygodniach ból zwykle znika i robi się
           dużo przyjemniej.
         </li>
       </ol>

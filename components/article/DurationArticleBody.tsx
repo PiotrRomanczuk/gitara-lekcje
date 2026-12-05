@@ -75,8 +75,8 @@ export function DurationArticleBody({ toc }: { toc: TocEntry[] }) {
         <li><strong>Przerwy</strong> dłuższe niż kilka dni — część wypracowanej sprawności trzeba odbudowywać.</li>
         <li><strong>Za trudny repertuar</strong> na start — frustracja zabija motywację szybciej niż brak czasu.</li>
         <li>
-          <strong>Ból opuszek</strong> w pierwszych tygodniach. To normalne: po 2–3 tygodniach regularnego grania
-          tworzą się odciski i ból mija.
+          <strong>Ból opuszek</strong> w pierwszych tygodniach. To normalne: opuszki bolą najmocniej przez pierwsze 2–3 tygodnie;
+          po 4–6 tygodniach regularnego grania ból zwykle znika.
         </li>
         <li><strong>Źle ustawiona gitara</strong> — zbyt wysoko zawieszone struny utrudniają każdy chwyt.</li>
       </ul>

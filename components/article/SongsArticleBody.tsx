@@ -6,7 +6,7 @@ import { ArticleTable } from "./ArticleTable";
 export const songsToc: TocEntry[] = [
   { id: "2-akordy", title: "Piosenki na 2 akordy" },
   { id: "3-akordy", title: "Piosenki na 3 akordy" },
-  { id: "4-akordy", title: "Piosenki na 4 akordy" },
+  { id: "4-akordy", title: "Piosenki na 4–5 akordów" },
   { id: "polskie", title: "Polskie piosenki na ognisko" },
   { id: "jak-cwiczyc", title: "Jak przećwiczyć piosenkę, żeby wyszła" },
 ];
@@ -21,16 +21,16 @@ const twoChords = [
 const threeChords = [
   ["Bad Moon Rising", "Creedence Clearwater Revival", "D, A, G"],
   ["Twist and Shout", "The Beatles", "D, G, A"],
-  ["Wild Thing", "The Troggs", "A, D, E"],
   ["Sweet Home Alabama", "Lynyrd Skynyrd", "D, C, G"],
 ];
 
 const fourChords = [
   ["Knockin’ on Heaven’s Door", "Bob Dylan", "G, D, Am, C"],
   ["Zombie", "The Cranberries", "Em, C, G, D"],
-  ["Stand by Me", "Ben E. King", "G, Em, C, D"],
-  ["I’m Yours", "Jason Mraz", "G, D, Em, C"],
-  ["Wonderwall", "Oasis", "Em7, G, Dsus4, A7sus4 (kapodaster na 2. progu)"],
+  ["Stand by Me", "Ben E. King", "G, Em, C, D (z oryginałem: kapodaster na 2. progu)"],
+  ["I’m Yours", "Jason Mraz", "G, D, Em, C (z oryginałem: kapodaster na 4. progu)"],
+  ["Wild Thing", "The Troggs", "A, D, E, G (G–A w części „come on, hold me tight”)"],
+  ["Wonderwall", "Oasis", "Em7, G, Dsus4, A7sus4, w refrenie też Cadd9 (kapodaster na 2. progu)"],
 ];
 
 export function SongsArticleBody({ toc }: { toc: TocEntry[] }) {
@@ -80,7 +80,7 @@ export function SongsArticleBody({ toc }: { toc: TocEntry[] }) {
         <li><strong>Najpierw same zmiany chwytów</strong> — bez bicia, tylko przekładanie palców tam i z powrotem.</li>
         <li><strong>Potem proste bicie</strong>: cztery uderzenia w dół na takt. Bardziej złożone bicie dodasz później.</li>
         <li><strong>Graj wolniej, niż myślisz</strong> — płynnie i wolno jest lepiej niż szybko z przerwami.</li>
-        <li><strong>Dopiero na końcu nagranie</strong>: graj razem z oryginałem, nawet jeśli na początku nie nadążasz.</li>
+        <li><strong>Dopiero na końcu nagranie</strong>: graj razem z oryginałem (tam, gdzie trzeba, z kapodastrem — patrz tabela), nawet jeśli na początku nie nadążasz.</li>
       </ol>
       <p className={prose.p}>
         Chcesz do tego śpiewać? Mam osobny poradnik:{" "}

@@ -30,8 +30,9 @@ export function ChordFArticleBody({ toc }: { toc: TocEntry[] }) {
       <h2 id={toc[0].id} className={articleH2}>{toc[0].title}</h2>
       <p className={prose.p}>
         Pełny chwyt F to barré: palec wskazujący przyciska wszystkie sześć strun naraz, a pozostałe trzy palce
-        układają kształt akordu. Do tego dochodzi pierwszy próg — tam struny są najtwardsze, bo stoją najwyżej nad
-        gryfem. Na klasycznej i akustycznej gitarze to najtrudniejsze miejsce do barré.
+        układają kształt akordu. Do tego dochodzi pierwszy próg: tuż przy siodełku struna stawia największy opór,
+        a nadgarstek jest najmocniej zgięty. Jeśli siodełko jest za wysoko nacięte, jest jeszcze trudniej (to naprawi
+        lutnik). Na klasycznej i akustycznej gitarze to najtrudniejsze miejsce do barré.
       </p>
       <p className={prose.p}>
         Nie chodzi o siłę. Barré wymaga przede wszystkim dobrego ułożenia dłoni — siła przychodzi sama, z czasem.

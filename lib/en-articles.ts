@@ -26,7 +26,7 @@ export const EN_ARTICLES = {
     title: "Buying Your First Guitar in Warsaw: Which Type and Budget",
     description:
       "Acoustic, classical or electric? What a beginner guitar costs in Poland in PLN, how to check one in a shop, and what to avoid when buying in Warsaw.",
-    updated: "2026-10-15",
+    updated: "2026-11-24",
     readMinutes: 6,
     image: imageOf("firstGuitar", "Acoustic guitars hanging on a wall in a music shop"),
   },

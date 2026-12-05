@@ -31,7 +31,7 @@ export function PracticeArticleBody({ toc }: { toc: TocEntry[] }) {
         <strong>15–20 minut dziennie, 5 dni w tygodniu.</strong> To wystarczy, żeby po kilku tygodniach płynnie zmieniać
         podstawowe chwyty, a po kilku miesiącach grać całe piosenki. Krótkie, codzienne sesje działają lepiej niż jedna
         długa w weekend: palce i pamięć ruchowa potrzebują częstego powtarzania, a opuszki palców hartują się
-        stopniowo, bez bólu.
+        stopniowo i bolą mniej niż po jednej długiej sesji.
       </p>
       <p className={prose.p}>
         Jeśli masz więcej czasu — świetnie, ale powyżej 45 minut bez przerwy uwaga spada, a dłoń się męczy. Wtedy lepiej
