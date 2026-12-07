@@ -7,7 +7,6 @@ const price = `${site.prices.single} zł / ${site.prices.lessonMinutes} min`;
  * Tytuły i H1 zaczynają się od „Nauka gry na gitarze”: Keyword Planner 2026-10-24 pokazał popyt 10–100/mies.
  * na „nauka gry na gitarze {dzielnica}”, a prawie zero na „lekcje gitary {dzielnica}”.
  */
-const UPDATED = "2026-11-09";
 
 /** Linie metra: pełna tabela czasów z każdej stacji zamiast osobnej strony na stację. */
 export const lineLocations = {
@@ -57,10 +56,10 @@ export const lineLocations = {
     group: "metro",
     name: "Linia metra M1",
     served: [],
-    title: "Nauka gry na gitarze Mokotów, Ursynów, Żoliborz — M1",
-    description: `Nauka gry na gitarze dla Ursynowa, Mokotowa, Żoliborza i Bielan: M1 do Świętokrzyskiej, przesiadka na M2 do Szwedzkiej. Czasy przejazdu, ${price}.`,
+    title: "Nauka gry na gitarze Politechnika, Centrum, Żoliborz — M1",
+    description: `Nauka gry na gitarze dla Politechniki, Centrum, Dworca Gdańskiego, Muranowa i Żoliborza: M1 do Świętokrzyskiej, przesiadka na M2 do Szwedzkiej. ${price}.`,
     h1: "Nauka gry na gitarze dla linii M1 — przez Świętokrzyską",
-    lead: `Z M1 jedziesz do Świętokrzyskiej, przesiadasz się na M2 w stronę Bródna i po pięciu stacjach wysiadasz na Szwedzkiej. Na przesiadkę doliczam ok. ${TRANSFER_MINUTES} min.`,
+    lead: `Z M1 jedziesz do Świętokrzyskiej, przesiadasz się na M2 w stronę Bródna i wysiadasz na Szwedzkiej. Na przesiadkę doliczam ok. ${TRANSFER_MINUTES} min.`,
     areas: ["Ursynów", "Mokotów", "Śródmieście", "Muranów", "Żoliborz", "Bielany"],
     route: [
       { title: "M1 do Świętokrzyskiej", text: "Z Ursynowa i Mokotowa jedziesz w stronę Młocin, z Bielan i Żoliborza w stronę Kabat." },
@@ -68,6 +67,18 @@ export const lineLocations = {
       { title: "Szwedzka", text: `Po ok. ${m2Minutes("Świętokrzyska")} min wysiadasz na Szwedzkiej, sala jest kilka kroków od wyjścia.` },
     ],
     faq: [
+      {
+        q: "Jak dojechać na lekcję gitary z Politechniki i Centrum?",
+        a: `Z Centrum ok. ${m1Minutes("Centrum")} min, z Politechniki ok. ${m1Minutes("Politechnika")} min. Jedziesz M1 w stronę Młocin do Świętokrzyskiej, przesiadasz się na M2 w stronę Bródna i wysiadasz na Szwedzkiej.`,
+      },
+      {
+        q: "Gdzie się przesiąść z M1 na M2 po drodze na lekcję gitary?",
+        a: `Na stacji Świętokrzyska, gdzie M1 krzyżuje się z M2. Na przesiadkę doliczam ok. ${TRANSFER_MINUTES} min, a po niej jedziesz M2 w stronę Bródna ok. ${m2Minutes("Świętokrzyska")} min do Szwedzkiej.`,
+      },
+      {
+        q: "Ile jedzie się z Dworca Gdańskiego, Muranowa i Żoliborza?",
+        a: `Z Dworca Gdańskiego, czyli z Muranowa i części Żoliborza, ok. ${m1Minutes("Dworzec Gdański")} min, z Placu Wilsona ok. ${m1Minutes("Plac Wilsona")} min. Z obu stacji jedziesz M1 w stronę Kabat do Świętokrzyskiej, potem przesiadka na M2.`,
+      },
       {
         q: "Ile jedzie się na lekcję gitary z Ursynowa?",
         a: `Z Kabat ok. ${m1Minutes("Kabaty")} min, z Ursynowa ok. ${m1Minutes("Ursynów")} min, z Wilanowskiej ok. ${m1Minutes("Wilanowska")} min, z jedną przesiadką na Świętokrzyskiej.`,
@@ -78,6 +89,6 @@ export const lineLocations = {
       },
     ],
     line: "M1",
-    updated: UPDATED,
+    updated: "2026-12-07",
   },
 } satisfies Record<string, LocationMeta>;

@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { ARTICLES, articlePath } from "@/lib/articles";
+import { BOOKING_HREF } from "@/lib/site";
 import { ArticleEndCta, InlineBookingCta, articleH2, prose, type TocEntry } from "./ArticleParts";
 import { ArticleTable } from "./ArticleTable";
 
 export const firstGuitarToc: TocEntry[] = [
   { id: "roznice", title: "Akustyczna, klasyczna czy elektryczna — czym się różnią?" },
   { id: "ktora-wybrac", title: "Którą wybrać? Zdecyduje muzyka" },
+  { id: "akustyczna-dla-poczatkujacych", title: "Gitara akustyczna dla początkujących: akustyczna czy klasyczna?" },
   { id: "ile-wydac", title: "Ile kosztuje gitara dla początkujących?" },
   { id: "w-sklepie", title: "Jak sprawdzić gitarę w sklepie" },
   { id: "czego-unikac", title: "Czego unikać przy pierwszym zakupie" },
@@ -54,13 +56,25 @@ export function FirstGuitarArticleBody({ toc }: { toc: TocEntry[] }) {
         <Link href={articlePath(ARTICLES.electric)} className="underline">poradnik o nauce gry na gitarze elektrycznej</Link>.
       </p>
       <h2 id={toc[2].id} className={articleH2}>{toc[2].title}</h2>
+      <p className={prose.p}>
+        Jeśli chcesz śpiewać i grać piosenki, wybierz akustyczną: ma stalowe struny, głośniejsze i jaśniejsze brzmienie.
+        Klasyczna ma nylonowe struny, które mniej bolą palce, i szerszy gryf, więc lepiej pasuje do grania palcami i
+        spokojniejszej muzyki. Dla większości dorosłych na start dobra jest akustyczna, a klasyczna, jeśli boisz się
+        bólu palców.
+      </p>
+      <p className={prose.p}>
+        Nie jesteś pewien wyboru?{" "}
+        <Link href={BOOKING_HREF} className="underline">Zapisz się na listę oczekujących lub umów pierwszą lekcję</Link>
+        {" "}i razem ocenimy Twoją gitarę.
+      </p>
+      <h2 id={toc[3].id} className={articleH2}>{toc[3].title}</h2>
       <ArticleTable head={["Rodzaj", "Rozsądny budżet", "Uwagi"]} rows={budgets} caption="Ceny orientacyjne, nowe instrumenty, 2026" />
       <p className={prose.p}>
         Na start dobrze sprawdzają się modele marek takich jak Yamaha, Cort czy Harley Benton. Używana gitara z OLX też
         jest dobrym wyborem, jeśli obejrzysz ją przed zakupem — najlepiej z kimś, kto gra.
       </p>
       <InlineBookingCta />
-      <h2 id={toc[3].id} className={articleH2}>{toc[3].title}</h2>
+      <h2 id={toc[4].id} className={articleH2}>{toc[4].title}</h2>
       <ol className={prose.ol}>
         <li>
           <strong>Wysokość strun nad gryfem (akcja).</strong> Na 12. progu struny nie powinny stać wyżej niż ok. 3 mm
@@ -74,7 +88,7 @@ export function FirstGuitarArticleBody({ toc }: { toc: TocEntry[] }) {
           sklepach muzycznych to niewielki koszt, a różnica w wygodzie jest ogromna.
         </li>
       </ol>
-      <h2 id={toc[4].id} className={articleH2}>{toc[4].title}</h2>
+      <h2 id={toc[5].id} className={articleH2}>{toc[5].title}</h2>
       <ul className={prose.ul}>
         <li><strong>Najtańszych zestawów z marketu</strong> — gitara „za 200 zł z pokrowcem i stroikiem” często nie stroi.</li>
         <li><strong>Kupowania „na zapas”</strong> drogiego instrumentu, zanim wiesz, co lubisz grać.</li>

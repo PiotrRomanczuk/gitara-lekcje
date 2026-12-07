@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEO auto 2026-12-07: hipotezy #12, #19, #21</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:900px;margin:2rem auto;padding:0 1rem;line-height:1.5;color:#111}
+table{border-collapse:collapse;width:100%;margin:1rem 0}
+th,td{border:1px solid #bbb;padding:.5rem;text-align:left;vertical-align:top;font-size:.92rem}
+th{background:#f2f2f2}
+code{background:#f2f2f2;padding:0 .25rem}
+</style>
+</head>
+<body>
+<h1>SEO auto: tydzień do 2026-12-07</h1>
+<p>Wykonane hipotezy ze statusem ready: #12, #19, #21. Każda to osobna, mała zmiana. Dane GSC mają 2–3 dni opóźnienia, a wolumeny są małe (1–6 wyświetleń na frazę), więc to testy bez gwarancji.</p>
+
+<h2>Raport zmian</h2>
+<table>
+<thead><tr><th>Hipoteza</th><th>Pliki</th><th>Fraza</th><th>Sygnał w GSC</th><th>Kiedy sprawdzić</th></tr></thead>
+<tbody>
+<tr>
+<td>#12 Stacje M1 i FAQ przesiadki</td>
+<td><code>lib/locations/lines.ts</code> (wpis <code>metro-m1</code>)</td>
+<td>nauka gry na gitarze Politechnika / Centrum / Dworzec Gdański / Muranów / Żoliborz</td>
+<td>Wyświetlenia dla fraz <code>/[żz]oliborz|muran[oó]w|centrum|dworzec gda[nń]ski|politechnika/</code> na stronie <code>/lekcje-gitary/metro-m1</code> (dotąd 0 na te frazy; 2 wyświetlenia były na frazy o Ursynowie).</td>
+<td>Pierwszy odczyt ok. 2026-12-21 (14 dni), werdykt ok. 2027-01-04 (28 dni).</td>
+</tr>
+<tr>
+<td>#19 Tarchomin na podstronie Białołęka</td>
+<td><code>lib/locations/districts.ts</code> (wpis <code>bialoleka</code>, pole <code>lead</code>)</td>
+<td>nauka gry na gitarze tarchomin</td>
+<td>Wyświetlenia i pozycja dla <code>/tarchomin|bia[łl]o[łl][ęe]ka/</code> na <code>/lekcje-gitary/bialoleka</code> (baseline: 6 wyświetleń, poz. 12,0).</td>
+<td>Odczyt ok. 2026-12-21, werdykt ok. 2027-01-04.</td>
+</tr>
+<tr>
+<td>#21 H2 akustyczna dla początkujących</td>
+<td><code>components/article/FirstGuitarArticleBody.tsx</code>, <code>lib/articles.ts</code> (tylko data <code>updated</code>)</td>
+<td>gitara akustyczna dla początkujących; gitara akustyczna a klasyczna</td>
+<td>Pozycja dla <code>/gitara (akustyczna )?dla pocz[ąa]tkuj[ąa]cych|gitara akustyczna a klasyczna/</code> na <code>/poradnik/jaka-gitara-na-poczatek</code> (baseline: poz. ok. 30–77, 2–3 wyświetlenia na frazę).</td>
+<td>Odczyt ok. 2026-12-21, werdykt ok. 2027-01-04.</td>
+</tr>
+</tbody>
+</table>
+
+<h2>Co dokładnie zmieniono</h2>
+<h3>#12 /lekcje-gitary/metro-m1</h3>
+<ul>
+<li>Title: „Nauka gry na gitarze Politechnika, Centrum, Żoliborz — M1” (bez Mokotowa i Ursynowa).</li>
+<li>Description: centralne stacje (Politechnika, Centrum, Dworzec Gdański, Muranów, Żoliborz), przesiadka na Świętokrzyskiej, cena.</li>
+<li>Lead: usunięto liczbę przystanków („po pięciu stacjach”), zostaje przesiadka z czasem z <code>TRANSFER_MINUTES</code>.</li>
+<li>Trzy nowe pytania FAQ na początku listy: dojazd z Politechniki i Centrum, miejsce przesiadki (Świętokrzyska), czasy z Dworca Gdańskiego i Placu Wilsona. Czasy liczone funkcjami <code>m1Minutes</code> i <code>m2Minutes</code> z <code>lib/locations/metro.ts</code>, bez nowych liczb ręcznych. FAQ trafia też do JSON-LD (<code>faqSchema</code>).</li>
+<li>Stare pytania o Ursynów i Żoliborz/Bielany zostały (strona dostawała na nie wyświetlenia).</li>
+</ul>
+<h3>#19 /lekcje-gitary/bialoleka</h3>
+<ul>
+<li>Pierwszy akapit (lead) zaczyna się od Tarchomina i ma zdanie o dojeździe z Białołęki i Targówka metrem M2 do stacji Szwedzka. Bez metrów i minut pieszo. H1 i title już zawierały Tarchomin i nie ruszano ich.</li>
+</ul>
+<h3>#21 /poradnik/jaka-gitara-na-poczatek</h3>
+<ul>
+<li>Nowy H2 „Gitara akustyczna dla początkujących: akustyczna czy klasyczna?” (wpis w spisie treści, id <code>akustyczna-dla-poczatkujacych</code>) z odpowiedzią w 3 zdaniach i linkiem do listy oczekujących / rezerwacji (<code>/#rezerwacja</code>). Title i description bez zmian.</li>
+<li>Zmieniono daty <code>updated</code> (lastmod) dla trzech stron na 2026-12-07.</li>
+</ul>
+
+<h2>Jak sprawdzić ręcznie</h2>
+<ol>
+<li><code>npm run dev</code>, otwórz <code>/lekcje-gitary/metro-m1</code>: w zakładce widać nowy title, w źródle strony description z Politechniką i Centrum, na stronie trzy nowe pytania FAQ nad pytaniem o Ursynów; pierwsze pytanie jest rozwinięte.</li>
+<li>W źródle <code>/lekcje-gitary/metro-m1</code> znajdź blok JSON-LD <code>FAQPage</code>: ma 5 pytań.</li>
+<li>Otwórz <code>/lekcje-gitary/bialoleka</code>: pod H1 akapit zaczyna się od „Na Tarchominie i w reszcie Białołęki…”.</li>
+<li>Otwórz <code>/poradnik/jaka-gitara-na-poczatek</code>: w spisie treści jest nowa pozycja (III), a kliknięcie przewija do nowego H2; link w akapicie CTA prowadzi do <code>/#rezerwacja</code>. Numeracja kolejnych pozycji spisu przesunęła się o jeden.</li>
+<li>Bramki: <code>npm run lint</code>, <code>npm run typecheck</code>, <code>npm test</code> przechodzą.</li>
+<li>Po wdrożeniu w GSC: Inspekcja adresu URL dla trzech adresów, następnie „Poproś o zindeksowanie”.</li>
+</ol>
+
+<h2>Uwagi</h2>
+<ul>
+<li>Nie zmieniono cen, godzin, adresu, telefonu ani polityki prywatności. Nie dodano nowych stron ani dzielnic spoza zakresu.</li>
+<li>Strony, które mają otwarte okna pomiarowe (praga-polnoc, targowek, metro-m2, ile-kosztuja, artykuł dla dorosłych), nie były dotykane.</li>
+<li>Przy 1–6 wyświetleniach na frazę brak ruchu nie jest wnioskiem. Werdykt ma sens dopiero po 28 dniach.</li>
+</ul>
+</body>
+</html>
