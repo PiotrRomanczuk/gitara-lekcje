@@ -2,7 +2,7 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<title>2026-11-30 — „sala” → neutralnie + artykuł o cenach (title i opis)</title>
+<title>2026-11-30 — artykuł o cenach (title i opis)</title>
 <style>
 body{font:16px/1.55 system-ui,sans-serif;max-width:980px;margin:2rem auto;padding:0 1rem;color:#1a1a1a}
 h1{font-size:1.6rem}h2{margin-top:2rem;border-bottom:2px solid #1a1a1a;padding-bottom:.2rem}
@@ -11,26 +11,13 @@ th{background:#eee}code{background:#f2f2f2;padding:1px 4px}.del{background:#fde8
 </style>
 </head>
 <body>
-<h1>„Sala” → neutralnie + artykuł o cenach: title i opis</h1>
-<p><em>2026-11-30 · gałąź <code>sprint/gl-sala-cennik</code> (bez pushu, łatka) · baza <code>origin/main</code> b39e50e</em></p>
+<h1>Artykuł o cenach: title i opis</h1>
+<p><em>2026-11-30 · gałąź <code>sprint/gl-og-cennik</code> · nałożone na main c14370e 2026-12-15</em></p>
 
 <h2>Co zrobiono</h2>
 <ul>
-<li><strong>Commit 1.</strong> Lekcje odbywają się w prywatnym mieszkaniu przy ul. Szwedzkiej, więc słowo „sala” zniknęło ze stron dojazdowych (<code>lib/locations/*</code>) i z <code>lib/transit.ts</code>. Samo przeredagowanie, bez nowych faktów o ofercie (czy gitara jest na miejscu — decyzja Piotra).</li>
-<li><strong>Commit 2.</strong> Artykuł o cenach (<code>/poradnik/ile-kosztuja-lekcje-gitary</code> i <code>/en/guitar-lesson-prices-warsaw</code>) dostał <code>seoTitle</code> z kwotą i nowy opis, w którego pierwszym zdaniu jest odpowiedź. Kwota 120 zł pochodzi z <code>site.prices</code>; „50–150 zł” jest już w tabeli artykułu (PL i EN). H1 bez zmian.</li>
+<li> Artykuł o cenach (<code>/poradnik/ile-kosztuja-lekcje-gitary</code> i <code>/en/guitar-lesson-prices-warsaw</code>) dostał <code>seoTitle</code> z kwotą i nowy opis, w którego pierwszym zdaniu jest odpowiedź. Kwota 120 zł pochodzi z <code>site.prices</code>; „50–150 zł” jest już w tabeli artykułu (PL i EN). H1 bez zmian.</li>
 </ul>
-
-<h2>Przed / po — zmienione zdania</h2>
-<table>
-<tr><th>Plik</th><th>Przed</th><th>Po</th></tr>
-<tr><td><code>lib/transit.ts</code> (opis dojazdu metrem M2)</td><td class="del">…Od wyjścia z metra do mojej sali na ul. Szwedzkiej to kilka kroków, więc po pracy zdążysz na lekcję od 18:30.</td><td class="ins">…Od wyjścia z metra na lekcję przy ul. Szwedzkiej to kilka kroków, więc po pracy zdążysz na lekcję od 18:30.</td></tr>
-<tr><td><code>lib/locations/districts.ts</code> (Białołęka, tytuł)</td><td class="del">Kilka kroków do sali</td><td class="ins">Kilka kroków od metra</td></tr>
-<tr><td><code>lib/locations/districts.ts</code> (Białołęka, tekst)</td><td class="del">${site.address.street}, tuż przy wyjściu z metra Szwedzka. (czyli „ul. Szwedzka, tuż przy…”)</td><td class="ins">Lekcje są przy ul. Szwedzkiej, tuż przy wyjściu z metra Szwedzka.</td></tr>
-<tr><td><code>lib/locations/districts.ts</code> (Praga-Południe, „Wysiadasz na Szwedzkiej”)</td><td class="del">Sala jest przy ul. Szwedzka, kilka kroków od wyjścia.</td><td class="ins">Uczę przy ul. Szwedzkiej, kilka kroków od wyjścia.</td></tr>
-<tr><td><code>lib/locations/lines.ts</code> (metro M1, „Szwedzka”)</td><td class="del">Po ok. N min wysiadasz na Szwedzkiej, sala jest kilka kroków od wyjścia.</td><td class="ins">Po ok. N min wysiadasz na Szwedzkiej, a lekcja jest kilka kroków od wyjścia.</td></tr>
-<tr><td><code>lib/locations/outskirts.ts</code> (Marki, samochód)</td><td class="del">O parkowanie przy sali zapytaj przy rezerwacji.</td><td class="ins">O parkowanie przy ul. Szwedzkiej zapytaj przy rezerwacji.</td></tr>
-<tr><td><code>lib/locations/outskirts.ts</code> (Ząbki i Zielonka, „Szwedzka”)</td><td class="del">Sala jest przy ul. Szwedzka, kilka kroków od wyjścia z metra.</td><td class="ins">Uczę przy ul. Szwedzkiej, kilka kroków od wyjścia z metra.</td></tr>
-</table>
 
 <h2>Artykuł o cenach — nowe metadane</h2>
 <table>
@@ -48,8 +35,6 @@ th{background:#eee}code{background:#f2f2f2;padding:1px 4px}.del{background:#fde8
 <ol>
 <li><code>npm run build &amp;&amp; npm start</code>, otwórz <code>/poradnik/ile-kosztuja-lekcje-gitary</code> → źródło strony: <code>&lt;title&gt;</code> i <code>meta description</code> jak w tabeli; H1 bez zmian.</li>
 <li>To samo dla <code>/en/guitar-lesson-prices-warsaw</code>.</li>
-<li>Strony dojazdowe (<code>/lekcje-gitary/bialoleka</code>, <code>/lekcje-gitary/praga-polnoc</code>, <code>/lekcje-gitary/marki</code>, strony linii M2 i stacji kolejowych): brak słowa „sala/sali/salę”; „przy ul. Szwedzkiej” w poprawnej odmianie.</li>
-<li><code>grep -rniE "\bsal(a|i|ę|ą)\b" lib/ components/ app/</code> → pusto.</li>
 </ol>
 
 <h2>Wyniki automatyczne</h2>
