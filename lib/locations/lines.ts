@@ -4,11 +4,10 @@ import type { LocationMeta } from "./types";
 
 const price = `${site.prices.single} zł / ${site.prices.lessonMinutes} min`;
 /**
+ * Linie metra: pełna tabela czasów z każdej stacji zamiast osobnej strony na stację.
  * Tytuły i H1 zaczynają się od „Nauka gry na gitarze”: Keyword Planner 2026-10-24 pokazał popyt 10–100/mies.
  * na „nauka gry na gitarze {dzielnica}”, a prawie zero na „lekcje gitary {dzielnica}”.
  */
-
-/** Linie metra: pełna tabela czasów z każdej stacji zamiast osobnej strony na stację. */
 export const lineLocations = {
   "metro-m2": {
     slug: "metro-m2",
