@@ -19,8 +19,8 @@ describe("karty OG", () => {
   });
 });
 
-// Wymaga wcześniejszego `npm run build` (bez builda testy są pomijane).
-describe.skipIf(!isBuilt)("OG po buildzie", () => {
+// Wymaga wcześniejszego `npm run build` (lokalnie bez builda testy są pomijane, w CI brak builda to błąd).
+describe.skipIf(!isBuilt && !process.env.CI)("OG po buildzie", () => {
   for (const route of ROUTES) {
     it(`${route.name}: meta og:image 1200×630 wskazuje wygenerowany obraz`, () => {
       const html = readFileSync(join(APP, route.html), "utf8");

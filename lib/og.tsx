@@ -20,7 +20,7 @@ export const OG_CARDS = {
     alt: `Guitar lessons in Warsaw — ${site.district}`,
     eyebrow: site.teacherName,
     headline: "Guitar lessons — Warsaw",
-    subline: `${site.district} · Metro M2 Szwedzka`,
+    subline: `${site.district} · ${site.address.transitEn}`,
   },
 } as const;
 
