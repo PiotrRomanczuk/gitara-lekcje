@@ -26,6 +26,13 @@
 <img src="img/2026-11-29-kalendarz-zapas.png" alt="Sekcja rezerwacji z zapasowym blokiem: zdanie, link do cal.com i telefon">
 <h2>Uwaga</h2>
 <p>Sygnałem „załadowano” jest dowolne zdarzenie z iframe Cal.com. Jeśli kalendarz wczyta się wolniej niż 8 s, zostanie zastąpiony blokiem i wyśle <code>calendar_error</code>; strona nie wraca sama do kalendarza (odświeżenie pomaga).</p>
+<h2>Poprawki r1 (2026-12-15)</h2>
+<ul>
+<li>E2E uruchomione lokalnie (build + <code>npm run test:e2e</code>): 1 test, przeszedł w 11,1 s; dodany osobny job <code>e2e</code> w <code>check.yml</code>.</li>
+<li>Po 8 s zapas się pokazuje, ale <code>&lt;Cal&gt;</code> zostaje w DOM (klasa <code>hidden</code>); gdy kalendarz zgłosi wczytanie później, zapas znika i kalendarz wraca. Zdarzenie <code>calendar_error</code> ma teraz <code>reason: "timeout"</code>. Test jednostkowy: „kalendarz wczytany po limicie → zapas znika”.</li>
+<li>Zapas ma wersję EN (na <code>/en</code>, wybór po ścieżce): tłumaczenie istniejących zdań, ten sam link i telefon z <code>lib/site.ts</code>. Test jednostkowy dla EN.</li>
+<li>Ręcznie: zablokuj app.cal.com, poczekaj 8 s (zapas widoczny); odblokuj/wczytaj kalendarz po limicie (zapas znika); powtórz na <code>/en</code>.</li>
+</ul>
 </body></html>
 
 <!-- nałożone na main c14370e 2026-12-15 -->
