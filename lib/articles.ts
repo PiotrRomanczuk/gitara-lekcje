@@ -53,7 +53,7 @@ export const ARTICLES = {
     seoTitle: "Jaka gitara na początek? Akustyczna, klasyczna, elektryk",
     description:
       "Jaka gitara na początek dla dorosłego: akustyczna, klasyczna czy elektryczna, ile wydać na pierwszy instrument i jak sprawdzić go w sklepie.",
-    updated: "2026-11-24",
+    updated: "2026-12-07",
     readMinutes: 7,
     image: img("sklep-z-gitarami", "Gitary akustyczne zawieszone na ścianie w sklepie muzycznym"),
   },

@@ -69,7 +69,7 @@ export const districtLocations = {
     title: "Nauka gry na gitarze Białołęka, Tarchomin — M2",
     description: `Nauka gry na gitarze dla mieszkańców Białołęki: autobusem do metra Bródno, potem ok. ${m2Minutes("Bródno")} min M2 do Szwedzkiej. Lekcje dla dorosłych, ${price}.`,
     h1: "Nauka gry na gitarze dla Białołęki — Tarchomin, Nowodwory, Żerań",
-    lead: `Na Białołęce nie ma metra, ale do linii M2 jest blisko: najbliższe stacje to Bródno i Kondratowicza. Stamtąd do Szwedzkiej jedziesz ${m2Minutes("Kondratowicza")}–${m2Minutes("Bródno")} minut bez przesiadki.`,
+    lead: `Na Tarchominie i w reszcie Białołęki nie ma metra. Z Tarchomina dojeżdżasz autobusem do stacji Bródno lub Kondratowicza, a stamtąd metrem M2 do Szwedzkiej bez przesiadki, ${m2Minutes("Kondratowicza")}–${m2Minutes("Bródno")} minut. Na Targówku metro jest na miejscu: wsiadasz na swojej stacji i jedziesz tą samą linią.`,
     areas: ["Tarchomin", "Nowodwory", "Żerań", "Choszczówka", "Białołęka Dworska", "Henryków", "Grodzisk"],
     route: [
       {
@@ -92,7 +92,7 @@ export const districtLocations = {
         a: "To zależy od części Żerania. Obie stacje są na linii M2: z Bródna jedziesz w stronę centrum, z Dworca Wileńskiego jedną stację w stronę Bródna. Wybierz tę, do której masz krótszy dojazd autobusem lub tramwajem.",
       },
     ],
-    updated: UPDATED,
+    updated: "2026-12-07",
   },
   "praga-poludnie": {
     slug: "praga-poludnie",
