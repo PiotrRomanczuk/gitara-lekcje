@@ -112,7 +112,7 @@ export const ARTICLES = {
     title: "Jak grać na gitarze i śpiewać jednocześnie? 6 kroków, które działają",
     seoTitle: "Jak grać na gitarze i śpiewać jednocześnie? 6 kroków",
     description:
-      "Ręce i głos się rozjeżdżają? Metoda w 6 krokach: od mruczenia melodii, przez bicie „na automacie”, do całej piosenki — i jak dobrać tonację.",
+      "Jak grać i śpiewać jednocześnie? Ćwicz krok po kroku: od mruczenia melodii, przez bicie „na automacie”, do całej piosenki.",
     updated: "2026-10-03",
     readMinutes: 5,
     image: img("spiew-i-gitara-mikrofon", "Kobieta śpiewa do mikrofonu i gra na gitarze akustycznej"),
@@ -122,7 +122,7 @@ export const ARTICLES = {
     title: "Gitara czy pianino? Co łatwiejsze dla dorosłego — uczciwe porównanie",
     seoTitle: "Gitara czy pianino? Co łatwiejsze dla dorosłego",
     description:
-      "Gitara czy pianino po 30-tce: który instrument szybciej daje pierwszy utwór, ile kosztuje sprzęt na start i jak wybrać pod muzykę, którą lubisz.",
+      "Gitara czy pianino? Co łatwiejsze dla dorosłego: pianino na pierwsze dni, gitara do pierwszej piosenki. Wybierz pod muzykę, którą lubisz.",
     updated: "2026-10-03",
     readMinutes: 4,
     image: img("klawisze-pianina", "Czarno-białe zbliżenie klawiszy pianina"),
@@ -162,7 +162,7 @@ export const ARTICLES = {
     title: "Ból palców przy nauce gry na gitarze: ile trwa i co pomaga",
     seoTitle: "Ból palców przy nauce gry na gitarze: ile trwa i co pomaga",
     description:
-      "Bolą Cię opuszki od gitary? Ile trwa ból, zanim pojawią się zrogowacenia, co go łagodzi (struny, ustawienie gitary) i kiedy to sygnał ostrzegawczy.",
+      "Ból palców przy nauce gitary jest normalny. Sprawdź, jak ćwiczyć, żeby minął szybciej, i kiedy warto zapytać nauczyciela.",
     updated: "2026-10-14",
     readMinutes: 5,
     image: img("palce-na-strunach", "Czarno-białe zbliżenie palców dociskających struny gitary elektrycznej"),
