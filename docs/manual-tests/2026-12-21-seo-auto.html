@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEO auto 2026-12-21: hipotezy #24, #22, #23</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:900px;margin:2rem auto;padding:0 1rem;line-height:1.5;color:#111}
+table{border-collapse:collapse;width:100%;margin:1rem 0}
+th,td{border:1px solid #bbb;padding:.5rem;text-align:left;vertical-align:top;font-size:.92rem}
+th{background:#f2f2f2}
+code{background:#f2f2f2;padding:0 .25rem}
+</style>
+</head>
+<body>
+<h1>SEO auto: tydzień do 2026-12-21</h1>
+<p>Wykonane hipotezy ready: #24, #22, #23. Każda to zmiana samego meta description w <code>lib/articles.ts</code> (title i treść bez zmian). Wolumeny są małe (10–27 wyświetleń na stronę, 0 kliknięć), więc to test CTR, nie gwarancja.</p>
+
+<h2>Raport zmian</h2>
+<table>
+<thead><tr><th>Hipoteza</th><th>Pliki</th><th>Fraza</th><th>Sygnał w GSC</th><th>Kiedy sprawdzić</th></tr></thead>
+<tbody>
+<tr>
+<td>#24 Description „gitara czy pianino”</td>
+<td><code>lib/articles.ts</code> (<code>guitarOrPiano.description</code>)</td>
+<td>gitara czy pianino</td>
+<td>CTR dla fraz <code>/gitara.*pianino|pianino.*gitara/</code> na <code>/poradnik/gitara-czy-pianino</code> (baseline: 27 wyświetleń, poz. 5,8, 0 kliknięć).</td>
+<td>Odczyt po 14 dniach od wdrożenia, werdykt po 28.</td>
+</tr>
+<tr>
+<td>#22 Description o bólu palców</td>
+<td><code>lib/articles.ts</code> (<code>fingerPain.description</code>)</td>
+<td>ból palców przy nauce gitary</td>
+<td>CTR dla fraz <code>/b[óo]l pal[cć]w/</code> na <code>/poradnik/bol-palcow-przy-nauce-gry-na-gitarze</code> (baseline: 16 wyświetleń, poz. 5,7, 0 kliknięć).</td>
+<td>Odczyt po 14 dniach, werdykt po 28.</td>
+</tr>
+<tr>
+<td>#23 Description „grać i śpiewać”</td>
+<td><code>lib/articles.ts</code> (<code>singing.description</code>)</td>
+<td>jak grać i śpiewać jednocześnie</td>
+<td>CTR dla fraz <code>/gra[ćc] i [śs]piewa[ćc]/</code> na <code>/poradnik/jak-grac-i-spiewac-jednoczesnie</code> (baseline: 10 wyświetleń, poz. 4,1, 0 kliknięć w ostatnim oknie).</td>
+<td>Odczyt po 14 dniach, werdykt po 28.</td>
+</tr>
+</tbody>
+</table>
+
+<h2>Co dokładnie zmieniono</h2>
+<ul>
+<li>#24: „Gitara czy pianino? Co łatwiejsze dla dorosłego: pianino na pierwsze dni, gitara do pierwszej piosenki. Wybierz pod muzykę, którą lubisz.” Rozstrzygnięcie zgodne z treścią artykułu.</li>
+<li>#22: „Ból palców przy nauce gitary jest normalny. Sprawdź, jak ćwiczyć, żeby minął szybciej, i kiedy warto zapytać nauczyciela.” (treść dokładnie z briefu).</li>
+<li>#23: „Jak grać i śpiewać jednocześnie? Ćwicz krok po kroku: od mruczenia melodii, przez bicie „na automacie”, do całej piosenki.”</li>
+</ul>
+
+<h2>Jak sprawdzić ręcznie</h2>
+<ol>
+<li><code>npm run dev</code>, w źródle każdej z trzech stron <code>/poradnik/…</code> sprawdź <code>&lt;meta name="description"&gt;</code> i <code>og:description</code>.</li>
+<li>Title, treść i data <code>updated</code> bez zmian.</li>
+<li>Test <code>lib/articles.test.ts</code> pilnuje długości description (≤ 155 znaków).</li>
+<li>Po wdrożeniu w GSC: Inspekcja adresu URL, „Poproś o zindeksowanie”.</li>
+</ol>
+
+<h2>Uwagi</h2>
+<ul>
+<li>Nie ruszano stron w oknach pomiarowych (ile-kosztuja, artykuł dla dorosłych, praga-polnoc, jaka-gitara, bialoleka, metro-m1).</li>
+<li>Marki/Ząbki bez rozwijania do weryfikacji wizytówki. Nie zmieniono cen, godzin, adresu ani telefonu.</li>
+</ul>
+</body>
+</html>
