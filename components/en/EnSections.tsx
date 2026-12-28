@@ -42,7 +42,7 @@ export function EnPricing() {
         ))}
       </div>
       <p className="m-0 border-t border-ink pt-4 text-[15px] text-ink-muted">
-        <strong className="text-ink">Payment:</strong> cash, bank transfer or BLIK. <strong className="text-ink">Cancellation:</strong>{" "}
+        <strong className="text-ink">Payment:</strong> cash, bank transfer or BLIK (Polish mobile payment). <strong className="text-ink">Cancellation:</strong>{" "}
         free up to {site.cancelHours} hours before the lesson.
       </p>
     </section>
@@ -54,10 +54,10 @@ export function EnLocation() {
     <section id="location" className="container-page section-gap flex flex-col gap-[clamp(24px,3vw,40px)]">
       <div className="flex flex-col gap-4">
         <SectionLabel num="02">Location</SectionLabel>
-        <h2 className={h2}>Praga-Północ, next to Metro M2 Szwedzka</h2>
+        <h2 className={h2}>Praga-Północ (Praga North), next to Metro M2 Szwedzka</h2>
         <p className="m-0 max-w-[720px] text-[clamp(17px,1.5vw,20px)] leading-[1.5] text-ink-muted">
-          Lessons take place at {site.address.street}, {site.address.postalCode} {site.city}, a short walk from the
-          Szwedzka exit. Lesson hours: {enHours}. Travel times are estimates (about 2 minutes per metro stop).
+          Lessons take place on Szwedzka Street ({site.address.street}, {site.address.postalCode} Warsaw), a short walk from
+          the Szwedzka metro exit. Lesson hours: {enHours}; weekends as shown in the booking calendar. Travel times are estimates (about 2 minutes per metro stop).
         </p>
       </div>
       <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,340px),1fr))] gap-6">

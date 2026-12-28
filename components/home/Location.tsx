@@ -17,8 +17,8 @@ export function Location() {
         <SectionLabel num="07">Gdzie</SectionLabel>
         <h2 className={h2}>Lekcje gitary {site.districtLocative}, przy metrze Szwedzka</h2>
         <p className="m-0 max-w-[720px] text-[clamp(17px,1.5vw,20px)] leading-[1.5] text-ink-muted">
-          Uczę stacjonarnie na {site.address.street}, kilka kroków od stacji metra M2. Dojazd z Pragi, Targówka, Bródna
-          i Śródmieścia bez przesiadek — lekcje po pracy od 18:30.
+          Uczę stacjonarnie przy {site.address.streetLocative}, kilka kroków od stacji metra M2. Dojazd z Pragi, Targówka,
+          Bródna i Śródmieścia bez przesiadek — w tygodniu lekcje po pracy od 18:30, w weekend według kalendarza.
         </p>
       </div>
       <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,340px),1fr))] gap-6">

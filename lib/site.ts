@@ -17,6 +17,8 @@ export const site = {
   phoneHref: "tel:+48513602768" as string,
   address: {
     street: "ul. Szwedzka",
+    /** Do zdań „przy …”, „na …” (miejscownik). */
+    streetLocative: "ul. Szwedzkiej",
     postalCode: "03-420",
     transit: "Metro M2, stacja Szwedzka",
     transitEn: "Metro M2 Szwedzka",

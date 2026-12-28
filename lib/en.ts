@@ -17,27 +17,27 @@ export const enMeta = {
 export const enHours = `Mon–Fri ${weekdays.opens}–${weekdays.closes}`;
 
 export const enFacts = [
-  { value: `${prices.single} zł`, caption: `per ${prices.lessonMinutes}-minute lesson` },
+  { value: `${prices.single} PLN`, caption: `per ${prices.lessonMinutes}-minute lesson` },
   { value: "EN / PL", caption: "lessons in English or Polish" },
   { value: "M2", caption: "Szwedzka metro station" },
 ];
 
-export const enGuarantee = `On the monthly plan: after 12 lessons you play the basic open chords and 3 songs of your choice start to finish. Practise ${practiceMinutes} minutes a day, 5 days a week — if the result doesn't come, further lessons are free until it does (up to 12).`;
+export const enGuarantee = `On the monthly plan: after 12 lessons you play the basic open chords and 3 songs of your choice from start to finish. Practise ${practiceMinutes} minutes a day, 5 days a week — if you still don't get there, the next lessons are free until you do (up to 12).`;
 
 export const enPlans = [
   {
     name: "First songs in 3 months",
     badge: "Guaranteed",
-    price: `${prices.monthly} zł`,
+    price: `${prices.monthly} PLN`,
     unit: "/ month · 4 lessons",
     text: "For adults. Same day and time every week, paid upfront at the start of the month.",
     isFeatured: true,
   },
   {
     name: "Single lesson",
-    price: `${prices.single} zł`,
+    price: `${prices.single} PLN`,
     unit: `/ ${prices.lessonMinutes} min`,
-    text: "A full 60-minute lesson, paid per lesson. For irregular schedules. No results guarantee.",
+    text: `A full ${prices.lessonMinutes}-minute lesson, paid per lesson. For irregular schedules. No results guarantee.`,
     isFeatured: false,
   },
 ];
@@ -61,18 +61,18 @@ export const enFaq: FaqItem[] = [
   },
   {
     q: "How much does it cost and how do I pay?",
-    a: `${prices.single} PLN for a full 60-minute lesson, or ${prices.monthly} PLN a month for 4 weekly lessons paid upfront. You can pay in cash, by bank transfer or with BLIK.`,
+    a: `${prices.single} PLN for a full ${prices.lessonMinutes}-minute lesson, or ${prices.monthly} PLN a month for 4 weekly lessons paid upfront. You can start with one lesson and decide on the monthly plan later. You can pay in cash, by bank transfer or with BLIK (a Polish mobile payment app).`,
   },
   {
     q: "How does the guarantee work?",
-    a: `It applies to the monthly plan. After 12 lessons you play the open chords C, G, D, A, E, Am, Em, Dm and 3 chosen songs start to finish; after 24 lessons you can learn a new simple song from chords on your own. Conditions: at least ${practiceMinutes} minutes of practice 5 times a week (logged in the app) and no more than 2 weeks of breaks per quarter. Otherwise, the next lessons are free until you get there — up to 12. The full terms (in Polish) are in the lesson terms page.`,
+    a: `It applies to the monthly plan. After 12 lessons you play the open chords C, G, D, A, E, Am, Em, Dm and 3 chosen songs from start to finish; after 24 lessons you can learn a new simple song from chords on your own. Conditions: at least ${practiceMinutes} minutes of practice 5 times a week (logged in the Strummy app, where you also get your notes after each lesson) and no more than 2 weeks of breaks per quarter. If you meet the conditions and still don't get there, the next lessons are free until you do — up to 12. The full terms (in Polish) are on the lesson terms page.`,
   },
   {
     q: "Do I need my own guitar?",
-    a: "For practice at home, yes. If you don't have one yet, I'll help you choose an acoustic or electric guitar that fits your budget.",
+    a: "Not for the first lesson — I have a guitar for you to use. For practice at home, yes: if you don't have one yet, I'll help you choose an acoustic or electric guitar that fits your budget.",
   },
   {
     q: "When are the lessons and what if I need to cancel?",
-    a: `${enHours}; weekend availability depends on the booking calendar. A lesson cancelled at least ${cancelHours} hours before can be moved free of charge; later than that, it is lost.`,
+    a: `${enHours}; weekend availability depends on the booking calendar. If you cancel at least ${cancelHours} hours before the lesson, we move it to another time free of charge; a later cancellation or a no-show means the lesson is lost and not refunded.`,
   },
 ];

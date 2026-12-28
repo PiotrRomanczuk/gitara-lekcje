@@ -20,6 +20,7 @@ export type TrackedEvent =
   | "booking_success"
   | "cta_click"
   | "phone_click"
+  | "sms_click"
   | "waitlist_signup"
   | "waitlist_failed"
   | "calendar_view"

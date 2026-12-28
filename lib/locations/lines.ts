@@ -27,7 +27,7 @@ export const lineLocations = {
     areas: ["Wola", "Śródmieście", "Bemowo", "Powiśle", "Praga-Południe", "Praga-Północ", "Targówek"],
     route: [
       { title: "Wsiadasz na dowolnej stacji M2", text: "Jedziesz w stronę Szwedzkiej: z zachodu w kierunku Bródna, z Targówka w kierunku centrum." },
-      { title: "Wysiadasz na Szwedzkiej", text: `Uczę przy ${site.address.street}, kilka kroków od wyjścia z metra.` },
+      { title: "Wysiadasz na Szwedzkiej", text: `Uczę przy ${site.address.streetLocative}, kilka kroków od wyjścia z metra.` },
     ],
     faq: [
       {

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { guarantee } from "@/lib/content";
+import { guarantee, startCost } from "@/lib/content";
 import { BOOKING_HREF, site } from "@/lib/site";
 import { btn, h2 } from "@/lib/ui";
 import { SectionLabel } from "@/components/ui/SectionLabel";
@@ -41,6 +41,7 @@ export function Pricing() {
       <div data-reveal className="flex flex-col gap-4">
         <SectionLabel num="04">Cennik</SectionLabel>
         <h2 className={h2}>Ceny bez ukrytych kosztów, wynik z gwarancją</h2>
+        <p className="m-0 max-w-[720px] text-[clamp(17px,1.5vw,20px)] leading-[1.5] text-ink-muted">{startCost}</p>
       </div>
       <div data-reveal-stagger className="grid max-w-[900px] grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] items-stretch gap-6">
         {plans.map((plan) => (
@@ -95,6 +96,21 @@ export function Pricing() {
         <span>
           <strong className="text-ink">Płatność:</strong> {site.payment}.
         </span>
+        <span>
+          <strong className="text-ink">Gitara:</strong> na pierwszą lekcję nie musisz mieć własnej.
+        </span>
+        {site.phoneHref && (
+          <span>
+            <strong className="text-ink">Masz pytanie?</strong>{" "}
+            <a href={site.phoneHref.replace(/^tel:/, "sms:")} className="text-ink underline underline-offset-2">
+              Napisz SMS
+            </a>{" "}
+            lub zadzwoń:{" "}
+            <a href={site.phoneHref} className="whitespace-nowrap text-ink underline underline-offset-2">
+              {site.phoneDisplay}
+            </a>
+          </span>
+        )}
       </div>
     </section>
   );

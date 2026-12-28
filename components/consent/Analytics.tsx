@@ -33,6 +33,7 @@ export function Analytics() {
       const link = (e.target as Element | null)?.closest("a");
       const href = link?.getAttribute("href") ?? "";
       if (href.startsWith("tel:")) track("phone_click");
+      else if (href.startsWith("sms:")) track("sms_click");
       else if (/#(rezerwacja|booking)$/.test(href)) track("cta_click", { label: link?.textContent?.trim() ?? "" });
     };
     document.addEventListener("click", onClick);

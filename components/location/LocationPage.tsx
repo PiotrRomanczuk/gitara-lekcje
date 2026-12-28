@@ -15,7 +15,7 @@ import { StationTable } from "./StationTable";
 const [weekdays] = site.openingHours;
 const facts = [
   { term: "Adres", value: `${site.address.street}, ${site.district} — ${site.address.transit}` },
-  { term: "Godziny", value: `Pon.–pt. ${weekdays.opens}–${weekdays.closes}` },
+  { term: "Godziny", value: `Pon.–pt. ${weekdays.opens}–${weekdays.closes}, weekend według kalendarza` },
   { term: "Cena", value: `${site.prices.single} zł / ${site.prices.lessonMinutes} min, indywidualnie` },
 ];
 

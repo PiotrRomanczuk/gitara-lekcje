@@ -22,7 +22,7 @@ const steps = [
   {
     when: "Po 3 miesiącach",
     title: "Podstawowe akordy i pierwsze piosenki",
-    text: "Grasz 8 akordów otwartych i co najmniej 3 piosenki od początku do końca — albo uczę Cię dalej za darmo.",
+    text: "Grasz 8 akordów otwartych i co najmniej 3 piosenki od początku do końca. Jeśli w pakiecie, przy spełnionych warunkach, wynik nie przyjdzie, uczę Cię dalej za darmo.",
   },
   {
     when: "Po pół roku",

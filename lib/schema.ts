@@ -116,8 +116,8 @@ export function courseSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "Course",
-    name: "Lekcje gry na gitarze dla początkujących i zaawansowanych",
-    description: "Praktyczna nauka gry na gitarze akustycznej, klasycznej i elektrycznej od zera lub dla średnio zaawansowanych. Nauka akordów, bicia, czytania tabulatur i teorii muzyki w praktyce.",
+    name: "Lekcje gry na gitarze dla dorosłych — od zera, po przerwie i po nauce z YouTube",
+    description: "Indywidualna nauka gry na gitarze akustycznej, klasycznej i elektrycznej dla dorosłych: od zera, po latach przerwy albo po samodzielnej nauce. Akordy, bicie, tabulatury i teoria muzyki w praktyce, pod ulubione piosenki.",
     provider: {
       "@id": `${site.url}/#business`
     },

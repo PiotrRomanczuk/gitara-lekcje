@@ -86,7 +86,7 @@ export function WaitlistForm() {
           </fieldset>
           <label className={fieldLabel}>
             Preferowane dni i godziny
-            <input name="when" defaultValue={values?.when} placeholder="np. wtorki po 17:00, sobota rano" className={`${field} border-ink`} />
+            <input name="when" defaultValue={values?.when} placeholder="np. wtorki po 18:30, sobota rano" className={`${field} border-ink`} />
           </label>
           <label className="grid cursor-pointer grid-cols-[28px_1fr] items-start gap-2.5 text-sm leading-normal text-ink-muted">
             <input ref={rodoRef} type="checkbox" name="rodo" defaultChecked={values?.rodo} className="m-0 size-6 accent-ink"

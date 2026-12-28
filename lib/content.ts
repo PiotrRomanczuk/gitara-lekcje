@@ -10,17 +10,24 @@ const { prices, cancelHours, practiceMinutes } = site;
  */
 export const guarantee = {
   promise: "Pierwsze piosenki w 3 miesiące — nawet jeśli nigdy nie trzymałeś gitary.",
-  short: `Po 3 miesiącach grasz pierwsze piosenki, po pół roku uczysz się nowych sam. Ćwiczysz ${practiceMinutes} minut dziennie — jeśli wynik nie przyjdzie, uczę Cię dalej za darmo (do 12 lekcji).`,
+  short: `Po 3 miesiącach grasz pierwsze piosenki, po pół roku uczysz się nowych sam. Ćwiczysz ${practiceMinutes} minut, 5 dni w tygodniu — jeśli wynik nie przyjdzie, uczę Cię dalej za darmo (do 12 lekcji).`,
 };
 
 /** Notatki z lekcji: z nagrania audio, które usuwam po przygotowaniu notatki. */
 export const lessonNotes =
-  "Po każdej lekcji dostajesz osobistą notatkę: co ćwiczyliśmy, co Ci wyszło i nad czym pracujesz w tym tygodniu. Przygotowuję ją z nagrania audio lekcji, więc nic nie umyka. Nagranie służy tylko do notatki i kasuję je zaraz po jej napisaniu — jeśli wolisz bez nagrywania, wystarczy powiedzieć.";
+  "Po każdej lekcji dostajesz osobistą notatkę: co ćwiczyliśmy, co Ci wyszło i nad czym pracujesz w tym tygodniu. Przygotowuję ją z nagrania audio lekcji, więc nic nie umyka. Nagrywam tylko za Twoją zgodą, o którą pytam na pierwszej lekcji. Nagranie służy tylko do notatki i kasuję je zaraz po jej napisaniu.";
+
+/** Koszt startu — potwierdzone przez Piotra 2026-12-28. */
+export const startCost = `Zaczynasz od jednej lekcji za ${prices.single} zł, o pakiecie decydujesz później.`;
+
+/** Odpowiedź „Czy muszę mieć własną gitarę?” — gitara na miejscu potwierdzona przez Piotra 2026-12-28. */
+export const noGuitarNeeded =
+  "Na pierwszą lekcję nie — gitarę mam na miejscu. Do ćwiczeń w domu potrzebny jest już własny instrument. Jeśli dopiero go wybierasz, podpowiem, jaką gitarę akustyczną lub elektryczną kupić w Twoim budżecie.";
 
 export const homeFaq: FaqItem[] = [
   {
     q: "Ile kosztuje lekcja?",
-    a: `${prices.single} zł za pełną godzinę zegarową (${prices.lessonMinutes} minut). Pakiet 4 lekcji ze stałym terminem co tydzień kosztuje ${prices.monthly} zł miesięcznie i jest płatny z góry. Płatność: ${site.payment}.`,
+    a: `${prices.single} zł za pełną godzinę zegarową (${prices.lessonMinutes} minut). Pakiet 4 lekcji ze stałym terminem co tydzień kosztuje ${prices.monthly} zł miesięcznie i jest płatny z góry. ${startCost} Płatność: ${site.payment}.`,
   },
   {
     q: "Jak działa gwarancja?",
@@ -44,7 +51,7 @@ export const homeFaq: FaqItem[] = [
   },
   {
     q: "Nagrywasz lekcje?",
-    a: "Tak, nagrywam audio lekcji, ale wyłącznie po to, żeby przygotować Twoją osobistą notatkę. Nagrania nie udostępniam ani nie przechowuję — kasuję je zaraz po napisaniu notatki. Jeśli wolisz lekcję bez nagrywania, wystarczy powiedzieć.",
+    a: "Tylko za Twoją zgodą — zapytam o nią na pierwszej lekcji. Nagrywam samo audio i wyłącznie po to, żeby przygotować Twoją osobistą notatkę. Nagrania nie udostępniam ani nie przechowuję — kasuję je zaraz po napisaniu notatki. Bez zgody lekcja wygląda tak samo, tylko bez nagrania.",
   },
   {
     q: "Jak wygląda pierwsza lekcja?",
@@ -52,7 +59,7 @@ export const homeFaq: FaqItem[] = [
   },
   {
     q: "Czy muszę mieć własną gitarę?",
-    a: "Do ćwiczeń w domu potrzebny jest własny instrument. Jeśli dopiero go wybierasz, podpowiem, jaką gitarę akustyczną lub elektryczną kupić w Twoim budżecie.",
+    a: noGuitarNeeded,
   },
   {
     q: "Co jeśli muszę odwołać lekcję?",
@@ -60,7 +67,7 @@ export const homeFaq: FaqItem[] = [
   },
   {
     q: "Do you teach in English?",
-    a: "Yes — lessons are also available in English. Book a lesson in the calendar below and mention it in the form.",
+    a: "Yes — lessons are also available in English (details: gitarawarszawa.pl/en). Book a lesson in the calendar below and mention in the form that you'd like it in English.",
   },
 ];
 

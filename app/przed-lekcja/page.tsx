@@ -20,7 +20,7 @@ export default function PreLessonsIndexPage() {
           Przed pierwszą lekcją
         </h1>
         <p className="m-0 max-w-[640px] text-lg text-ink-muted">
-          Wybierz poziom, który najlepiej Cię opisuje. Każda lekcja to ok. 15 minut ćwiczeń dziennie do naszego spotkania.
+          Wybierz poziom, który najlepiej Cię opisuje. Każda lekcja wstępna to plan na ok. 15 minut ćwiczeń dziennie do naszego spotkania.
         </p>
         <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] gap-6">
           {preLessons.map((lesson) => (
