@@ -10,7 +10,7 @@ import { CookieBanner } from "@/components/consent/CookieBanner";
 import { Footer } from "@/components/layout/Footer";
 import { MobileCta } from "@/components/layout/MobileCta";
 import { Reveal } from "@/components/layout/Reveal";
-import { OG_IMAGE, site } from "@/lib/site";
+import { site } from "@/lib/site";
 import "./globals.css";
 
 // `subsets` w next/font decyduje tylko o preloadzie — latin-ext (polskie znaki) i tak jest w CSS przez unicode-range
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "pl_PL",
     siteName: `Lekcje gitary — ${site.teacherName}`,
-    images: [OG_IMAGE],
+    // Obraz: app/opengraph-image.tsx (/ i podstrony bez własnego) oraz app/en/opengraph-image.tsx (/en).
   },
   // Bez title/description/images: X bierze wtedy og:* danej podstrony (wcześniej każda podstrona miała tu tytuł strony głównej).
   twitter: { card: "summary_large_image" },

@@ -19,6 +19,7 @@ export const site = {
     street: "ul. Szwedzka",
     postalCode: "03-420",
     transit: "Metro M2, stacja Szwedzka",
+    transitEn: "Metro M2 Szwedzka",
     parking: "" as string,
     /** Przybliżone współrzędne ul. Szwedzkiej przy metrze (schema.org geo) — uściślić po weryfikacji wizytówki. */
     geo: { latitude: 52.2598, longitude: 21.0458 },

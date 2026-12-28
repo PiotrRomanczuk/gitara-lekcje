@@ -2,7 +2,14 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { EnArticleLayout } from "@/components/en/EnArticleLayout";
 import { enArticleContent } from "@/components/en/articles/registry";
-import { articleLanguages, EN_ARTICLES, enArticleList, enArticlePath, findEnArticleKey } from "@/lib/en-articles";
+import {
+  articleLanguages,
+  EN_ARTICLES,
+  type EnArticleMeta,
+  enArticleList,
+  enArticlePath,
+  findEnArticleKey,
+} from "@/lib/en-articles";
 
 /** Tylko artykuły z rejestru — inne adresy pod /en/ dają 404. */
 export const dynamicParams = false;
@@ -14,9 +21,9 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/en/[slug]">): Promise<Metadata> {
   const key = findEnArticleKey((await params).slug);
   if (!key) return {};
-  const article = EN_ARTICLES[key];
+  const article: EnArticleMeta = EN_ARTICLES[key];
   return {
-    title: { absolute: article.title },
+    title: { absolute: article.seoTitle ?? article.title },
     description: article.description,
     alternates: { canonical: enArticlePath(article), languages: articleLanguages(article) },
     openGraph: {
