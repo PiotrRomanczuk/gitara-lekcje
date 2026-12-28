@@ -8,7 +8,7 @@ export const OG_CONTENT_TYPE = "image/png";
 
 type OgCard = { eyebrow: string; headline: string; subline: string };
 
-/** Teksty kart OG — wyłącznie z `site` (bez cen, godzin i obietnic). */
+/** Teksty kart OG — ze `site` albo z danych artykułu (tytuł dosłownie); bez cen, godzin i obietnic. */
 export const OG_CARDS = {
   pl: {
     alt: `Lekcje gitary — ${site.city} ${site.district}`,
@@ -24,6 +24,19 @@ export const OG_CARDS = {
   },
 } as const;
 
+/** Karta artykułu: tytuł dosłownie z danych artykułu, reszta jak na stronie głównej danego języka. */
+export function articleOgCard(lang: "pl" | "en", title: string): OgCard {
+  const { subline } = OG_CARDS[lang];
+  return { eyebrow: lang === "pl" ? "Poradnik" : "Guide", headline: title, subline };
+}
+
+/** Rozmiar nagłówka (px) dobrany do długości tekstu — długi tytuł się zmniejsza, nie jest skracany. */
+export function headlineSize(headline: string) {
+  if (headline.length <= 30) return 132;
+  if (headline.length <= 60) return 84;
+  return 64;
+}
+
 /**
  * Wspólny układ kart Open Graph: papier, atrament i akcent ze strony (tokeny z globals.css jako wartości arbitralne),
  * nagłówek Big Shoulders Black. Satori nie czyta woff2, stąd statyczny plik ttf z tej samej instancji fontu.
@@ -35,7 +48,7 @@ export async function renderOgCard({ eyebrow, headline, subline }: OgCard) {
       <div tw="flex h-full w-full flex-col justify-between bg-[#efe9dc] p-[72px] text-[#17322a]">
         <div tw="flex text-[34px] uppercase tracking-widest text-[#2b4a40]">{eyebrow}</div>
         <div tw="flex flex-col">
-          <div tw="flex text-[132px] uppercase leading-[1] text-[#17322a]">{headline}</div>
+          <div tw={`flex text-[${headlineSize(headline)}px] uppercase leading-[1] text-[#17322a]`}>{headline}</div>
           <div tw="mt-8 flex text-[44px] uppercase tracking-wide text-[#c42f17]">{subline}</div>
         </div>
         <div tw="flex h-[14px] w-full bg-[#c42f17]" />

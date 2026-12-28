@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><title>2026-12-29 — własna 404 i karty OG artykułów</title></head>
+<body>
+<h1>Własna strona 404 i karty OG 1200×630 dla artykułów</h1>
+<p><em>2026-12-29</em> · bez zrzutów ekranu (sprawdzenie curl-em i podgląd wygenerowanego PNG).</p>
+<h2>Co zrobiono</h2>
+<ul>
+<li><code>app/not-found.tsx</code>: strona 404 po polsku z linkami do <code>/</code>, <code>/poradnik</code>, <code>/lekcje-gitary</code>; metadane: jeden <code>&lt;title&gt;</code>, brak canonicala i obrazu OG, robots bez <code>index, follow</code> z layoutu (zostaje <code>noindex</code> dodawany przez Next).</li>
+<li><code>app/poradnik/[slug]/opengraph-image.tsx</code> i <code>app/en/[slug]/opengraph-image.tsx</code>: karta <code>renderOgCard</code> z tytułem artykułu dosłownie; rozmiar nagłówka zależy od długości tytułu (132 / 84 / 64 px).</li>
+<li>Usunięto <code>openGraph.images</code> 960×640 z obu <code>generateMetadata</code>.</li>
+</ul>
+<h2>Jak sprawdzić</h2>
+<pre>npm run build &amp;&amp; npm start
+curl -si http://localhost:3000/nie-ma-takiej-strony | head -1                       # 404
+curl -s  http://localhost:3000/nie-ma-takiej-strony | grep -c '&lt;title'              # 1
+curl -s  http://localhost:3000/nie-ma-takiej-strony | grep -o '&lt;meta name="robots"[^&gt;]*&gt;'   # jeden, noindex
+curl -s  http://localhost:3000/nie-ma-takiej-strony | grep -c 'rel="canonical"'      # 0
+curl -s  http://localhost:3000/poradnik/ile-kosztuja-lekcje-gitary | grep -o '&lt;meta[^&gt;]*og:image[^&gt;]*&gt;'
+curl -s  http://localhost:3000/en/guitar-lesson-prices-warsaw | grep -o '&lt;meta[^&gt;]*og:image[^&gt;]*&gt;'</pre>
+<p>Oczekiwane: jeden <code>og:image</code> wskazujący <code>…/opengraph-image</code>, <code>og:image:width</code> 1200, <code>og:image:height</code> 630.</p>
+<h2>Wynik lokalny</h2>
+<ul>
+<li>404: status 404, 1 × title, 1 × robots (<code>noindex</code>), 0 × canonical, 0 × og:image.</li>
+<li>Artykuł PL i EN: 1 × og:image, 1200×630; PNG z <code>/poradnik/jaka-gitara-na-poczatek/opengraph-image</code> ma 1200×630, długi tytuł mieści się w 2 liniach.</li>
+<li>lint, typecheck, vitest (184), build, Playwright (2) — zielone.</li>
+</ul>
+</body></html>

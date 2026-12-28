@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: PageProps<"/poradnik/[slug]">
       description: article.description,
       url: articlePath(article),
       modifiedTime: article.updated,
-      images: [{ url: article.image.src, width: 960, height: 640, alt: article.image.alt }],
+      // Obraz: opengraph-image.tsx obok (karta 1200×630 z tytułem artykułu).
     },
   };
 }
