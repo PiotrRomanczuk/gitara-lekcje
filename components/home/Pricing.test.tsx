@@ -6,7 +6,12 @@ import { Pricing } from "./Pricing";
 
 afterEach(cleanup);
 
-describe("Pricing contact", () => {
+describe("Pricing", () => {
+  it("says you can start with a single lesson and decide on the plan later", () => {
+    render(<Pricing />);
+    expect(screen.getByText(`Zaczynasz od jednej lekcji za ${site.prices.single} zł, o pakiecie decydujesz później.`)).toBeTruthy();
+  });
+
   it("offers SMS and phone next to the prices", () => {
     render(<Pricing />);
     expect(screen.getByRole("link", { name: "Napisz SMS" }).getAttribute("href")).toMatch(/^sms:\+48\d{9}$/);

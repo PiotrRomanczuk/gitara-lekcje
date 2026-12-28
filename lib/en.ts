@@ -61,7 +61,7 @@ export const enFaq: FaqItem[] = [
   },
   {
     q: "How much does it cost and how do I pay?",
-    a: `${prices.single} PLN for a full ${prices.lessonMinutes}-minute lesson, or ${prices.monthly} PLN a month for 4 weekly lessons paid upfront. You can pay in cash, by bank transfer or with BLIK (a Polish mobile payment app).`,
+    a: `${prices.single} PLN for a full ${prices.lessonMinutes}-minute lesson, or ${prices.monthly} PLN a month for 4 weekly lessons paid upfront. You can start with one lesson and decide on the monthly plan later. You can pay in cash, by bank transfer or with BLIK (a Polish mobile payment app).`,
   },
   {
     q: "How does the guarantee work?",

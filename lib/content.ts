@@ -17,6 +17,9 @@ export const guarantee = {
 export const lessonNotes =
   "Po każdej lekcji dostajesz osobistą notatkę: co ćwiczyliśmy, co Ci wyszło i nad czym pracujesz w tym tygodniu. Przygotowuję ją z nagrania audio lekcji, więc nic nie umyka. Nagrywam tylko za Twoją zgodą, o którą pytam na pierwszej lekcji. Nagranie służy tylko do notatki i kasuję je zaraz po jej napisaniu.";
 
+/** Koszt startu — potwierdzone przez Piotra 2026-12-28. */
+export const startCost = `Zaczynasz od jednej lekcji za ${prices.single} zł, o pakiecie decydujesz później.`;
+
 /** Odpowiedź „Czy muszę mieć własną gitarę?” — gitara na miejscu potwierdzona przez Piotra 2026-12-28. */
 export const noGuitarNeeded =
   "Na pierwszą lekcję nie — gitarę mam na miejscu. Do ćwiczeń w domu potrzebny jest już własny instrument. Jeśli dopiero go wybierasz, podpowiem, jaką gitarę akustyczną lub elektryczną kupić w Twoim budżecie.";
@@ -24,7 +27,7 @@ export const noGuitarNeeded =
 export const homeFaq: FaqItem[] = [
   {
     q: "Ile kosztuje lekcja?",
-    a: `${prices.single} zł za pełną godzinę zegarową (${prices.lessonMinutes} minut). Pakiet 4 lekcji ze stałym terminem co tydzień kosztuje ${prices.monthly} zł miesięcznie i jest płatny z góry. Płatność: ${site.payment}.`,
+    a: `${prices.single} zł za pełną godzinę zegarową (${prices.lessonMinutes} minut). Pakiet 4 lekcji ze stałym terminem co tydzień kosztuje ${prices.monthly} zł miesięcznie i jest płatny z góry. ${startCost} Płatność: ${site.payment}.`,
   },
   {
     q: "Jak działa gwarancja?",
