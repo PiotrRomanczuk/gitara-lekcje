@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { track } from "@/lib/analytics";
 
@@ -13,6 +14,8 @@ const CalEmbed = dynamic(() => import("./CalEmbed"), { ssr: false, loading });
  */
 export function BookingCalendar() {
   const ref = useRef<HTMLDivElement>(null);
+  const pathname = usePathname();
+  const locale = pathname === "/en" || pathname.startsWith("/en/") ? "en" : "pl";
   const [isNear, setIsNear] = useState(false);
 
   useEffect(() => {
@@ -48,7 +51,7 @@ export function BookingCalendar() {
 
   return (
     <div ref={ref} role="region" aria-label="Kalendarz rezerwacji" className="min-h-[600px] border-2 border-paper bg-paper-raised text-ink">
-      {isNear ? <CalEmbed /> : loading()}
+      {isNear ? <CalEmbed locale={locale} /> : loading()}
     </div>
   );
 }

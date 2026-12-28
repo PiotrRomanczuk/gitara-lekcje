@@ -6,8 +6,9 @@ import { joinWaitlist } from "@/app/actions/waitlist";
 import { track } from "@/lib/analytics";
 import { getAttribution } from "@/lib/attribution";
 import { site } from "@/lib/site";
+import { waitlistMailHref, waitlistSmsHref } from "@/lib/waitlist-contact";
 import { btn } from "@/lib/ui";
-import { WHO_OPTIONS, type WaitlistState } from "@/lib/waitlist-types";
+import { WHO_OPTIONS, type WaitlistState, type WaitlistValues } from "@/lib/waitlist-types";
 
 const field = "h-[52px] border-2 bg-white px-3.5 text-base font-normal text-ink";
 const fieldLabel = "flex flex-col gap-1.5 text-[15px] font-semibold";
@@ -30,6 +31,7 @@ export function WaitlistForm() {
 
   useEffect(() => {
     if (state.status === "sent") track("waitlist_signup");
+    if (state.status === "failed") track("waitlist_failed");
   }, [state.status]);
 
   // Po nieudanej walidacji fokus na pierwszym błędnym polu (czytnik ekranu czyta wtedy jego błąd z aria-describedby).
@@ -95,22 +97,38 @@ export function WaitlistForm() {
             </span>
           </label>
           {errors.rodo && <span id="waitlist-rodo-error" className={`${errorText} -mt-2.5`}>{errors.rodo}</span>}
-          {state.status === "failed" && (
-            <p role="alert" className={`${errorText} m-0`}>
-              Nie udało się zapisać. Spróbuj ponownie za chwilę
-              {site.phoneHref && (
-                <>
-                  {" "}albo zadzwoń: <a href={site.phoneHref} className="underline">{site.phoneDisplay}</a>
-                </>
-              )}
-              .
-            </p>
-          )}
+          {state.status === "failed" && <FailedNotice values={state.values} />}
           <button type="submit" disabled={isPending} className={`${btn.primary} cursor-pointer border-0 disabled:opacity-60`}>
             {isPending ? "Zapisuję…" : "Zapisz mnie na listę"}
           </button>
         </form>
       )}
     </>
+  );
+}
+
+function FailedNotice({ values }: { values: WaitlistValues }) {
+  const sms = waitlistSmsHref(values);
+  const mail = waitlistMailHref(values);
+  return (
+    <div role="alert" className="m-0 flex flex-col gap-2">
+      <p className={`${errorText} m-0`}>
+        Nie udało się zapisać. Spróbuj ponownie za chwilę
+        {site.phoneHref && (
+          <>
+            {" "}albo zadzwoń: <a href={site.phoneHref} className="underline">{site.phoneDisplay}</a>
+          </>
+        )}
+        .
+      </p>
+      {(sms || mail) && (
+        <p className="m-0 text-sm leading-normal text-ink-muted">
+          Albo wyślij gotową wiadomość z Twoimi danymi:{" "}
+          {sms && <a href={sms} className="font-semibold underline">SMS</a>}
+          {sms && mail && " · "}
+          {mail && <a href={mail} className="font-semibold underline">e-mail</a>}
+        </p>
+      )}
+    </div>
   );
 }

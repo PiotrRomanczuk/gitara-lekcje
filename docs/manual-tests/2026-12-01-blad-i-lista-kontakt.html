@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><title>2026-12-01 Błąd i lista oczekujących — kontakt</title></head>
+<body>
+<h1>Strona błędu z telefonem i SMS/mail przy nieudanym zapisie</h1>
+<p><em>2026-12-01</em></p>
+<h2>Co zrobiono</h2>
+<ul>
+<li><code>app/error.tsx</code>: komunikat PL/EN (wg ścieżki <code>/en</code>), „Spróbuj ponownie” (<code>reset</code>), link <code>tel:</code> z <code>lib/site.ts</code>.</li>
+<li><code>WaitlistForm</code> w stanie <code>failed</code>: linki <code>sms:</code> i <code>mailto:</code> z imieniem, kontaktem i terminami (<code>lib/waitlist-contact.ts</code>); zdarzenie <code>waitlist_failed</code>.</li>
+</ul>
+<h2>Jak sprawdzić ręcznie</h2>
+<ol>
+<li>W dev ustaw błędny adres webhooka listy oczekujących, wyślij formularz na <code>/</code> (sekcja listy) — pod formularzem pojawia się „Nie udało się zapisać”, numer oraz linki SMS i e-mail; po kliknięciu treść zawiera wpisane dane.</li>
+<li>Wymuś wyjątek w komponencie serwerowym — pojawia się strona błędu z przyciskiem i telefonem; pod <code>/en/...</code> tekst po angielsku.</li>
+</ol>
+<h2>Weryfikacja automatyczna</h2>
+<p>lint, typecheck, 133 testy, build — zielone. Mutant (usunięcie imienia z treści SMS) zabity przez test w <code>WaitlistForm.test.tsx</code>.</p>
+<p><strong>Uwaga:</strong> zrzuty ekranu nie zostały wykonane (sesja bez przeglądarki); ręczny przegląd w przeglądarce czeka na Piotra.</p>
+</body></html>
+
+<!-- nałożone na main c14370e 2026-12-15 -->
+<p><em>Nałożone na main c14370e 2026-12-15.</em></p>

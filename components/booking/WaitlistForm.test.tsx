@@ -60,4 +60,18 @@ describe("WaitlistForm accessibility", () => {
     await waitFor(() => expect(status.textContent).toContain("Dziękuję, Ania."));
     expect(screen.getByRole("status")).toBe(status);
   });
+
+  it("on failure offers sms and mail links carrying the typed name and contact", async () => {
+    joinWaitlist.mockResolvedValue({ status: "failed", values: { name: "Ania Kowalska", contact: "600100200", when: "wtorki", rodo: true } });
+    render(<WaitlistForm />);
+    submit();
+
+    const sms = await screen.findByRole("link", { name: "SMS" });
+    const body = decodeURIComponent((sms.getAttribute("href") ?? "").split("?body=")[1] ?? "");
+    expect(sms.getAttribute("href")).toMatch(/^sms:\+48/);
+    expect(body).toContain("Ania Kowalska");
+    expect(body).toContain("600100200");
+    const mail = screen.getByRole("link", { name: "e-mail" });
+    expect(decodeURIComponent(mail.getAttribute("href") ?? "")).toContain("Ania Kowalska");
+  });
 });
