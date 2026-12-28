@@ -34,7 +34,7 @@ export const districtLocations = {
       },
       {
         title: "Wysiadasz na Szwedzkiej",
-        text: `Uczę przy ${site.address.street}, kilka kroków od wyjścia z metra.`,
+        text: `Uczę przy ${site.address.streetLocative}, kilka kroków od wyjścia z metra.`,
       },
       {
         title: "Z Targówka Fabrycznego i Elsnerowa",
@@ -113,7 +113,7 @@ export const districtLocations = {
         title: "Metro M2 w stronę Bródna",
         text: `Ze Stadionu Narodowego ok. ${m2Minutes("Stadion Narodowy")} min, z Dworca Wileńskiego ok. ${m2Minutes("Dworzec Wileński")} min.`,
       },
-      { title: "Wysiadasz na Szwedzkiej", text: `Sala jest przy ${site.address.street}, kilka kroków od wyjścia.` },
+      { title: "Wysiadasz na Szwedzkiej", text: `Sala jest przy ${site.address.streetLocative}, kilka kroków od wyjścia.` },
     ],
     faq: [
       {

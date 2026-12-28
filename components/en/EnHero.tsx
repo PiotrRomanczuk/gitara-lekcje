@@ -13,7 +13,7 @@ export function EnHero() {
         <div className="flex min-w-0 flex-[1_1_560px] flex-col gap-[clamp(16px,2vw,24px)]">
           <div className={`motion-rise flex items-center gap-3 ${label}`}>
             <span className="bg-accent px-2 py-1 text-white">EN</span>
-            <span>In-person lessons for adults in Praga</span>
+            <span>In-person lessons for adults in Warsaw</span>
           </div>
           <h1 className="motion-nudge m-0 font-display text-display-1 font-black text-balance uppercase">
             Guitar lessons in Warsaw — <span className="text-accent">in English</span>
@@ -22,8 +22,8 @@ export function EnHero() {
             Your first songs in 3 months — even if you have never held a guitar.
           </p>
           <p className="m-0 max-w-[600px] text-[clamp(16px,1.5vw,20px)] leading-[1.55] text-pretty text-ink-muted">
-            One-to-one lessons with {site.teacherName} at {site.address.street}, {site.district}, a few steps from
-            Metro M2 Szwedzka. For beginners, people coming back after a break, and anyone stuck on YouTube tutorials.
+            One-to-one lessons with {site.teacherName} on Szwedzka Street in {site.district} (Praga North, on the east bank
+            of the Vistula), a few steps from Metro M2 Szwedzka. For beginners, people coming back after a break, and anyone stuck on YouTube tutorials.
           </p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
             <Link href={EN_BOOKING_HREF} className={`${btn.primary} max-w-[420px] flex-auto`}>

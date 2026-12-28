@@ -76,8 +76,8 @@ export function PreLessonPage({ lesson }: { lesson: PreLesson }) {
             ))}
           </ul>
           <p className={`${p} text-ink-muted`}>
-            Coś niejasne albo chcesz przełożyć termin? Zadzwoń lub napisz SMS:{" "}
-            <a href={site.phoneHref}>{site.phoneDisplay}</a>. Do zobaczenia przy {site.address.street}!
+            Coś jest niejasne albo chcesz przełożyć termin? Zadzwoń lub napisz SMS:{" "}
+            <a href={site.phoneHref}>{site.phoneDisplay}</a>. Do zobaczenia przy {site.address.streetLocative}!
           </p>
         </section>
       </main>

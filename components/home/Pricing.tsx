@@ -95,6 +95,21 @@ export function Pricing() {
         <span>
           <strong className="text-ink">Płatność:</strong> {site.payment}.
         </span>
+        <span>
+          <strong className="text-ink">Gitara:</strong> na pierwszą lekcję nie musisz mieć własnej.
+        </span>
+        {site.phoneHref && (
+          <span>
+            <strong className="text-ink">Masz pytanie?</strong>{" "}
+            <a href={site.phoneHref.replace(/^tel:/, "sms:")} className="text-ink underline underline-offset-2">
+              Napisz SMS
+            </a>{" "}
+            lub zadzwoń:{" "}
+            <a href={site.phoneHref} className="whitespace-nowrap text-ink underline underline-offset-2">
+              {site.phoneDisplay}
+            </a>
+          </span>
+        )}
       </div>
     </section>
   );

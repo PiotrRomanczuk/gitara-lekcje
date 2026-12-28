@@ -22,7 +22,7 @@ export function Booking() {
                 Grafik jest teraz pełny — zapisz się na listę oczekujących
               </p>
               <p className="m-0 text-base leading-relaxed text-ink-soft">
-                Gdy zwolni się termin pasujący do Twoich dni, zadzwonię lub napiszę. Kolejność decyduje.
+                Gdy zwolni się termin pasujący do Twoich dni, zadzwonię lub napiszę. Decyduje kolejność zapisów.
               </p>
             </div>
             <div className="min-w-0 flex-[1_1_480px] bg-paper-raised p-[clamp(20px,3vw,36px)] text-ink">
@@ -33,7 +33,8 @@ export function Booking() {
           <>
             <p className="m-0 max-w-[620px] text-lg leading-[1.55] text-ink-soft">
               Wybierz termin pierwszej lekcji ({site.prices.lessonMinutes} min, {site.prices.single} zł,{" "}
-              {site.address.street}). Potwierdzenie przyjdzie mailem.
+              {site.address.street}). Nie musisz mieć własnej gitary — na pierwszą lekcję mam ją na miejscu. Potwierdzenie
+              przyjdzie mailem.
             </p>
             <p className="m-0 max-w-[620px] border-l-4 border-highlight pl-4 text-base leading-relaxed text-paper">
               <strong className="text-highlight">W pakiecie miesięcznym:</strong> {guarantee.short}

@@ -1,3 +1,4 @@
+import { noGuitarNeeded } from "../content";
 import { site } from "../site";
 import type { LocationMeta } from "./types";
 
@@ -43,7 +44,7 @@ export const pragaPolnocLocation = {
     },
     {
       q: "Czy muszę mieć własną gitarę, żeby zacząć lekcje na Pradze-Północ?",
-      a: "Do ćwiczeń w domu potrzebny jest własny instrument. Jeśli dopiero go wybierasz, podpowiem, jaką gitarę akustyczną lub elektryczną kupić w Twoim budżecie.",
+      a: noGuitarNeeded,
     },
     {
       q: "Jak zapisać się na lekcje gitary na Pradze-Północ?",

@@ -89,7 +89,7 @@ export const outskirtLocations = {
         text: "Wsiadasz na stacji Ząbki. Część pociągów kończy bieg na Warszawie Wileńskiej, część jedzie przez Warszawę Wschodnią, więc wybierz te do Wileńskiej.",
       },
       { title: "Jedna stacja M2", text: `Z Dworca Wileńskiego ok. ${fromWilenski} min metrem w stronę Bródna.` },
-      { title: "Szwedzka", text: `Sala jest przy ${site.address.street}, kilka kroków od wyjścia z metra.` },
+      { title: "Szwedzka", text: `Sala jest przy ${site.address.streetLocative}, kilka kroków od wyjścia z metra.` },
     ],
     faq: [
       {
@@ -115,7 +115,7 @@ export const outskirtLocations = {
         text: "Wybierz kurs kończący się na Warszawie Wileńskiej, a nie jadący przez Warszawę Wschodnią. Czas jazdy zależy od stacji, z której wsiadasz.",
       },
       { title: "Jedna stacja M2", text: `Z Dworca Wileńskiego ok. ${fromWilenski} min metrem w stronę Bródna.` },
-      { title: "Szwedzka", text: `Sala jest przy ${site.address.street}, kilka kroków od wyjścia z metra.` },
+      { title: "Szwedzka", text: `Sala jest przy ${site.address.streetLocative}, kilka kroków od wyjścia z metra.` },
     ],
     faq: [
       {

@@ -36,7 +36,7 @@ export default function EnglishPage() {
             <SectionLabel num="03">FAQ</SectionLabel>
             <h2 className={h2}>Questions</h2>
             <p className="m-0 text-base text-ink-muted">
-              Full lesson terms (Polish): <Link href="/regulamin">regulamin</Link>.
+              Full lesson terms (in Polish): <Link href="/regulamin">regulamin</Link>.
             </p>
           </div>
           <FaqList items={enFaq} openFirst />
@@ -61,8 +61,7 @@ export default function EnglishPage() {
               <SectionLabel num="04">Booking</SectionLabel>
               <h2 className="m-0 font-display text-display-cta font-black uppercase">Let&apos;s play your first song</h2>
               <p className="m-0 max-w-[620px] text-lg leading-[1.55] text-ink-soft">
-                Pick a time for your first lesson ({site.prices.lessonMinutes} min, {site.prices.single} PLN,{" "}
-                {site.address.street}). Mention in the form that you&apos;d like the lesson in English.
+                Pick a time for your first lesson ({site.prices.lessonMinutes} min, {site.prices.single} PLN, Szwedzka Street). Mention in the form that you&apos;d like the lesson in English.
               </p>
             </div>
             <BookingCalendar />
