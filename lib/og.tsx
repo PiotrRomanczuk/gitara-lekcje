@@ -30,6 +30,11 @@ export function articleOgCard(lang: "pl" | "en", title: string): OgCard {
   return { eyebrow: lang === "pl" ? "Poradnik" : "Guide", headline: title, subline };
 }
 
+/** Alt karty artykułu (`og:image:alt`): tytuł artykułu, a bez niego alt strony głównej danego języka. */
+export function articleOgAlt(lang: "pl" | "en", title?: string) {
+  return title || OG_CARDS[lang].alt;
+}
+
 /** Rozmiar nagłówka (px) dobrany do długości tekstu — długi tytuł się zmniejsza, nie jest skracany. */
 export function headlineSize(headline: string) {
   if (headline.length <= 30) return 132;

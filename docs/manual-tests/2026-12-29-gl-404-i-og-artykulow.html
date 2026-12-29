@@ -24,4 +24,10 @@ curl -s  http://localhost:3000/en/guitar-lesson-prices-warsaw | grep -o '&lt;met
 <li>Artykuł PL i EN: 1 × og:image, 1200×630; PNG z <code>/poradnik/jaka-gitara-na-poczatek/opengraph-image</code> ma 1200×630, długi tytuł mieści się w 2 liniach.</li>
 <li>lint, typecheck, vitest (184), build, Playwright (2) — zielone.</li>
 </ul>
+<h2>Dodatek: og:image:alt artykułów (fix-gl-33-og-alt)</h2>
+<p>Co: karta OG artykułu ma opis <code>og:image:alt</code> = tytuł artykułu (PL z <code>lib/articles.ts</code>, EN z <code>lib/en-articles.ts</code>; bez tytułu — alt strony głównej danego języka, <code>articleOgAlt</code> w <code>lib/og.tsx</code>). Alt jest ustawiany w <code>generateMetadata</code> stron artykułów (<code>openGraph.images</code>), bo <code>generateImageMetadata</code> w <code>opengraph-image.tsx</code> robi obraz dynamicznym (nie jest prerenderowany) i zmienia jego adres na <code>/opengraph-image/card</code>. Adres obrazu nie ma już sufiksu <code>?hash</code>.</p>
+<pre>npm run build &amp;&amp; npm start
+curl -s http://localhost:3000/poradnik/akordy-na-gitarze-bez-znajomosci-nut | grep -o '&lt;meta property="og:image[^&gt;]*&gt;'
+curl -s http://localhost:3000/en/buying-first-guitar-warsaw | grep -o '&lt;meta property="og:image[^&gt;]*&gt;'</pre>
+<p>Oczekiwane: dokładnie 1 × <code>og:image</code> i 1 × <code>og:image:alt</code> z tytułem artykułu. Sprawdzone lokalnie dla obu; testy: <code>lib/og.test.ts</code>, <code>e2e/og-alt.spec.ts</code> (2).</p>
 </body></html>

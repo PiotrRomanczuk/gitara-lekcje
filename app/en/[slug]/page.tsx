@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { articleOgAlt, OG_CONTENT_TYPE, OG_SIZE } from "@/lib/og";
 import { notFound } from "next/navigation";
 import { EnArticleLayout } from "@/components/en/EnArticleLayout";
 import { enArticleContent } from "@/components/en/articles/registry";
@@ -33,7 +34,8 @@ export async function generateMetadata({ params }: PageProps<"/en/[slug]">): Pro
       description: article.description,
       url: enArticlePath(article),
       modifiedTime: article.updated,
-      // Obraz: opengraph-image.tsx obok (karta 1200×630 z tytułem artykułu).
+      // Obraz: opengraph-image.tsx obok (karta 1200×630 z tytułem artykułu); adres jawnie, żeby dodać alt (og:image:alt).
+      images: [{ url: `${enArticlePath(article)}/opengraph-image`, width: OG_SIZE.width, height: OG_SIZE.height, type: OG_CONTENT_TYPE, alt: articleOgAlt("en", article.title) }],
     },
   };
 }

@@ -3,16 +3,16 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { ARTICLES, articleList } from "@/lib/articles";
 import { enArticleList } from "@/lib/en-articles";
-import { articleOgCard, headlineSize, OG_CARDS } from "@/lib/og";
+import { articleOgAlt, articleOgCard, headlineSize, OG_CARDS } from "@/lib/og";
 
 const APP = join(process.cwd(), ".next/server/app");
 const isBuilt = existsSync(join(APP, "index.html"));
 
-const ROUTES = [
+const ROUTES: { name: string; html: string; image: string; path: string; title?: string }[] = [
   { name: "/", html: "index.html", image: "opengraph-image.body", path: "/opengraph-image" },
   { name: "/en", html: "en.html", image: "en/opengraph-image.body", path: "/en/opengraph-image" },
-  ...articleList.map((a) => ({ name: `/poradnik/${a.slug}`, html: `poradnik/${a.slug}.html`, image: `poradnik/${a.slug}/opengraph-image.body`, path: `/poradnik/${a.slug}/opengraph-image` })),
-  ...enArticleList.map((a) => ({ name: `/en/${a.slug}`, html: `en/${a.slug}.html`, image: `en/${a.slug}/opengraph-image.body`, path: `/en/${a.slug}/opengraph-image` })),
+  ...articleList.map((a) => ({ name: `/poradnik/${a.slug}`, html: `poradnik/${a.slug}.html`, image: `poradnik/${a.slug}/opengraph-image.body`, path: `/poradnik/${a.slug}/opengraph-image`, title: a.title })),
+  ...enArticleList.map((a) => ({ name: `/en/${a.slug}`, html: `en/${a.slug}.html`, image: `en/${a.slug}/opengraph-image.body`, path: `/en/${a.slug}/opengraph-image`, title: a.title })),
 ];
 
 describe("karty OG", () => {
@@ -29,6 +29,12 @@ describe("karty OG artykułów", () => {
     expect(pl).toEqual({ eyebrow: "Poradnik", headline: ARTICLES.prices.title, subline: OG_CARDS.pl.subline });
     const en = articleOgCard("en", "Some title");
     expect(en).toEqual({ eyebrow: "Guide", headline: "Some title", subline: OG_CARDS.en.subline });
+  });
+
+  it("alt karty to tytuł artykułu, a bez tytułu alt strony głównej danego języka", () => {
+    expect(articleOgAlt("pl", ARTICLES.prices.title)).toBe(ARTICLES.prices.title);
+    expect(articleOgAlt("pl")).toBe(OG_CARDS.pl.alt);
+    expect(articleOgAlt("en", "")).toBe(OG_CARDS.en.alt);
   });
 
   it("długi tytuł dostaje mniejszą czcionkę, krótki największą", () => {
@@ -48,6 +54,8 @@ describe.skipIf(!isBuilt && !process.env.CI)("OG po buildzie", () => {
       expect(meta("og:image:width")).toBe("1200");
       expect(meta("og:image:height")).toBe("630");
       expect(html.match(/<meta property="og:image" /g)).toHaveLength(1);
+      expect(html.match(/<meta property="og:image:alt" /g)).toHaveLength(1);
+      if (route.title) expect(meta("og:image:alt")).toBe(route.title);
     });
 
     it(`${route.name}: obraz to PNG 1200×630`, () => {
