@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { articleOgAlt, OG_CONTENT_TYPE, OG_SIZE } from "@/lib/og";
 import { notFound } from "next/navigation";
 import { ArticleLayout } from "@/components/article/ArticleLayout";
 import { articleContent } from "@/components/article/registry";
@@ -30,7 +31,8 @@ export async function generateMetadata({ params }: PageProps<"/poradnik/[slug]">
       description: article.description,
       url: articlePath(article),
       modifiedTime: article.updated,
-      images: [{ url: article.image.src, width: 960, height: 640, alt: article.image.alt }],
+      // Obraz: opengraph-image.tsx obok (karta 1200×630 z tytułem artykułu); adres jawnie, żeby dodać alt (og:image:alt).
+      images: [{ url: `${articlePath(article)}/opengraph-image`, width: OG_SIZE.width, height: OG_SIZE.height, type: OG_CONTENT_TYPE, alt: articleOgAlt("pl", article.title) }],
     },
   };
 }
